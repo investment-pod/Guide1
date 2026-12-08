@@ -6,7 +6,7 @@ GUIDE.ui = {
     sub: "증권사 CVC · 초기기업 투자 · 국내/해외 딜 공용",
     asof: "기준일 2026-11-17",
     filterAll: "전체", filterKr: "국내 딜", filterOs: "해외 딜", filterCommon: "공통",
-    search: "조항명, 용어 검색 (예: 청산우선권, MFN)",
+    search: "조항명, 용어 검색 (예: SHA, 진술, 보장)",
     toc: "목차",
     assumptions: "사전 확인 사항",
     assumptionsLead: "증권사가 초기기업에 투자할 때 계약서 바깥에서 결론이 정해지는 사항입니다. 텀시트를 보내기 전에 확인하세요.",
@@ -19,13 +19,13 @@ GUIDE.ui = {
     parties: "당사자", law: "준거법·양식", when: "사용 시점",
     sevHigh: "중대", sevMed: "확인",
     action: "Action",
-    closing: "클로징·규제 체크리스트",
+    closing: "클로징·규제 체크",
     closingLead: "계약서는 아니지만 빠지면 클로징이나 송금이 막히는 항목입니다.",
     noResult: "검색 결과가 없습니다. 다른 용어로 찾아보세요.",
     disclaimer: "이 페이지는 팀 내부 실무 가이드이며 법률자문이 아닙니다. 규제 기준(금산법, 자본시장법, 외국환거래법, 벤처투자법, 공정거래법, CFIUS 등)은 개정될 수 있으니 딜마다 법무팀·준법감시인·외부 자문사 검토를 받으세요. 해외 문서는 NVCA 모델 양식과 Y Combinator Post-money SAFE를 기준으로 했습니다.",
     expand: "모두 펼치기", collapse: "요약",
     colDoc: "문서", colKrNew: "국내 신주", colKrSafe: "국내 조건부지분인수", colKrOld: "국내 구주", colOsSafe: "해외 SAFE·Note", colOsPriced: "해외 우선주 라운드",
-    colItem: "항목", colWho: "담당", colNote: "확인 내용", colDeal: "대상"
+    colItem: "항목", colWho: "담당", colNote: "확인 내용", colDeal: "국가"
   },
   en: {
     title: "Private Investment Guide (Investment Pod)",
