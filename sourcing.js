@@ -29,7 +29,7 @@
 
   var pending = false;
   document.addEventListener("focusout", function () { if (pending) setTimeout(function () { var a = document.activeElement; if (!(a && box && box.contains(a) && a.tagName !== "BUTTON")) { pending = false; render(); } }, 0); });
-  var box, db = null, rows = {}, state = "init", filter = { country: "", q: "" }, mapOpen = true;
+  var box, db = null, rows = {}, state = "init", apiMode = false, filter = { country: "", q: "" }, mapOpen = true;
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function list(kind) { return Object.keys(rows).map(function (id) { var r = rows[id]; r._id = id; return r; }).filter(function (r) { return r.kind === kind; }); }
@@ -96,7 +96,7 @@
     applyNames(rows[NM_ID] && rows[NM_ID].names);
     box = box || document.getElementById("sourcing-body");
     if (!box) return;
-    if (state === "api") { box.innerHTML = renderApi(); return; }
+    if (apiMode && (!apiKey || state !== "ok")) { box.innerHTML = renderApi(); return; }
     if (state !== "ok") {
       var msg = state === "init" ? "불러오는 중…" :
         "딜소싱 자료(포트폴리오 배치, 후보 기업, 파이프라인)는 대외비라 <b>claude.ai에서 편집 권한이 있는 팀원에게만</b> 보입니다. 공개 링크로 보는 사람과 GitHub 사이트에는 표시되지 않습니다.";
@@ -106,9 +106,10 @@
     var deals = list("deal"), pfs = list("pf");
     var active = deals.filter(function (d) { return d.status !== "drop" && d.status !== "hold"; });
     var gaps = 0; AREAS.forEach(function (a) { if (a.id === "etc") return; a.subs.forEach(function (s) { if (!pfs.some(function (p) { return p.area === s[0]; })) gaps++; }); });
-    var h = '<div class="so-kpi"><div>보유 포트폴리오<b>' + pfs.length + '</b></div><div>Missing Link<b>' + gaps + '</b></div><div>검토 중<b>' + active.length + '</b></div><div>조회한 기업<b>' + list("co").length + "</b></div></div>";
+    var h = '<div class="so-kpi"><div>보유 포트폴리오<b>' + pfs.length + '</b></div><div>Missing Link<b>' + gaps + '</b></div><div>검토 중<b>' + active.length + '</b></div><div>조회한 기업<b>' + (apiMode ? apiList().filter(function (c) { return (c.kind || "co") === "co"; }).length : list("co").length) + "</b></div></div>";
     h += '<div class="so-tabs">' + TABS.map(function (t) { return '<button data-so-tab="' + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + "</button>"; }).join("") + "</div>";
-    if (tab === "co" || tab === "nw") { LK = tab; box.innerHTML = h + renderCo(); return; }
+    var foot = apiMode ? '<p class="so-small" style="margin-top:16px"><button class="so-mini" data-api-logout>팀 비밀번호 다시 입력</button> 이 브라우저에 비밀번호가 기억되어 있습니다.</p>' : "";
+    if (tab === "co" || tab === "nw") { LK = tab; box.innerHTML = h + renderCo() + foot; return; }
     if (tab === "scr") { box.innerHTML = h + renderScr(deals); return; }
     if (tab === "net") { box.innerHTML = h + renderNet(pfs); return; }
     if (tab === "sig") { box.innerHTML = h + renderSig(); return; }
@@ -149,7 +150,7 @@
         }).join("") + "</div>";
       }).join("") + "</div>";
     }
-    box.innerHTML = h;
+    box.innerHTML = h + foot;
   }
 
   function form(kind, id, preset) {
@@ -204,7 +205,7 @@
   function link(url, text) { return /^https:\/\//.test(url || "") ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(text || url) + "</a>" : esc(text || ""); }
   /* 네트워크: 등록해 두고 계속 관리하는 기관 목록 (클릭하면 아래에 상세가 펼쳐짐) */
   function renderNw() {
-    var isApi = state === "api", T = LKT.nw;
+    var isApi = apiMode, T = LKT.nw;
     var cos = (isApi ? apiList().filter(function (c) { return c.kind === "nw"; }) : list("nw")).sort(function (a, b) { return String(b.requestedAt || "").localeCompare(String(a.requestedAt || "")); });
     var h = '<div class="co-ask"><input data-co-name placeholder="' + T.ph + '"><input data-co-hint placeholder="' + T.hint + '"><button class="so-btn" data-co-req>등록</button></div>' +
       (apiErr ? '<p class="so-small"><b style="color:#b3261e">' + esc(apiErr) + "</b></p>" : "");
@@ -227,7 +228,7 @@
   }
   function renderCo() {
     if (LK === "nw") return renderNw();
-    var isApi = state === "api";
+    var isApi = apiMode;
     var T = LKT[LK];
     var cos = (isApi ? apiList().filter(function (c) { return (c.kind || "co") === LK; }) : list(LK)).sort(function (a, b) { return String(b.requestedAt || "").localeCompare(String(a.requestedAt || "")); });
     var h = '<div class="co-ask"><input data-co-name placeholder="' + T.ph + '"><input data-co-hint placeholder="' + T.hint + '"><button class="so-btn" data-co-req>조회 요청</button></div>' +
@@ -254,9 +255,14 @@
        people:[{name,title,bio,isFounder}], deals:[{date,company,round,amount,role,note}],
        overlap:[{pf,note}], relation, watch:[..], sources:[{title,url}] } */
   /* 팀 기록: 미팅·연락·공동투자 논의 등을 날짜별로 계속 쌓아 두는 메모 (다시 조회해도 유지) */
+  function notesOf(c) { return apiMode ? ((rows["nn-" + c._id] || {}).notes || []) : (c.notes || []); }
+  function saveNotes(id, notes) {
+    if (apiMode) { write("nn-" + id, { kind: "nwnotes", ref: id, notes: notes }); return; }
+    var o = stripLocal(rows[id]); o.notes = notes; write(id, o);
+  }
   function nwNotes(c) {
-    if (state === "api") return "";
-    var notes = (c.notes || []).slice().sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")) || String(b.at || "").localeCompare(String(a.at || "")); });
+    if (c.loading || String(c._id).charAt(0) === "p" && apiPending[c._id]) return "";
+    var notes = notesOf(c).slice().sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")) || String(b.at || "").localeCompare(String(a.at || "")); });
     var today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     return '<div class="co-sec nw-log"><h5>팀 기록 <small class="m" style="font-weight:500">미팅·연락·공동투자 논의 등 · 정보를 업데이트해도 유지됩니다</small></h5>' +
       '<div class="nw-add"><input type="date" data-nw-date value="' + today + '"><select data-nw-type><option>미팅</option><option>연락</option><option>공동투자</option><option>소개</option><option>메모</option></select>' +
@@ -266,7 +272,7 @@
       }).join("") + "</ul>" : '<p class="m">아직 기록이 없습니다.</p>') + "</div>";
   }
   function nwDetail(c) {
-    var st = COST[c.status] || COST.queued, r = c.result || {}, isApi = state === "api";
+    var st = COST[c.status] || COST.queued, r = c.result || {}, isApi = apiMode;
     if (c.loading) return '<div class="so-note">불러오는 중…</div>';
     var acts = c.status === "working" ? "" : '<div class="so-acts"><button class="so-mini" data-co-rerun="' + esc(c._id) + '">정보 업데이트</button><button class="so-mini" data-co-del="' + esc(c._id) + '">목록에서 삭제</button></div>';
     var head = '<div class="so-ph"><div><h4>' + esc(c.name) + (r.type ? ' <span class="so-sc">' + esc(r.type) + "</span>" : "") + (r.country ? ' <span class="so-sc">' + esc(r.country) + "</span>" : "") + "</h4>" + (r.oneLiner ? '<span class="m">' + esc(r.oneLiner) + "</span>" : "") + '</div><span class="so-sc ' + st[1] + '">' + st[0] + "</span></div>";
@@ -317,8 +323,8 @@
   function coDetail(c) {
     if (LK === "nw") return nwDetail(c);
     var st = COST[c.status] || COST.queued, r = c.result || {};
-    var isApi = state === "api";
-    var acts = c.status === "working" ? "" : '<div class="so-acts"><button class="so-mini" data-co-rerun="' + esc(c._id) + '">다시 조회</button>' + (isApi ? "" : '<button class="so-mini pri" data-co-deal="' + esc(c._id) + '">투자 맵에 후보로 추가</button>') + '<button class="so-mini" data-co-del="' + esc(c._id) + '">삭제</button></div>';
+    var isApi = apiMode;
+    var acts = c.status === "working" ? "" : '<div class="so-acts"><button class="so-mini" data-co-rerun="' + esc(c._id) + '">다시 조회</button>' + (c.loading ? "" : '<button class="so-mini pri" data-co-deal="' + esc(c._id) + '">투자 맵에 후보로 추가</button>') + '<button class="so-mini" data-co-del="' + esc(c._id) + '">삭제</button></div>';
     if (c.loading) return '<div class="so-note">불러오는 중…</div>';
     var head = '<div class="so-ph"><div><h4>' + esc(c.name) + "</h4>" + (r.oneLiner ? '<span class="m">' + esc(r.oneLiner) + "</span>" : "") + '</div><span class="so-sc ' + st[1] + '">' + st[0] + "</span></div>";
     if (c.status !== "done") {
@@ -508,10 +514,10 @@
   var API = String(window.GUIDE_LOOKUP_API || "").replace(/\/+$/, ""), apiIdx = [], apiRecs = {}, apiPending = {}, apiErr = "", apiKey = "";
   try { apiKey = localStorage.getItem("pod-team-key") || ""; } catch (e) {}
   function renderApi() {
-    var tabs = '<div class="so-tabs">' + [["co", "기업 조회"], ["nw", "네트워크"]].map(function (t) { return '<button data-so-tab="' + t[0] + '" class="' + (LK === t[0] ? "on" : "") + '">' + t[1] + "</button>"; }).join("") + "</div>";
-    if (!apiKey) return tabs + '<div class="so-note"><b>팀 비밀번호를 입력하세요.</b> 기업 조회는 팀원만 쓸 수 있습니다. 한 번 입력하면 이 브라우저에 기억됩니다.' + (apiErr ? '<br><b style="color:#b3261e">' + esc(apiErr) + "</b>" : "") +
-      '<div class="co-ask" style="margin-top:10px;grid-template-columns:minmax(0,320px) auto"><input type="password" data-api-key placeholder="팀 비밀번호" autocomplete="current-password"><button class="so-btn" data-api-save>확인</button></div></div>';
-    return tabs + renderCo() + '<p class="so-small"><button class="so-mini" data-api-logout>비밀번호 다시 입력</button></p>';
+    if (apiKey && !apiErr) return '<div class="so-note">불러오는 중…</div>';
+    return '<div class="so-note"><b>팀 비밀번호를 입력하세요.</b> 딜소싱(기업 조회·투자 맵·네트워크)은 팀원만 볼 수 있습니다. 한 번 입력하면 이 브라우저에 기억되어 다음부터는 바로 열립니다.' + (apiErr ? '<br><b style="color:#b3261e">' + esc(apiErr) + "</b>" : "") +
+      '<div class="co-ask" style="margin-top:10px;grid-template-columns:minmax(0,320px) auto"><input type="password" data-api-key placeholder="팀 비밀번호" autocomplete="current-password"><button class="so-btn" data-api-save>확인</button></div>' +
+      (apiKey && apiErr ? '<p class="so-small"><button class="so-mini" data-api-retry>다시 연결</button></p>' : "") + "</div>";
   }
   function apiList() {
     var out = Object.keys(apiPending).map(function (k) { return apiPending[k]; });
@@ -536,9 +542,25 @@
   }
   function apiLoad() {
     if (!apiKey) { render(); return; }
-    apiFetch("/lookups").then(function (j) { apiIdx = j.items || []; apiErr = ""; render(); }).catch(function (e) { if (e.message !== "auth") { apiErr = "조회 서버에 연결하지 못했습니다: " + e.message; } render(); });
+    Promise.all([apiFetch("/lookups"), apiFetch("/docs").catch(function (e) { if (e.message === "auth") throw e; throw new Error("조회 서버가 예전 버전입니다. Cloudflare에 새 worker.js를 붙여넣고 배포하세요."); })]).then(function (r) {
+      apiIdx = r[0].items || []; rows = r[1].docs || {}; apiErr = ""; state = "ok"; db = apiDb; render();
+    }).catch(function (e) { if (e.message !== "auth") { apiErr = "조회 서버에 연결하지 못했습니다: " + e.message; } state = "init"; render(); });
     render();
   }
+  /* 서버 저장소를 claude.ai 저장소와 같은 방식으로 쓰기 위한 연결부 */
+  var apiDb = { collection: function () { return { doc: function (id) {
+    id = id || ("d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
+    return { id: id,
+      set: function (o) { return apiFetch("/doc?id=" + encodeURIComponent(id), { method: "PUT", body: { data: o } }); },
+      "delete": function () { return apiFetch("/doc?id=" + encodeURIComponent(id), { method: "DELETE" }); } };
+  } }; } };
+  function apiRefresh() {
+    if (!apiMode || !apiKey || state !== "ok" || document.hidden || document.querySelector(".so-back")) return;
+    var a = document.activeElement; if (a && box && box.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+    Promise.all([apiFetch("/lookups"), apiFetch("/docs")]).then(function (r) { apiIdx = r[0].items || []; rows = r[1].docs || {}; render(); }).catch(function () {});
+  }
+  setInterval(apiRefresh, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) apiRefresh(); });
   var apiGetting = {};
   function apiGet(id) {
     if (apiGetting[id]) return; apiGetting[id] = 1;
@@ -640,6 +662,9 @@
     var o = stripLocal(r); o.status = STATUS[j][0]; write(id, o);
   }
 
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target && e.target.hasAttribute && e.target.hasAttribute("data-api-key")) { var sv = box && box.querySelector("[data-api-save]"); if (sv) sv.click(); }
+  });
   document.addEventListener("click", function (e) {
     if (!box || !box.contains(e.target)) return;
     var t;
@@ -654,21 +679,22 @@
       return;
     }
     if ((t = e.target.closest("[data-nw-add]"))) {
-      var nid = t.getAttribute("data-nw-add"), nr = rows[nid], wrap = t.closest(".nw-add"); if (!nr || !wrap) return;
+      var nid = t.getAttribute("data-nw-add"), nr = apiMode ? { _id: nid } : rows[nid], wrap = t.closest(".nw-add"); if (!nr || !wrap) return;
       var txt = wrap.querySelector("[data-nw-text]").value.trim(); if (!txt) { wrap.querySelector("[data-nw-text]").focus(); return; }
-      var on = stripLocal(nr); on.notes = (nr.notes || []).concat([{ id: "n" + Date.now().toString(36), date: wrap.querySelector("[data-nw-date]").value, type: wrap.querySelector("[data-nw-type]").value, text: txt, at: new Date().toISOString(), by: me || "" }]);
-      write(nid, on); flash("기록을 추가했습니다"); return;
+      saveNotes(nid, notesOf(nr).concat([{ id: "n" + Date.now().toString(36), date: wrap.querySelector("[data-nw-date]").value, type: wrap.querySelector("[data-nw-type]").value, text: txt, at: new Date().toISOString(), by: me || "" }]));
+      flash("기록을 추가했습니다"); return;
     }
     if ((t = e.target.closest("[data-nw-del]"))) {
-      var did = t.getAttribute("data-nw-del"), dr = rows[did], nn = t.getAttribute("data-nw-nid"); if (!dr) return;
+      var did = t.getAttribute("data-nw-del"), dr = apiMode ? { _id: did } : rows[did], nn = t.getAttribute("data-nw-nid"); if (!dr) return;
       if (!armed(t)) return;
-      var od = stripLocal(dr); od.notes = (dr.notes || []).filter(function (n) { return n.id !== nn; }); write(did, od); return;
+      saveNotes(did, notesOf(dr).filter(function (n) { return n.id !== nn; })); return;
     }
-    if (e.target.closest("[data-co-req]")) { if (state === "api") apiRequestFromForm(); else coRequest(); return; }
+    if (e.target.closest("[data-co-req]")) { if (apiMode) apiRequestFromForm(); else coRequest(); return; }
     if (e.target.closest("[data-api-save]")) { var kin = box.querySelector("[data-api-key]"); apiKey = kin ? kin.value.trim() : ""; try { localStorage.setItem("pod-team-key", apiKey); } catch (x) {} apiErr = ""; apiLoad(); return; }
-    if (e.target.closest("[data-api-logout]")) { apiKey = ""; try { localStorage.removeItem("pod-team-key"); } catch (x) {} render(); return; }
-    if (state === "api" && (t = e.target.closest("[data-co-rerun]"))) { var ar = apiList().filter(function (c) { return c._id === t.getAttribute("data-co-rerun"); })[0]; if (ar) apiRun(ar.name, ar.hint, true, ar.kind || "co"); return; }
-    if (state === "api" && (t = e.target.closest("[data-co-del]"))) { var ad = t.getAttribute("data-co-del"), an = apiList().filter(function (c) { return c._id === ad; })[0]; if (an && armed(t)) apiDelete(ad); return; }
+    if (e.target.closest("[data-api-logout]")) { apiKey = ""; state = "init"; rows = {}; try { localStorage.removeItem("pod-team-key"); } catch (x) {} render(); return; }
+    if (e.target.closest("[data-api-retry]")) { apiErr = ""; apiLoad(); return; }
+    if (apiMode && (t = e.target.closest("[data-co-rerun]"))) { var ar = apiList().filter(function (c) { return c._id === t.getAttribute("data-co-rerun"); })[0]; if (ar) apiRun(ar.name, ar.hint, true, ar.kind || "co"); return; }
+    if (apiMode && (t = e.target.closest("[data-co-del]"))) { var ad = t.getAttribute("data-co-del"), an = apiList().filter(function (c) { return c._id === ad; })[0]; if (an && armed(t)) apiDelete(ad); return; }
     if (e.target.closest("[data-co-more]")) { coMore = !coMore; render(); return; }
     if (e.target.closest("[data-nm-edit]")) { nmEdit = true; render(); var f0 = box.querySelector(".so-nm"); if (f0) f0.focus(); return; }
     if (e.target.closest("[data-nm-cancel]")) { nmEdit = false; render(); return; }
@@ -687,7 +713,7 @@
     if ((t = e.target.closest("[data-co-rerun]"))) { var cr = rows[t.getAttribute("data-co-rerun")]; if (cr) { var orr = stripLocal(cr); orr.status = "queued"; orr.requestedAt = new Date().toISOString(); delete orr.error; write(t.getAttribute("data-co-rerun"), orr); flash(cr.kind === "nw" ? "정보 업데이트를 요청했습니다" : "다시 조회를 요청했습니다"); } return; }
     if ((t = e.target.closest("[data-co-del]"))) { var cd = rows[t.getAttribute("data-co-del")]; if (cd && armed(t, t.classList.contains("so-x") ? "삭제" : (cd.kind === "nw" ? "팀 기록까지 삭제 · 한 번 더" : "한 번 더 누르면 삭제"))) { remove(t.getAttribute("data-co-del")); coSel = null; } return; }
     if ((t = e.target.closest("[data-co-deal]"))) {
-      var cc = rows[t.getAttribute("data-co-deal")]; if (!cc) return; var rr = cc.result || {};
+      var cdi = t.getAttribute("data-co-deal"), cc = apiMode ? apiList().filter(function (x) { return x._id === cdi; })[0] : rows[cdi]; if (!cc) return; var rr = cc.result || {};
       form("deal", null, { name: cc.name, stage: rr.stage || "", round: rr.funding || "", source: "기업 조회", link: rr.synergySummary || "", memo: rr.oneLiner || "" }); return;
     }
     if ((t = e.target.closest("[data-so-scr]"))) { scrSel = t.getAttribute("data-so-scr"); render(); return; }
@@ -743,7 +769,7 @@
 
   function start() {
     render();
-    if (!(window.claude && typeof window.claude.use === "function")) { if (API) { state = "api"; apiLoad(); } else { state = "denied"; render(); } return; }
+    if (!(window.claude && typeof window.claude.use === "function")) { if (API) { apiMode = true; state = "init"; apiLoad(); } else { state = "denied"; render(); } return; }
     Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (res) {
       db = res[0]; var user = res[1];
       if (!db) { state = "denied"; render(); return; }
