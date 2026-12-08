@@ -120,7 +120,7 @@
     };
     filter.country = ""; filter.q = "";
     h += '<div class="so-bar"><span class="sp"></span>' +
-      (tab === "map" ? (nmEdit ? '<button class="so-btn" data-nm-save>명칭 저장</button><button class="so-btn ghost" data-nm-reset>기본값으로</button><button class="so-btn ghost" data-nm-cancel>취소</button>' : '<button class="so-btn ghost" data-nm-edit>명칭 편집</button>') + '<button class="so-btn ghost" data-so-bulk>여러 개 한꺼번에 등록</button><button class="so-btn ghost" data-so-new="pf">+ 보유 포트폴리오</button>' : "") + '<button class="so-btn" data-so-new="deal">+ 후보 기업</button></div>';
+      (tab === "map" ? '<button class="so-btn ghost" data-bk-save title="투자 맵·후보 기업·네트워크 기록을 파일로 저장">백업 내려받기</button><label class="so-btn ghost" style="cursor:pointer" title="백업 파일에서 없는 항목만 다시 넣습니다">백업 불러오기<input type="file" accept=".json,application/json" data-bk-load hidden></label>' + (nmEdit ? '<button class="so-btn" data-nm-save>명칭 저장</button><button class="so-btn ghost" data-nm-reset>기본값으로</button><button class="so-btn ghost" data-nm-cancel>취소</button>' : '<button class="so-btn ghost" data-nm-edit>명칭 편집</button>') + '<button class="so-btn ghost" data-so-bulk>여러 개 한꺼번에 등록</button><button class="so-btn ghost" data-so-new="pf">+ 보유 포트폴리오</button>' : "") + '<button class="so-btn" data-so-new="deal">+ 후보 기업</button></div>';
     if (tab === "map") {
       h += '<div class="so-legend"><span><i style="background:var(--accent)"></i>보유 포트폴리오</span><span><i style="border:1px solid var(--accent)"></i>발굴 후보 (보류·드롭 제외)</span><span><i style="border:1.5px dashed #c2410c"></i>빈칸 = 보유사 없음</span></div><div class="so-map">';
       AREAS.forEach(function (a) {
@@ -176,7 +176,7 @@
       if (e.target.closest("[data-so-save]")) {
         var o = { kind: kind };
         back.querySelectorAll("[name]").forEach(function (el) { o[el.name] = el.value.trim(); });
-        if (!o.name) { window.alert("회사명을 입력하세요."); return; }
+        if (!o.name) { flash("회사명을 입력하세요."); return; }
         write(id, o); back.remove();
       }
     });
@@ -232,7 +232,7 @@
     var T = LKT[LK];
     var cos = (isApi ? apiList().filter(function (c) { return (c.kind || "co") === LK; }) : list(LK)).sort(function (a, b) { return String(b.requestedAt || "").localeCompare(String(a.requestedAt || "")); });
     var h = '<div class="co-ask"><input data-co-name placeholder="' + T.ph + '"><input data-co-hint placeholder="' + T.hint + '"><button class="so-btn" data-co-req>조회 요청</button></div>' +
-      (isApi ? '<p class="so-small">조회 요청을 누르면 Claude가 바로 웹을 조사해 ' + T.intro + '를 보여줍니다(보통 30초~1분). 한 번 조회한 ' + T.noun + '은 팀원 모두에게 바로 보입니다.' + (apiErr ? ' <b style="color:#b3261e">' + esc(apiErr) + "</b>" : "") + "</p>" :
+      (isApi ? '<p class="so-small">조회 요청을 누르면 ' + T.intro + '를 보여줍니다(보통 30초~1분).' + (apiErr ? ' <b style="color:#b3261e">' + esc(apiErr) + "</b>" : "") + "</p>" :
       '<p class="so-small">' + T.intro + '가 표시됩니다.</p>');
     var SMP = window.GUIDE && GUIDE.nwSample;
     if (LK === "nw" && !isApi && SMP && !cos.some(function (c) { return pkey(c.name) === pkey(SMP.name); }))
@@ -277,7 +277,7 @@
     var acts = c.status === "working" ? "" : '<div class="so-acts"><button class="so-mini" data-co-rerun="' + esc(c._id) + '">정보 업데이트</button><button class="so-mini" data-co-del="' + esc(c._id) + '">목록에서 삭제</button></div>';
     var head = '<div class="so-ph"><div><h4>' + esc(c.name) + (r.type ? ' <span class="so-sc">' + esc(r.type) + "</span>" : "") + (r.country ? ' <span class="so-sc">' + esc(r.country) + "</span>" : "") + "</h4>" + (r.oneLiner ? '<span class="m">' + esc(r.oneLiner) + "</span>" : "") + '</div><span class="so-sc ' + st[1] + '">' + st[0] + "</span></div>";
     if (c.status !== "done") {
-      var msg = c.status === "error" ? "조사하지 못했습니다" + (c.error ? ": " + esc(c.error) : "") + ". 구분용 메모를 보강해 정보 업데이트를 눌러 보세요." :
+      var msg = c.status === "error" ? "조사하지 못했습니다" + (c.error ? ": " + esc(c.error) : "") + ". 정보 업데이트 버튼을 누르면 대부분 해결됩니다. 이름이 같은 다른 기관이 섞이면 구분용 메모(국가·홈페이지)를 보강하세요." :
         c.status === "working" ? (isApi ? '<span class="so-spin"></span>Claude가 웹에서 조사하고 있습니다. 보통 30초~1분 걸립니다.' : "Claude가 조사하고 있습니다.") :
         "조사 대기 중입니다. 다음 처리 시간(매시 정각 전후)에 채워집니다.";
       return head + '<div class="so-note">' + msg + (c.hint ? "<br>메모: " + esc(c.hint) : "") + "</div>" + nwNotes(c) + acts;
@@ -328,7 +328,7 @@
     if (c.loading) return '<div class="so-note">불러오는 중…</div>';
     var head = '<div class="so-ph"><div><h4>' + esc(c.name) + "</h4>" + (r.oneLiner ? '<span class="m">' + esc(r.oneLiner) + "</span>" : "") + '</div><span class="so-sc ' + st[1] + '">' + st[0] + "</span></div>";
     if (c.status !== "done") {
-      var msg = c.status === "error" ? "조사하지 못했습니다" + (c.error ? ": " + esc(c.error) : "") + ". 구분용 메모를 보강해 다시 조회해 보세요." :
+      var msg = c.status === "error" ? "조사하지 못했습니다" + (c.error ? ": " + esc(c.error) : "") + ". 다시 조회 버튼을 누르면 대부분 해결됩니다. 이름이 같은 다른 회사가 섞이면 구분용 메모(국가·홈페이지)를 보강하세요." :
         c.status === "working" ? (isApi ? '<span class="so-spin"></span>Claude가 웹에서 조사하고 있습니다. 보통 30초~1분 걸립니다. 이 화면을 열어 두세요.' : "Claude가 조사하고 있습니다.") : "조사 대기 중입니다. 다음 처리 시간(매시 정각 전후)에 채워집니다.";
       return head + '<div class="so-note">' + msg + (c.hint ? "<br>메모: " + esc(c.hint) : "") + "</div>" + acts;
     }
@@ -503,7 +503,7 @@
       if (e.target.closest("[data-so-sigsave]")) {
         var o = { kind: "sig", status: "new" };
         back.querySelectorAll("[name]").forEach(function (el) { o[el.name] = el.value.trim(); });
-        if (!o.company && !o.title) { window.alert("회사명이나 제목을 입력하세요."); return; }
+        if (!o.company && !o.title) { flash("회사명이나 제목을 입력하세요."); return; }
         if (o.url && !/^https:\/\//.test(o.url)) o.url = "";
         write(null, o); back.remove();
       }
@@ -551,7 +551,7 @@
   var apiDb = { collection: function () { return { doc: function (id) {
     id = id || ("d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
     return { id: id,
-      set: function (o) { return apiFetch("/doc?id=" + encodeURIComponent(id), { method: "PUT", body: { data: o } }); },
+      set: function (o) { return apiFetch("/doc?id=" + encodeURIComponent(id), { method: "POST", body: { data: o } }); },
       "delete": function () { return apiFetch("/doc?id=" + encodeURIComponent(id), { method: "DELETE" }); } };
   } }; } };
   function apiRefresh() {
@@ -592,7 +592,7 @@
   }
   function apiDelete(id) {
     if (apiPending[id]) { delete apiPending[id]; coSel = null; render(); return; }
-    apiFetch("/lookup?id=" + encodeURIComponent(id), { method: "DELETE" }).then(function () { apiIdx = apiIdx.filter(function (x) { return x.id !== id; }); delete apiRecs[id]; coSel = null; render(); }).catch(function (e) { window.alert(e.message); });
+    apiFetch("/lookup?id=" + encodeURIComponent(id), { method: "DELETE" }).then(function () { apiIdx = apiIdx.filter(function (x) { return x.id !== id; }); delete apiRecs[id]; coSel = null; render(); }).catch(function (e) { flash(e.message); });
   }
 
   function coRequest() {
@@ -604,7 +604,7 @@
     var o = { kind: LK, name: name, hint: hint.value.trim(), status: "queued", requestedAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
     if (me) o.by = me;
     rows[ref.id] = o; coSel = ref.id; render();
-    Promise.resolve(ref.set(o)).catch(function (err) { console.warn(err); window.alert("요청하지 못했습니다. 편집 권한을 확인하세요."); });
+    Promise.resolve(ref.set(o)).catch(function (err) { console.warn(err); flash("요청하지 못했습니다. 편집 권한을 확인하세요."); });
   }
 
   function findArea(txt) {
@@ -632,7 +632,7 @@
           setTimeout(function () { write(null, { kind: "pf", name: name, area: findArea(parts[1]), country: "", memo: "" }); }, i * 120); n++;
         });
         back.remove();
-        if (n < lines.length) window.alert(n + "건 등록 (이미 있는 회사는 건너뜀)");
+        if (n < lines.length) flash(n + "건 등록 (이미 있는 회사는 건너뜀)");
       }
     });
   }
@@ -651,7 +651,43 @@
     o.updatedAt = new Date().toISOString(); if (me) o.by = me;
     var ref = id ? db.collection("sourcing").doc(id) : db.collection("sourcing").doc();
     rows[ref.id] = Object.assign({}, rows[id] || {}, o); render();
-    Promise.resolve(ref.set(Object.assign({}, id ? stripLocal(rows[ref.id]) : o))).catch(function (err) { console.warn(err); window.alert("저장하지 못했습니다. 편집 권한을 확인하세요."); });
+    Promise.resolve(ref.set(Object.assign({}, id ? stripLocal(rows[ref.id]) : o))).catch(function (err) { console.warn(err); saveFail(err); });
+  }
+  /* 백업: 딜소싱 자료(보유 포트폴리오·후보 기업·명칭·기록)를 파일로 내려받고 다시 불러오기 */
+  function saveBlob(name, blob) {
+    var p = window.claude && typeof window.claude.use === "function" ? window.claude.use("downloads") : Promise.resolve(null);
+    Promise.resolve(p).then(function (ns) { if (ns) return ns.save({ filename: name, data: blob }); throw 0; }).catch(function () {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    });
+  }
+  function backupSave() {
+    var docs = {}; Object.keys(rows).forEach(function (id) { docs[id] = stripLocal(rows[id]); });
+    var d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    saveBlob("딜소싱백업_" + d + ".json", new Blob([JSON.stringify({ app: "pod-sourcing", version: 1, savedAt: new Date().toISOString(), docs: docs }, null, 1)], { type: "application/json" }));
+    flash("백업 파일을 내려받았습니다");
+  }
+  function backupLoad(file) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var j; try { j = JSON.parse(fr.result); } catch (e) { flash("백업 파일을 읽지 못했습니다"); return; }
+      var docs = j && j.docs; if (!docs || typeof docs !== "object") { flash("딜소싱 백업 파일이 아닙니다"); return; }
+      var n = 0, names = {};
+      Object.keys(rows).forEach(function (id) { var r = rows[id]; if (r && r.name) names[r.kind + "|" + pkey(r.name)] = 1; });
+      Object.keys(docs).forEach(function (id) {
+        var d = docs[id]; if (!d || typeof d !== "object" || rows[id]) return;
+        if (apiMode && (d.kind === "co" || d.kind === "nw")) return;
+        if (!apiMode && d.kind === "nwnotes") return;
+        if (d.name && names[d.kind + "|" + pkey(d.name)]) return;
+        write(id, d); n++;
+      });
+      flash(n ? n + "건을 불러왔습니다 (이미 있는 항목은 건너뜀)" : "새로 불러올 항목이 없습니다");
+    };
+    fr.readAsText(file);
+  }
+  function saveFail(err) {
+    var m = apiMode ? "저장하지 못했습니다. " + (err && err.message && err.message !== "auth" ? "(" + err.message + ") " : "") + "Cloudflare에 최신 worker.js가 배포되어 있는지 확인하세요." : "저장하지 못했습니다. 편집 권한을 확인하세요.";
+    if (apiMode) { apiErr = ""; flash(m); var el = document.createElement("div"); el.className = "so-note"; el.style.cssText = "border-color:#b3261e;color:#b3261e;margin-top:10px"; el.textContent = m; if (box) box.insertBefore(el, box.firstChild); } else flash(m);
   }
   function stripLocal(r) { var o = {}; Object.keys(r).forEach(function (k) { if (k.charAt(0) !== "_") o[k] = r[k]; }); return o; }
   function remove(id) { delete rows[id]; render(); Promise.resolve(db.collection("sourcing").doc(id).delete()).catch(function (err) { console.warn(err); }); }
@@ -662,6 +698,9 @@
     var o = stripLocal(r); o.status = STATUS[j][0]; write(id, o);
   }
 
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-bk-load") && e.target.files && e.target.files[0]) { backupLoad(e.target.files[0]); e.target.value = ""; }
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && e.target && e.target.hasAttribute && e.target.hasAttribute("data-api-key")) { var sv = box && box.querySelector("[data-api-save]"); if (sv) sv.click(); }
   });
@@ -675,7 +714,7 @@
       var sm = JSON.parse(JSON.stringify(GUIDE.nwSample)), nowI = new Date().toISOString();
       sm.requestedAt = nowI; sm.updatedAt = nowI; if (me) sm.by = me;
       var sref = db.collection("sourcing").doc(); rows[sref.id] = sm; coSel = sref.id; render();
-      Promise.resolve(sref.set(sm)).then(function () { flash("샘플을 불러왔습니다"); }).catch(function () { window.alert("저장하지 못했습니다. 편집 권한을 확인하세요."); });
+      Promise.resolve(sref.set(sm)).then(function () { flash("샘플을 불러왔습니다"); }).catch(function () { flash("저장하지 못했습니다. 편집 권한을 확인하세요."); });
       return;
     }
     if ((t = e.target.closest("[data-nw-add]"))) {
@@ -696,6 +735,7 @@
     if (apiMode && (t = e.target.closest("[data-co-rerun]"))) { var ar = apiList().filter(function (c) { return c._id === t.getAttribute("data-co-rerun"); })[0]; if (ar) apiRun(ar.name, ar.hint, true, ar.kind || "co"); return; }
     if (apiMode && (t = e.target.closest("[data-co-del]"))) { var ad = t.getAttribute("data-co-del"), an = apiList().filter(function (c) { return c._id === ad; })[0]; if (an && armed(t)) apiDelete(ad); return; }
     if (e.target.closest("[data-co-more]")) { coMore = !coMore; render(); return; }
+    if (e.target.closest("[data-bk-save]")) { backupSave(); return; }
     if (e.target.closest("[data-nm-edit]")) { nmEdit = true; render(); var f0 = box.querySelector(".so-nm"); if (f0) f0.focus(); return; }
     if (e.target.closest("[data-nm-cancel]")) { nmEdit = false; render(); return; }
     if ((t = e.target.closest("[data-nm-reset]"))) { if (armed(t, "한 번 더 누르면 되돌림")) { nmEdit = false; write(NM_ID, { kind: "cfg", names: {} }); flash("기본 명칭으로 되돌렸습니다"); } return; }
