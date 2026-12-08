@@ -31,7 +31,7 @@
   document.addEventListener("focusout", function () { if (pending) setTimeout(function () { var a = document.activeElement; if (!(a && box && box.contains(a) && a.tagName !== "BUTTON")) { pending = false; render(); } }, 0); });
   var box, db = null, rows = {}, state = "init", apiMode = false, filter = { country: "", q: "" }, mapOpen = true;
 
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/<\/?cite\b[^>]*>/gi, "").replace(/&lt;\/?cite\b.*?&gt;/gi, "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function list(kind) { return Object.keys(rows).map(function (id) { var r = rows[id]; r._id = id; return r; }).filter(function (r) { return r.kind === kind; }); }
 
   var css = [
@@ -43,9 +43,9 @@
     ".so-map{display:grid;gap:10px}.so-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:stretch}.so-rh{background:var(--accent-soft);border-radius:10px;padding:12px;font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:4px}.so-rh small{font-weight:500;color:var(--muted);font-size:12px}",
     ".so-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.so-cell{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:74px}.so-cell.gap{border:1.5px dashed #c2410c;background:color-mix(in srgb,#c2410c 5%,var(--sheet))}",
     ".pft{margin-top:22px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.pft-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.pft-h h4{margin:0;font-size:15px}.pft-h .sp{flex:1}",
-    ".pft-t{width:100%;border-collapse:collapse;font-size:13px}.pft-t th,.pft-t td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}.pft-t th{background:var(--accent-soft);font-weight:600;white-space:nowrap;border-top:0}.pft-t td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.pft-t th:nth-child(n+6){text-align:right}",
+    ".pft-t{width:100%;border-collapse:collapse;font-size:13px}.pft-t th,.pft-t td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}.pft-t th{background:var(--accent-soft);font-weight:600;white-space:nowrap;border-top:0}.pft-t td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.pft-t th.num{text-align:right}",
     ".pft-n{margin:10px 0 0;padding-left:18px;font-size:12px;color:var(--muted);line-height:1.6}",
-    ".pft-t a.pft-px{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}.pft-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;background:var(--accent-soft);color:var(--accent);text-decoration:none;vertical-align:1px}.pft-tag.g{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}",
+    ".pft-t a.pft-px{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}.pft-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;background:var(--accent-soft);color:var(--accent);text-decoration:none;vertical-align:1px}.pft-sort{all:unset;cursor:pointer;font-weight:600;white-space:nowrap;border-radius:4px;padding:2px 4px;margin:-2px -4px}.pft-sort span{color:var(--muted);font-size:11px}.pft-sort.on,.pft-sort.on span{color:var(--accent)}.pft-sort:hover{background:var(--sheet)}.pft-sort:focus-visible{outline:2px solid var(--accent)}.pft-tag.g{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}",
     ".so-nm{font:inherit;font-size:12.5px;font-weight:600;width:100%;min-width:0;border:1px solid var(--accent);border-radius:6px;padding:3px 6px;background:var(--sheet);color:var(--ink)}.so-rh .so-nm{font-size:13px;margin-bottom:4px}",
     ".so-cell h5{margin:0 0 6px;font-size:12.5px;display:flex;justify-content:space-between;gap:6px;align-items:center}.so-gap{font-size:10.5px;color:#c2410c;border:1px solid #c2410c;border-radius:99px;padding:0 6px;white-space:nowrap}",
     ".so-chip{display:inline-block;font-size:12px;border-radius:6px;padding:2px 7px;margin:0 4px 4px 0;cursor:pointer;border:1px solid transparent;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}",
@@ -672,23 +672,47 @@
     var g = "https://www.google.com/search?q=" + encodeURIComponent(m.q);
     return '<a class="pft-px" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer" title="현재 주가 보기">' + esc(s) + '</a><a class="pft-tag" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">' + esc(m.tag) + ' ↗</a><a class="pft-tag g" href="' + esc(g) + '" target="_blank" rel="noopener noreferrer">구글 검색</a>';
   }
+  var pftSort = { col: -1, dir: 0 }; /* dir: -1 내림차순, 1 오름차순, 0 원래 순서 */
+  function pfVal(v) { var n = typeof v === "number" ? v : parseFloat(String(v == null ? "" : v).replace(/,/g, "")); return isFinite(n) ? n : null; }
   function pfTableHtml() {
     var t = rows[PFT_ID], up = '<label class="so-btn ghost" style="cursor:pointer">' + (t ? "엑셀로 갱신" : "엑셀 업로드") + '<input type="file" accept=".xlsx" data-pft-load hidden></label>';
     if (!t || !t.rows) return '<div class="pft"><div class="pft-h"><h4>포트폴리오 현황</h4><span class="sp"></span>' + up + '</div><p class="so-small">포트폴리오 분류 엑셀(.xlsx)을 올리면 이 자리에 표로 보입니다. 팀 전용 저장소에만 저장되고 공개 사이트 파일에는 들어가지 않습니다.</p></div>';
     var hd = t.header || [];
     var ci = function (re) { for (var i = 0; i < hd.length; i++) if (re.test(String(hd[i]))) return i; return -1; };
     var cPct = ci(/비중|지분율/), cAmt = [ci(/원금/), ci(/장부/)], cName = ci(/회사명/);
-    var body = t.rows.map(function (r) {
-      return "<tr>" + hd.map(function (_, i) {
+    var cols = hd.map(function (_, i) { return i; }).filter(function (i) { return !/^\s*no\.?\s*$/i.test(String(hd[i])); }); /* No 칸은 숨김 */
+    var isNum = function (i) { return i >= 0 && (i === cPct || cAmt.indexOf(i) >= 0); };
+    var canSort = function (i) { return i >= 0 && (i === cName || cAmt.indexOf(i) >= 0); };
+    var list = t.rows.slice();
+    if (pftSort.dir && canSort(pftSort.col)) {
+      var sc = pftSort.col, sd = pftSort.dir, txt = sc === cName;
+      list = t.rows.map(function (r, i) { var v = r[sc]; return { r: r, i: i, v: txt ? (v == null || v === "" ? null : String(v).replace(/^\s*(\(주\)|주식회사)\s*/, "").trim()) : pfVal(v) }; }).sort(function (a, b) {
+        if (a.v == null && b.v == null) return a.i - b.i; if (a.v == null) return 1; if (b.v == null) return -1;
+        var d = txt ? a.v.localeCompare(b.v, "ko", { sensitivity: "base", numeric: true }) : a.v - b.v;
+        return d === 0 ? a.i - b.i : d * sd;
+      }).map(function (x) { return x.r; });
+    }
+    var body = list.map(function (r) {
+      return "<tr>" + cols.map(function (i) {
         var v = r[i]; if (v == null) v = "";
         var cell = i === cName ? pfName(v) : i === cPct && typeof v === "number" ? (v * 100).toFixed(2) + "%" : cAmt.indexOf(i) >= 0 && v !== "" ? pfNum(v, 1) : esc(v);
-        return '<td class="' + (i === cPct || cAmt.indexOf(i) >= 0 ? "num" : "") + '">' + cell + "</td>";
+        return '<td class="' + (isNum(i) ? "num" : "") + '">' + cell + "</td>";
       }).join("") + "</tr>";
     }).join("");
+    var sortMsg = "";
+    if (pftSort.dir && canSort(pftSort.col)) sortMsg = pftSort.col === cName ? (pftSort.dir > 0 ? "회사명 가나다 순" : "회사명 가나다 역순") : esc(hd[pftSort.col]) + (pftSort.dir < 0 ? " 큰 순서" : " 작은 순서");
     return '<div class="pft"><div class="pft-h"><h4>' + esc(t.title || "포트폴리오 현황") + '</h4><span class="sp"></span>' + up + '<button class="so-btn ghost" data-pft-del>표 삭제</button></div>' +
       (t.sub ? '<p class="so-small" style="margin:0 0 8px">' + esc(t.sub) + "</p>" : "") +
-      '<div class="tbl-wrap"><table class="pft-t"><thead><tr>' + hd.map(function (x) { return "<th>" + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
+      '<div class="tbl-wrap"><table class="pft-t"><thead><tr>' + cols.map(function (i) {
+        var x = hd[i], cls = isNum(i) ? ' class="num"' : "";
+        if (!canSort(i)) return "<th" + cls + ">" + esc(x) + "</th>";
+        var first = i === cName ? 1 : -1, on = pftSort.col === i && pftSort.dir, ar = on ? (pftSort.dir < 0 ? "▼" : "▲") : "↕";
+        var nm = i === cName ? ["가나다 순", "가나다 역순"] : ["큰 금액부터", "작은 금액부터"];
+        var tip = !on ? nm[0] : pftSort.dir === first ? nm[1] : "원래 순서";
+        return "<th" + cls + ' aria-sort="' + (on ? (pftSort.dir < 0 ? "descending" : "ascending") : "none") + '"><button class="pft-sort' + (on ? " on" : "") + '" data-pft-sort="' + i + '" data-pft-first="' + first + '" title="눌러서 ' + tip + '으로 정렬">' + esc(x) + " <span>" + ar + "</span></button></th>";
+      }).join("") + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
       ((t.notes || []).length ? '<ul class="pft-n">' + t.notes.map(function (n) { return "<li>" + esc(String(n).replace(/^※\s*/, "")) + "</li>"; }).join("") + "</ul>" : "") +
+      (sortMsg ? '<p class="so-small" style="margin:6px 0 0">' + sortMsg + '으로 정렬 중 · <button class="so-mini" data-pft-sort="reset">원래 순서로</button></p>' : "") +
       '<p class="so-small">' + esc((t.file || "엑셀") + " · " + String(t.at || "").slice(0, 10) + " 업로드") + "</p></div>";
   }
   function xlsxRows(buf) {
@@ -823,6 +847,12 @@
     if (apiMode && (t = e.target.closest("[data-co-del]"))) { var ad = t.getAttribute("data-co-del"), an = apiList().filter(function (c) { return c._id === ad; })[0]; if (an && armed(t)) apiDelete(ad); return; }
     if (e.target.closest("[data-co-more]")) { coMore = !coMore; render(); return; }
     if (e.target.closest("[data-bk-save]")) { backupSave(); return; }
+    if ((t = e.target.closest("[data-pft-sort]"))) {
+      var sv = t.getAttribute("data-pft-sort");
+      if (sv === "reset") pftSort = { col: -1, dir: 0 };
+      else { var c = +sv, f = +t.getAttribute("data-pft-first") || -1; pftSort = pftSort.col !== c || !pftSort.dir ? { col: c, dir: f } : pftSort.dir === f ? { col: c, dir: -f } : { col: -1, dir: 0 }; }
+      render(); return;
+    }
     if ((t = e.target.closest("[data-pft-del]"))) { if (armed(t)) { remove(PFT_ID); flash("표를 삭제했습니다"); } return; }
     if (e.target.closest("[data-nm-edit]")) { nmEdit = true; render(); var f0 = box.querySelector(".so-nm"); if (f0) f0.focus(); return; }
     if (e.target.closest("[data-nm-cancel]")) { nmEdit = false; render(); return; }
