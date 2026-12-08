@@ -42,6 +42,10 @@
     ".so-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);margin:0 0 10px}.so-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}",
     ".so-map{display:grid;gap:10px}.so-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:stretch}.so-rh{background:var(--accent-soft);border-radius:10px;padding:12px;font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:4px}.so-rh small{font-weight:500;color:var(--muted);font-size:12px}",
     ".so-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.so-cell{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:74px}.so-cell.gap{border:1.5px dashed #c2410c;background:color-mix(in srgb,#c2410c 5%,var(--sheet))}",
+    ".pft{margin-top:22px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.pft-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.pft-h h4{margin:0;font-size:15px}.pft-h .sp{flex:1}",
+    ".pft-t{width:100%;border-collapse:collapse;font-size:13px}.pft-t th,.pft-t td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}.pft-t th{background:var(--accent-soft);font-weight:600;white-space:nowrap;border-top:0}.pft-t td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.pft-t th:nth-child(n+6){text-align:right}",
+    ".pft-n{margin:10px 0 0;padding-left:18px;font-size:12px;color:var(--muted);line-height:1.6}",
+    ".pft-t a.pft-px{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}.pft-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;background:var(--accent-soft);color:var(--accent);text-decoration:none;vertical-align:1px}.pft-tag.g{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}",
     ".so-nm{font:inherit;font-size:12.5px;font-weight:600;width:100%;min-width:0;border:1px solid var(--accent);border-radius:6px;padding:3px 6px;background:var(--sheet);color:var(--ink)}.so-rh .so-nm{font-size:13px;margin-bottom:4px}",
     ".so-cell h5{margin:0 0 6px;font-size:12.5px;display:flex;justify-content:space-between;gap:6px;align-items:center}.so-gap{font-size:10.5px;color:#c2410c;border:1px solid #c2410c;border-radius:99px;padding:0 6px;white-space:nowrap}",
     ".so-chip{display:inline-block;font-size:12px;border-radius:6px;padding:2px 7px;margin:0 4px 4px 0;cursor:pointer;border:1px solid transparent;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}",
@@ -138,7 +142,7 @@
         if (!cells) return;
         h += '<div class="so-row"><div class="so-rh">' + (nmEdit ? '<input class="so-nm" data-nm="' + a.id + '" value="' + esc(a.name) + '" placeholder="' + esc(a.base) + '">' : esc(a.name)) + "<small>보유 " + cnt + "개사</small></div><div class=\"so-cells\">" + cells + "</div></div>";
       });
-      h += "</div>";
+      h += "</div>" + pfTableHtml();
     } else {
       h += '<div class="so-board">' + STATUS.map(function (s, si) {
         var ds = deals.filter(function (d) { return (d.status || "interest") === s[0] && cf(d); }).sort(function (a, b) { return String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")); });
@@ -653,6 +657,88 @@
     rows[ref.id] = Object.assign({}, rows[id] || {}, o); render();
     Promise.resolve(ref.set(Object.assign({}, id ? stripLocal(rows[ref.id]) : o))).catch(function (err) { console.warn(err); saveFail(err); });
   }
+  /* ---------- 투자 맵 하단: 포트폴리오 현황표 (엑셀 업로드 → 팀 전용 저장소에만 저장, 공개 파일에는 넣지 않음) ---------- */
+  var PFT_ID = "pf-table";
+  function pfNum(v, d) { var n = typeof v === "number" ? v : parseFloat(String(v).replace(/,/g, "")); return isFinite(n) ? n.toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d }) : esc(v == null ? "" : v); }
+  /* 회사명 클릭 → 현재 주가 (상장: 구글 파이낸스 / 비상장: 증권플러스 비상장) + 구글 검색 */
+  var PX = [
+    { re: /securitize/i, url: "https://www.google.com/finance/quote/SECZ:NYSE", tag: "NYSE: SECZ 주가", q: "Securitize SECZ 주가" },
+    { re: /두나무|dunamu/i, url: "https://www.ustockplus.com/stock/dunamu-389930", tag: "비상장 주가", q: "두나무 비상장 주가" }
+  ];
+  function pfName(v) {
+    var s = String(v == null ? "" : v), m = null;
+    PX.forEach(function (x) { if (!m && x.re.test(s)) m = x; });
+    if (!m) return esc(s);
+    var g = "https://www.google.com/search?q=" + encodeURIComponent(m.q);
+    return '<a class="pft-px" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer" title="현재 주가 보기">' + esc(s) + '</a><a class="pft-tag" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">' + esc(m.tag) + ' ↗</a><a class="pft-tag g" href="' + esc(g) + '" target="_blank" rel="noopener noreferrer">구글 검색</a>';
+  }
+  function pfTableHtml() {
+    var t = rows[PFT_ID], up = '<label class="so-btn ghost" style="cursor:pointer">' + (t ? "엑셀로 갱신" : "엑셀 업로드") + '<input type="file" accept=".xlsx" data-pft-load hidden></label>';
+    if (!t || !t.rows) return '<div class="pft"><div class="pft-h"><h4>포트폴리오 현황</h4><span class="sp"></span>' + up + '</div><p class="so-small">포트폴리오 분류 엑셀(.xlsx)을 올리면 이 자리에 표로 보입니다. 팀 전용 저장소에만 저장되고 공개 사이트 파일에는 들어가지 않습니다.</p></div>';
+    var hd = t.header || [];
+    var ci = function (re) { for (var i = 0; i < hd.length; i++) if (re.test(String(hd[i]))) return i; return -1; };
+    var cPct = ci(/비중|지분율/), cAmt = [ci(/원금/), ci(/장부/)], cName = ci(/회사명/);
+    var body = t.rows.map(function (r) {
+      return "<tr>" + hd.map(function (_, i) {
+        var v = r[i]; if (v == null) v = "";
+        var cell = i === cName ? pfName(v) : i === cPct && typeof v === "number" ? (v * 100).toFixed(2) + "%" : cAmt.indexOf(i) >= 0 && v !== "" ? pfNum(v, 1) : esc(v);
+        return '<td class="' + (i === cPct || cAmt.indexOf(i) >= 0 ? "num" : "") + '">' + cell + "</td>";
+      }).join("") + "</tr>";
+    }).join("");
+    return '<div class="pft"><div class="pft-h"><h4>' + esc(t.title || "포트폴리오 현황") + '</h4><span class="sp"></span>' + up + '<button class="so-btn ghost" data-pft-del>표 삭제</button></div>' +
+      (t.sub ? '<p class="so-small" style="margin:0 0 8px">' + esc(t.sub) + "</p>" : "") +
+      '<div class="tbl-wrap"><table class="pft-t"><thead><tr>' + hd.map(function (x) { return "<th>" + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
+      ((t.notes || []).length ? '<ul class="pft-n">' + t.notes.map(function (n) { return "<li>" + esc(String(n).replace(/^※\s*/, "")) + "</li>"; }).join("") + "</ul>" : "") +
+      '<p class="so-small">' + esc((t.file || "엑셀") + " · " + String(t.at || "").slice(0, 10) + " 업로드") + "</p></div>";
+  }
+  function xlsxRows(buf) {
+    return window.JSZip.loadAsync(buf).then(function (zip) {
+      var ss = zip.file("xl/sharedStrings.xml"), sh = zip.file("xl/worksheets/sheet1.xml") || zip.file(/xl\/worksheets\/sheet\d+\.xml/)[0];
+      if (!sh) throw new Error("시트를 찾지 못했습니다");
+      return Promise.all([ss ? ss.async("string") : "", sh.async("string")]);
+    }).then(function (x) {
+      var P = new DOMParser(), strs = [];
+      if (x[0]) Array.prototype.forEach.call(P.parseFromString(x[0], "application/xml").getElementsByTagName("si"), function (si) { strs.push(Array.prototype.map.call(si.getElementsByTagName("t"), function (t) { return t.textContent; }).join("")); });
+      var out = [];
+      Array.prototype.forEach.call(P.parseFromString(x[1], "application/xml").getElementsByTagName("row"), function (row) {
+        var arr = [];
+        Array.prototype.forEach.call(row.getElementsByTagName("c"), function (c) {
+          var ref = c.getAttribute("r") || "", col = 0, m = ref.match(/^[A-Z]+/);
+          if (m) for (var i = 0; i < m[0].length; i++) col = col * 26 + (m[0].charCodeAt(i) - 64);
+          var t = c.getAttribute("t"), vEl = c.getElementsByTagName("v")[0], v = vEl ? vEl.textContent : null;
+          if (t === "s") v = strs[+v]; else if (t === "inlineStr") v = Array.prototype.map.call(c.getElementsByTagName("t"), function (e) { return e.textContent; }).join(""); else if (t !== "str" && t !== "e" && v != null && v !== "" && !isNaN(+v)) v = +v;
+          arr[col - 1] = v;
+        });
+        out.push(arr);
+      });
+      return out;
+    });
+  }
+  function pfTableLoad(file) {
+    if (!window.JSZip) { flash("엑셀을 읽는 도구를 불러오지 못했습니다. 새로고침 후 다시 시도하세요."); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      xlsxRows(fr.result).then(function (all) {
+        var txt = function (r) { return (r || []).filter(function (v) { return v != null && v !== ""; }).map(String); };
+        var hi = -1; for (var i = 0; i < all.length; i++) if (txt(all[i]).some(function (v) { return /회사명/.test(v); })) { hi = i; break; }
+        if (hi < 0) { flash("'회사명' 머리글이 있는 표를 찾지 못했습니다"); return; }
+        var header = (all[hi] || []).map(function (v) { return v == null ? "" : String(v); }); while (header.length && !header[header.length - 1]) header.pop();
+        var pre = all.slice(0, hi).map(txt).filter(function (r) { return r.length; });
+        var rowsOut = [], notes = [];
+        all.slice(hi + 1).forEach(function (r) {
+          var t = txt(r); if (!t.length) return;
+          if (/^※/.test(t[0])) { notes.push(t.join(" ")); return; }
+          if (t.some(function (v) { return /^(총\s*)?합\s*계$/.test(v.trim()); })) return; /* 합계 행은 표시하지 않음 */
+          var row = header.map(function (_, k) { var v = r[k]; return v == null ? "" : v; });
+          rowsOut.push(row);
+        });
+        if (!rowsOut.length) { flash("표에서 회사 행을 찾지 못했습니다"); return; }
+        write(PFT_ID, { kind: "pftable", title: pre[0] ? pre[0][0] : "포트폴리오 현황", sub: pre[1] ? pre[1].join(" ") : "", header: header, rows: rowsOut, notes: notes, file: file.name, at: new Date().toISOString() });
+        flash(rowsOut.length + "개 행을 표로 올렸습니다");
+      }).catch(function (e) { flash("엑셀을 읽지 못했습니다: " + (e && e.message || e)); });
+    };
+    fr.readAsArrayBuffer(file);
+  }
   /* 백업: 딜소싱 자료(보유 포트폴리오·후보 기업·명칭·기록)를 파일로 내려받고 다시 불러오기 */
   function saveBlob(name, blob) {
     var p = window.claude && typeof window.claude.use === "function" ? window.claude.use("downloads") : Promise.resolve(null);
@@ -699,6 +785,7 @@
   }
 
   document.addEventListener("change", function (e) {
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-pft-load") && e.target.files && e.target.files[0]) { pfTableLoad(e.target.files[0]); e.target.value = ""; return; }
     if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-bk-load") && e.target.files && e.target.files[0]) { backupLoad(e.target.files[0]); e.target.value = ""; }
   });
   document.addEventListener("keydown", function (e) {
@@ -736,6 +823,7 @@
     if (apiMode && (t = e.target.closest("[data-co-del]"))) { var ad = t.getAttribute("data-co-del"), an = apiList().filter(function (c) { return c._id === ad; })[0]; if (an && armed(t)) apiDelete(ad); return; }
     if (e.target.closest("[data-co-more]")) { coMore = !coMore; render(); return; }
     if (e.target.closest("[data-bk-save]")) { backupSave(); return; }
+    if ((t = e.target.closest("[data-pft-del]"))) { if (armed(t)) { remove(PFT_ID); flash("표를 삭제했습니다"); } return; }
     if (e.target.closest("[data-nm-edit]")) { nmEdit = true; render(); var f0 = box.querySelector(".so-nm"); if (f0) f0.focus(); return; }
     if (e.target.closest("[data-nm-cancel]")) { nmEdit = false; render(); return; }
     if ((t = e.target.closest("[data-nm-reset]"))) { if (armed(t, "한 번 더 누르면 되돌림")) { nmEdit = false; write(NM_ID, { kind: "cfg", names: {} }); flash("기본 명칭으로 되돌렸습니다"); } return; }
