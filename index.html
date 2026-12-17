@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>전략 투자 가이드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,6 +112,9 @@ mark.cur { outline: 2px solid var(--accent); background: color-mix(in srgb, var(
 .secnav-in { max-width: 1200px; margin: 0 auto; padding: 6px 20px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
 .secnav a { white-space: nowrap; padding: 6px 12px; border-radius: 99px; font-size: 13.5px; font-weight: 500; color: var(--muted); text-decoration: none; }
 .secnav a:hover { color: var(--ink); background: var(--accent-soft); }
+body.v-src #main > *:not(#sourcing) { display: none !important; }
+body.v-val #main > *:not(#valuation) { display: none !important; }
+body.v-guide #sourcing, body.v-guide #valuation { display: none !important; }
 .secnav a.on { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .secnav .sep { width: 1px; background: var(--line); margin: 6px 6px; flex: none; }
 nav.toc { position: sticky; top: 120px; align-self: start; max-height: calc(100vh - 140px); overflow: auto; font-size: 13.5px; }
@@ -128,7 +132,7 @@ main > *, #contracts > *, .c-body > *, .c-meta > *, .pair > * { min-width: 0; }
 
 .sec-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 6px; }
 .sec-h h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; }
-.lead { color: var(--muted); max-width: 72ch; margin: 0 0 16px; }
+.lead { color: var(--muted); max-width: 120ch; margin: 0 0 16px; }
 
 .assume { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
 .card { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 14px 18px; position: relative; display: grid; gap: 6px; align-content: start; }
@@ -141,6 +145,67 @@ main > *, #contracts > *, .c-body > *, .c-meta > *, .pair > * { min-width: 0; }
 .sev { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; white-space: nowrap; background: var(--rec-soft); color: var(--rec); }
 .sev.high { background: var(--req-soft); color: var(--req); }
 
+.pr-block { margin: 0 0 22px; }
+.pr-h { font-size: 15.5px; font-weight: 700; margin: 0 0 10px; }
+.pr-note { margin: -4px 0 10px; color: var(--muted); font-size: 13.5px; }
+.pr-kv { margin: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.pr-kv > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); border-top: 1px solid var(--line); }
+.pr-kv > div:first-child { border-top: 0; }
+.pr-kv dt { padding: 10px 14px; font-weight: 600; font-size: 13.5px; background: var(--accent-soft); }
+.pr-kv dd { margin: 0; padding: 10px 14px; font-size: 14px; line-height: 1.6; }
+.pr-kv dd ol { margin: 0; padding-left: 20px; }
+.pr-cmp-w { margin-top: 12px; }
+.pr-cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; }
+.pr-cmp th, .pr-cmp td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+.pr-cmp thead th { background: var(--accent-soft); font-weight: 600; }
+.pr-cmp thead th:nth-child(2), .pr-cmp thead th:nth-child(3) { width: 40%; }
+.pr-cmp tbody th { font-weight: 600; white-space: nowrap; background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+.pr-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; counter-reset: none; }
+.pr-step { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 12px; position: relative; }
+.pr-step:not(:last-child)::after { content: "›"; position: absolute; right: -10px; top: 12px; width: 10px; text-align: center; color: var(--muted); font-size: 18px; }
+.pr-step-h { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14.5px; color: var(--ink); text-decoration: none; margin-bottom: 8px; }
+.pr-no { color: var(--accent); font-weight: 700; }
+.pr-step ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pr-step li { font-size: 13.5px; line-height: 1.45; border-top: 1px dashed var(--line); padding-top: 7px; }
+.pr-step li:first-child { border-top: 0; padding-top: 0; }
+.pr-task { display: block; font-weight: 500; }
+.pr-out { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.pr-out::before { content: "→ "; }
+.pr-roles td:first-child { font-weight: 600; white-space: nowrap; }
+.pr-stage { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; scroll-margin-top: 150px; }
+.pr-stage.draft { border-style: dashed; }
+.pr-sh { display: flex; align-items: center; gap: 8px; font-size: 16px; margin: 0 0 8px; }
+.pr-tag { font-size: 11.5px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; }
+.pr-intro { margin: 0 0 12px; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.pr-stage .pr-tbl { margin-bottom: 12px; }
+.pr-sub { border-top: 1px solid var(--line); padding: 12px 0 2px; }
+.pr-sub h5 { display: flex; align-items: center; gap: 8px; font-size: 14.5px; margin: 0 0 6px; }
+.pr-sn { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 12px; }
+.pr-sub p { margin: 0 0 6px; font-size: 14px; line-height: 1.6; }
+.pr-grp { margin: 6px 0 8px; font-size: 14px; }
+.pr-grp b { font-size: 13px; color: var(--muted); }
+.pr-grp ul { margin: 4px 0 0; padding-left: 20px; line-height: 1.6; }
+#process-body.compact .pr-details { display: none; }
+.gl { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-decoration: underline dotted; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.gl:hover, .gl:focus-visible { color: var(--accent); background: var(--accent-soft); border-radius: 3px; outline: none; }
+.gl-pop { position: fixed; z-index: 400; background: var(--sheet); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.18); padding: 12px 16px 12px; max-height: 70vh; overflow: auto; font-size: 13.5px; line-height: 1.6; }
+.gl-pop.gl-sheet { left: 8px; right: 8px; bottom: 8px; max-height: 65vh; }
+.gl-h { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; font-size: 15px; margin-bottom: 4px; }
+.gl-x { border: 0; background: none; font-size: 20px; line-height: 1; color: var(--muted); cursor: pointer; padding: 0 2px; }
+.gl-pop p { margin: 0 0 6px; } .gl-pop h5 { margin: 8px 0 2px; font-size: 12px; color: var(--accent); } .gl-pop ul { margin: 0 0 6px; padding-left: 18px; } .gl-pop a { color: var(--accent); }
+.gl-note { color: var(--muted); font-size: 11.5px; margin-top: 8px !important; }
+.va-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.va-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.va-card h4 { margin: 0 0 10px; font-size: 15.5px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.va-en { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.va-card dl { margin: 0; display: grid; gap: 8px; }
+.va-card dt { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 1px; }
+.va-card dd { margin: 0; font-size: 14px; line-height: 1.6; }
+.va-how dd { background: var(--accent-soft); border-radius: 6px; padding: 6px 10px; font-size: 13.5px; }
+.va-watch dt { color: #b3261e; }
+@media (max-width: 760px) { .va-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .pr-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pr-step::after { display: none; } }
+@media (max-width: 600px) { .pr-steps { grid-template-columns: minmax(0, 1fr); } .pr-kv > div { grid-template-columns: minmax(0, 1fr); } .pr-kv dt { padding-bottom: 6px; } .pr-stage { padding: 14px; } }
 .tbl-wrap { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -149,7 +214,74 @@ tr:last-child td { border-bottom: 0; }
 td.c { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 td.c.on { color: var(--accent); font-weight: 700; }
 th.sel, td.sel { background: var(--accent-soft); }
+.creg { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.creg button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--sheet, #fff); color: var(--ink); border-radius: 99px; padding: 5px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.creg button .n { font-size: 11.5px; color: var(--muted); }
+.creg button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pr-grp.pr-reg { background: #f3f6fb; border: 1px solid #d5deeb; border-radius: 10px; padding: 12px 16px 10px; margin: 10px 0; }
+.pr-reg-tag { display: inline-block; font-size: 11.5px; font-weight: 600; color: #1d4f91; background: #e1eaf7; border-radius: 6px; padding: 1px 8px; margin: 0 8px 6px 0; vertical-align: 1px; }
+.pr-grp.pr-reg + .pr-grp.pr-reg { margin-top: 8px; }
+.pr-grp.pr-reg b { color: #1d3a66; }
+.own { font: inherit; font-size: 12.5px; line-height: 1.4; margin: 0 6px; padding: 2px 9px; border-radius: 99px; border: 1px dashed var(--accent); background: transparent; color: var(--accent); cursor: pointer; vertical-align: 1px; }
+.own.on { border-style: solid; background: var(--accent-soft); font-weight: 600; }
+.own-role { color: var(--muted); }
+.own-role::before { content: "· "; }
+.own-ed { display: inline-flex; gap: 6px; align-items: center; margin: 0 6px; }
+.own-ed input { font: inherit; font-size: 13px; padding: 3px 8px; border: 1px solid var(--accent); border-radius: 7px; width: 170px; }
+.own-ed button { font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--sheet); cursor: pointer; }
+.own-ed button[data-owner-save] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.creg-tip { font-size: 12.5px; color: var(--muted); margin: -4px 0 14px; }
+#closing .jc-tabs button .n { font-size: 11.5px; color: var(--muted); font-weight: 500; margin-left: 6px; background: var(--paper); border-radius: 99px; padding: 0 7px; }
+#closing .jc-tabs button.on .n { color: var(--accent); background: #fff; }
+#closing .cl-wrap { display: none; }
+body.editing #closing .cl-wrap { display: block; }
+body.editing #closing .cl-card { display: none; }
+.cl-item { font-weight: 700; font-size: 15px; line-height: 1.5; }
+.cl-who { display: inline-block; margin-top: 6px; font-size: 12.5px; color: var(--muted); background: var(--paper); border-radius: 6px; padding: 2px 8px; }
+.cl-note { margin: 8px 0 0; font-size: 14px; line-height: 1.65; }
+.cl-empty { margin: 0; padding: 20px; color: var(--muted); }
+.cflag { width: 20px; height: 14px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.14); vertical-align: -2px; margin-right: 5px; }
+.cflag.globe { width: 15px; height: 15px; box-shadow: none; border-radius: 0; color: var(--muted); }
+.creg-b { display: inline-block; font-size: 12px; white-space: nowrap; }
+#closing-table td.reg { min-width: 96px; white-space: nowrap; }
 .jt td { min-width: 170px; font-size: 13.5px; }
+/* 관할별 비교: 국가 버튼 + 카드 (PC·모바일 공통), '한눈에 비교'를 누르면 표 */
+#jurisdictions .jt-wrap { display: none; }
+#jurisdictions.jur-all .jt-wrap, body.editing #jurisdictions .jt-wrap { display: block; }
+#jurisdictions.jur-all .jc-card, body.editing #jurisdictions .jc-card { display: none; }
+.jc-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 14px; }
+.jc-tabs button { flex: none; display: inline-flex; align-items: center; gap: 2px; font: inherit; font-size: 14px; padding: 8px 16px 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
+.jc-tabs button:hover { border-color: var(--accent); }
+.jc-tabs button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+.jc-tabs .jc-cmp { margin-left: auto; gap: 6px; color: var(--muted); border-style: dashed; padding: 8px 14px; }
+.jc-tabs .jc-cmp svg { width: 15px; height: 15px; }
+.jc-tabs .jc-cmp.on { border-style: solid; }
+.jc-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.jc-head { display: flex; align-items: center; gap: 4px; padding: 14px 20px; border-bottom: 1px solid var(--line); background: linear-gradient(0deg, transparent, var(--accent-soft)); }
+.jc-head .cflag { width: 30px; height: 20px; margin-right: 8px; }
+.jc-head b { font-size: 17px; }
+.jc-head span { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+.jc-list { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.jc-list > div { padding: 16px 20px; border-top: 1px solid var(--line); }
+.jc-list > div:nth-child(-n+2) { border-top: 0; }
+.jc-list > div:nth-child(odd) { border-right: 1px solid var(--line); }
+.jc-list dt { font-weight: 700; font-size: 13px; color: var(--accent); margin-bottom: 6px; letter-spacing: .01em; }
+.jc-list dd { margin: 0; font-size: 14.5px; line-height: 1.65; }
+@media (max-width: 900px) {
+  .jc-list { grid-template-columns: minmax(0, 1fr); }
+  .jc-list > div:nth-child(odd) { border-right: 0; }
+  .jc-list > div:nth-child(2) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 680px) {
+  .jc-tabs { gap: 6px; }
+  .jc-tabs button { font-size: 13px; padding: 6px 12px 6px 9px; }
+  .jc-tabs .jc-cmp { display: none; }
+  #jurisdictions.jur-all .jt-wrap { display: none; }
+  #jurisdictions.jur-all .jc-card { display: block; }
+  .jc-head { padding: 12px 14px; }
+  .jc-list > div { padding: 12px 14px; }
+  .jc-list dd { font-size: 14px; line-height: 1.6; }
+}
 .jt td:first-child { min-width: 130px; font-weight: 600; }
 
 .contract { background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
@@ -159,7 +291,7 @@ th.sel, td.sel { background: var(--accent-soft); }
 .c-title h2 { font-family: var(--font-display); font-size: 21px; font-weight: 600; }
 .c-title .alt { color: var(--muted); font-size: 13.5px; }
 .jchip { font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-family: var(--font-mono); }
-.c-sum { margin: 0; max-width: 80ch; }
+.c-sum { margin: 0; max-width: 120ch; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 20px; font-size: 13px; margin: 0; }
 .facts div { display: grid; gap: 1px; }
 .facts dt { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
@@ -227,7 +359,8 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
 .clause:target { background: var(--rec-soft); }
 .jn { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13.5px; display: grid; gap: 4px; }
 .jn h4 { margin: 0; font-size: 12px; color: var(--muted); font-weight: 600; }
-.jn div { display: grid; grid-template-columns: 64px 1fr; gap: 8px; }
+.jn div { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+.jn .jflag { display: inline-flex; align-items: center; white-space: nowrap; font-size: 12.5px; font-weight: 600; margin-top: 2px; align-self: start; }
 .jn .jchip { justify-self: start; align-self: start; margin-top: 2px; }
 /* Edit mode */
 .editing [data-ek], .editing [data-ak] { outline: 1px dashed color-mix(in srgb, var(--edit) 55%, transparent); outline-offset: 2px; border-radius: 3px; cursor: text; }
@@ -245,6 +378,54 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
 .add-row button { border: 1px dashed var(--edit); color: var(--edit); background: transparent; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
 .model.placeholder { display: none; }
 .editing .model.placeholder { display: block; opacity: .75; }
+
+
+/* ---------- 앱형 내비게이션: PC 왼쪽 사이드바 · 모바일 하단 탭바 ---------- */
+.secnav .sn-g { display: none; }
+.secnav .sn-i { display: none; }
+.tabbar, .gsheet { display: none; }
+#sourcing .so-tabs { display: none !important; }
+@media (min-width: 1100px) {
+  body { padding-left: 232px; }
+  .secnav { position: fixed; left: 0; top: 0; bottom: 0; width: 232px; border-top: 0; border-right: 1px solid var(--line); background: var(--sheet); overflow-y: auto; z-index: 20; }
+  .secnav-in { flex-direction: column; gap: 2px; padding: 20px 12px 28px; overflow: visible; max-width: none; }
+  .secnav .sn-g { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; color: var(--muted); padding: 14px 12px 6px; }
+  .secnav .sn-g:first-child { padding-top: 4px; }
+  .secnav .sep { display: none; }
+  .secnav a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; font-size: 14px; color: var(--ink); white-space: nowrap; }
+  .secnav a.on { color: var(--accent); background: var(--accent-soft); }
+  .secnav .sn-i { display: block; width: 18px; height: 18px; flex: none; }
+  html { scroll-padding-top: 96px; }
+  nav.toc { top: 96px; }
+  .so-tabs { display: none !important; }
+}
+@media (max-width: 760px) {
+  :root { --tabbar-h: 64px; }
+  body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+  .secnav { display: none; }
+  .brand .brand-sub { display: none; }
+  .bar-in { padding: 10px 14px; }
+  .search { flex: 1 1 100%; }
+  html { scroll-padding-top: 120px; }
+  .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding: 4px 4px env(safe-area-inset-bottom); background: rgba(255,255,255,.97); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(16,24,40,.05); }
+  .tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: none; font-size: 11px; font-weight: 500; color: var(--muted); min-height: 52px; cursor: pointer; }
+  .tabbar button svg { width: 23px; height: 23px; }
+  .tabbar button.on { color: var(--accent); font-weight: 600; }
+  .gsheet:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 60; background: rgba(20,32,51,.45); }
+  .gsheet-in { position: absolute; left: 0; right: 0; bottom: 0; max-height: 82vh; overflow-y: auto; background: var(--sheet); border-radius: 18px 18px 0 0; padding: 6px 16px calc(20px + env(safe-area-inset-bottom)); }
+  .gsheet-h { position: sticky; top: 0; background: var(--sheet); display: flex; align-items: center; padding: 14px 4px 10px; }
+  .gsheet-grab { position: absolute; left: 50%; top: 4px; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--line); }
+  .gsheet-h b { font-size: 17px; }
+  .gsheet-h button { margin-left: auto; width: 40px; height: 40px; border: 0; border-radius: 10px; background: var(--paper); font-size: 22px; line-height: 1; cursor: pointer; }
+  .gsheet-list { display: flex; flex-direction: column; }
+  .gsheet-list .sep { height: 1px; background: var(--line); margin: 8px 0; }
+  .gsheet-list .sn-g { font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 6px 4px; }
+  .gsheet-list a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 15px; }
+  .gsheet-list a.on, .gsheet-list a:active { background: var(--accent-soft); color: var(--accent); }
+  .gsheet-list .sn-i { width: 20px; height: 20px; flex: none; color: var(--accent); }
+  body.sheet-open { overflow: hidden; }
+  .so-tabs { display: none !important; }
+}
 
 @media (max-width: 980px) {
   .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -291,8 +472,8 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
 <body>
 <header class="bar">
   <div class="bar-in">
-    <div class="brand"><a href="#top" class="logo" id="logo" title="맨 위로 이동" aria-label="맨 위로 이동"></a><div class="brand-txt"><h1 id="t-title" class="to-top" title="맨 위로 이동"></h1><p id="t-sub" class="brand-sub"></p></div></div>
-    <div class="controls"><button type="button" class="ghost" id="toggle-compact"></button></div>
+    <div class="brand"><a href="#sourcing" class="logo" id="logo" title="투자 맵 첫 화면으로" aria-label="투자 맵 첫 화면으로"></a><div class="brand-txt"><h1 id="t-title" class="to-top" title="맨 위로 이동"></h1><p id="t-sub" class="brand-sub"></p></div></div>
+    <div class="controls" style="display:none"><button type="button" class="ghost" id="toggle-compact" hidden></button></div>
     <div class="search" id="search-box"><div class="search-row"><input id="q" type="search" autocomplete="off" aria-label="검색" aria-controls="sr-panel"><span class="sr-nav" id="sr-nav" hidden><span id="sr-count"></span><button type="button" id="sr-prev" aria-label="이전 결과">▲</button><button type="button" id="sr-next" aria-label="다음 결과">▼</button></span></div>
       <div class="sr-panel" id="sr-panel" role="listbox" hidden></div></div>
     <div class="controls"><button type="button" class="btn-edit" id="toggle-edit" aria-pressed="false" hidden></button></div>
@@ -301,8 +482,25 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
   <div class="editbar" id="editbar" hidden><div class="bar-in"><b id="t-edithelp-h"></b><span id="t-edithelp"></span><span class="save-state" id="save-state"></span></div></div>
 </header>
 
+<nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
+  <button type="button" data-tb="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>투자 맵</button>
+  <button type="button" data-tb="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>기업 조회</button>
+  <button type="button" data-tb="nw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>네트워크</button>
+  <button type="button" data-tb="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>가이드</button>
+  <button type="button" data-tb="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8 11h6"/></svg>검색</button>
+</nav>
+<div class="gsheet" id="guide-sheet" hidden><div class="gsheet-in" role="dialog" aria-modal="true" aria-label="가이드 메뉴"><div class="gsheet-h"><span class="gsheet-grab"></span><b>가이드</b><button type="button" data-sheet-close aria-label="닫기">×</button></div><nav class="gsheet-list" id="guide-sheet-list"></nav></div></div>
+
 <div class="wrap" id="top">
   <main id="main">
+    <section id="sourcing">
+      <div class="sec-h"><h2 id="t-sourcing"></h2></div>
+      <div id="sourcing-body"></div>
+    </section>
+    <section id="valuation">
+      <div class="sec-h"><h2 id="t-valuation"></h2></div>
+      <div id="valuation-body"></div>
+    </section>
     <section id="assumptions">
       <div class="sec-h"><h2 id="t-assume"></h2></div>
       <p class="lead" id="t-assume-lead"></p>
@@ -311,7 +509,21 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
     <section id="jurisdictions">
       <div class="sec-h"><h2 id="t-jur"></h2></div>
       <p class="lead" id="t-jur-lead"></p>
-      <div class="tbl-wrap"><table class="jt" id="jur-table"></table></div>
+      <div id="jur-cards"></div>
+      <div class="tbl-wrap jt-wrap"><table class="jt" id="jur-table"></table></div>
+    </section>
+    <section id="process">
+      <div class="sec-h"><h2 id="t-process"></h2></div>
+      <div id="process-body"></div>
+    </section>
+    <section id="closing">
+      <div class="sec-h"><h2 id="t-closing"></h2></div>
+      <p class="lead" id="t-closing-lead"></p>
+      <div class="jc-tabs" id="closing-reg"></div>
+      <p class="creg-tip" id="closing-tip"></p>
+      <div class="jc-card cl-card" id="closing-cards"></div>
+      <div class="tbl-wrap cl-wrap"><table class="stack" id="closing-table"></table></div>
+      <div class="add-row" id="closing-add" style="border:0;padding:10px 0" hidden><button type="button" data-act="add-closing">+ 항목 추가</button></div>
     </section>
     <section id="matrix">
       <div class="sec-h"><h2 id="t-matrix"></h2><span class="count" id="t-matrix-lead"></span></div>
@@ -321,12 +533,6 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
     <div class="legend" id="legend"></div>
     <div id="contracts" style="display:grid;gap:28px"></div>
     <div class="empty" id="empty" hidden></div>
-    <section id="closing">
-      <div class="sec-h"><h2 id="t-closing"></h2></div>
-      <p class="lead" id="t-closing-lead"></p>
-      <div class="tbl-wrap"><table class="stack" id="closing-table"></table></div>
-      <div class="add-row" id="closing-add" style="border:0;padding:10px 0" hidden><button type="button" data-act="add-closing">+ 항목 추가</button></div>
-    </section>
     <section id="refs" class="refs">
       <div class="sec-h"><h2 id="t-refs"></h2></div>
       <p class="lead" id="t-refs-lead"></p>
@@ -336,23 +542,34 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
   </main>
 </div>
 
-<script src="logo.js?v=202611171426"></script>
-<script src="data-a.js?v=202611171426"></script>
-<script src="data-b.js?v=202611171426"></script>
-<script src="data-c.js?v=202611171426"></script>
-<script src="data-d.js?v=202611171426"></script>
-<script src="data-e.js?v=202611171426"></script>
-<script src="data-f.js?v=202611171426"></script>
-<script src="data-g.js?v=202611171426"></script>
-<script src="data-h.js?v=202611171426"></script>
-<script src="data-i.js?v=202611171426"></script>
-<script src="data-j.js?v=202611171426"></script>
-<script src="data-k.js?v=202611171426"></script>
-<script src="templates.js?v=202611171426" defer></script>
-<script src="snapshot.js?v=202611171426"></script>
-<script src="tpl-data.js?v=202611171426"></script>
-<script src="docgen.js?v=202611171426"></script>
-<script src="docx.js?v=202611171426" defer></script>
+<script src="logo.js?v=202612171015"></script>
+<script src="data-a.js?v=202612171015"></script>
+<script src="data-b.js?v=202612171015"></script>
+<script src="data-c.js?v=202612171015"></script>
+<script src="data-d.js?v=202612171015"></script>
+<script src="data-e.js?v=202612171015"></script>
+<script src="data-f.js?v=202612171015"></script>
+<script src="data-g.js?v=202612171015"></script>
+<script src="data-h.js?v=202612171015"></script>
+<script src="data-i.js?v=202612171015"></script>
+<script src="data-j.js?v=202612171015"></script>
+<script src="data-k.js?v=202612171015"></script>
+<script src="data-l.js?v=202612171015"></script>
+<script src="data-m.js?v=202612171015"></script>
+<script src="data-n.js?v=202612171015"></script>
+<script src="data-gloss.js?v=202612171015"></script>
+<script src="jszip.min.js?v=202612171015" defer></script>
+<script src="rec-xlsx.js?v=202612171015" defer></script>
+<script src="calc-help.js?v=202612171015" defer></script>
+<script src="calc.js?v=202612171015" defer></script>
+<script src="nw-sample.js?v=202612171015" defer></script>
+<script src="sourcing.js?v=202612171015" defer></script>
+<script src="templates.js?v=202612171015" defer></script>
+<script src="snapshot.js?v=202612171015"></script>
+<script src="config.js?v=202612171015"></script>
+<script src="tpl-data.js?v=202612171015"></script>
+<script src="docgen.js?v=202612171015"></script>
+<script src="docx.js?v=202612171015" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
@@ -365,7 +582,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
       addModel: "모델 문구를 입력하세요", ph: "내용을 입력하세요", newName: "새 조항", levelHint: "등급을 눌러 바꾸기",
       dbNote: "수정 내용은 이 페이지의 공유 저장소에 기록되며, 페이지 소유자와 편집자(Editor) 권한을 가진 사람만 고칠 수 있습니다.",
       grp: { doc: "계약서", common: "공통", kr: "한국", us: "미국", local: "현지법", common2: "공통" },
-      flow: "계약 흐름과 예시", flowLead: "6개 문서가 딜 단계별로 언제 쓰이는지와 구속력 범위입니다. 버튼을 누르면 예시 계약서(.docx)를 내려받습니다. 파일은 누를 때마다 현재 페이지 내용으로 새로 만들어져, 조항명 수정과 부록 체크리스트(정의·Red flag·관할별 유의사항 등)에 편집 내용이 반영됩니다. 한글본은 한국법, 영문본은 해외 딜(싱가포르법 기본, 관할별 주석 포함) 기준입니다.",
+      flow: "계약서", flowLead: "6개 문서가 딜 단계별로 언제 쓰이는지와 구속력 범위입니다. 버튼을 누르면 예시 계약서(.docx)를 내려받습니다. 파일은 누를 때마다 현재 페이지 내용으로 새로 만들어져, 조항명 수정과 부록 체크리스트(정의·Red flag·관할별 유의사항 등)에 편집 내용이 반영됩니다. 한글본은 한국법, 영문본은 해외 딜(싱가포르법 기본, 관할별 주석 포함) 기준입니다.",
       colStage: "단계", colBind: "구속력", colWho2: "통상 초안 작성", colFile: "예시 양식", dlKo: "한글 .docx", dlEn: "English .docx", dlFail: "다운로드할 수 없습니다. 파일을 불러오지 못했거나 이 화면에서 다운로드가 막혀 있습니다.", dlDeclined: "다운로드를 취소했습니다.", jn: "관할별 유의사항" },
     en: { jurAll: "All", jur: "Jurisdiction comparison", jurLead: "Entity forms, standard documents and regulatory differences across the five markets. Clause-level notes by jurisdiction sit under each clause.",
       refs: "Statutes and sources", refsLead: "Footnote numbers in the text link here. Items marked commentary are law-firm or press explanations, not primary text.",
@@ -459,6 +676,9 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
     var set = function (id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; };
     set("t-title", T("title", U("title")));
     set("t-sub", T("sub", "한화투자증권 미래전략실 Investment Pod 26.11.18"));
+    set("t-process", T("process", "투자 프로세스"));
+    set("t-sourcing", T("sourcing", "딜소싱"));
+    set("t-valuation", T("valuation", "가치평가"));
     set("t-assume", T("assume", U("assumptions")));
     set("t-assume-lead", T("assume-lead", U("assumptionsLead")));
     set("t-jur", T("jur", V("jur")));
@@ -514,6 +734,201 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
       return "<tr><td>" + ed("j~" + r.id + "~item~" + lang, L(r.item)) + "</td>" + cols.map(function (j) { return "<td>" + ed("j~" + r.id + "~" + j.id + "~" + lang, L(r[j.id])) + "</td>"; }).join("") + "</tr>";
     }).join("");
     document.getElementById("jur-table").innerHTML = h + "</tbody>";
+    /* 모바일: 국가를 하나 골라 항목을 카드로 보여 줌 */
+    var all = G.jurisdictions, cur = all.filter(function (j) { return j.id === state.jurM; })[0] || all[0];
+    var allOn = !!state.jurAll;
+    document.getElementById("jurisdictions").classList.toggle("jur-all", allOn);
+    var m = '<div class="jc-tabs" role="tablist">' + all.map(function (j) { var on = !allOn && j.id === cur.id; return '<button type="button" role="tab" data-jurm="' + j.id + '" class="' + (on ? "on" : "") + '" aria-selected="' + on + '">' + flagIcon(j.id, j[lang]) + esc(j[lang]) + "</button>"; }).join("") +
+      '<button type="button" class="jc-cmp' + (allOn ? " on" : "") + '" data-jurm="ALL"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12M6 3v10M10 3v10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>' + (lang === "ko" ? "5개국 한눈에 비교" : "Compare all") + "</button></div>";
+    m += '<div class="jc-card"><div class="jc-head">' + flagIcon(cur.id, cur[lang]) + "<b>" + esc(cur[lang]) + '</b><span>' + G.jurTable.length + (lang === "ko" ? "개 항목" : " items") + '</span></div><dl class="jc-list">' + G.jurTable.map(function (r) {
+      resetAbbr();
+      return "<div><dt>" + hi(xa(ev("j~" + r.id + "~item~" + lang, L(r.item)))) + "</dt><dd>" + hi(xa(ev("j~" + r.id + "~" + cur.id + "~" + lang, L(r[cur.id])))) + "</dd></div>";
+    }).join("") + "</dl></div>";
+    document.getElementById("jur-cards").innerHTML = m;
+  }
+
+  /* ---------- Glossary (투자 프로세스 용어 설명) ---------- */
+  var GL = (G.gloss || []).map(function (g, i) { return { i: i, pats: g[1] }; });
+  var GL_RE = null, GL_MAP = [];
+  (function () {
+    var parts = [];
+    GL.forEach(function (g) { g.pats.forEach(function (p) { parts.push({ p: p, i: g.i, len: p.replace(/\\./g, "x").length }); }); });
+    parts.sort(function (a, b) { return b.len - a.len; });
+    GL_MAP = parts.map(function (x) { return { re: new RegExp("^(?:" + x.p + ")$", "i"), i: x.i }; });
+    var src = parts.map(function (x) { return /^[A-Za-z]/.test(x.p) ? "\\b(?:" + x.p + ")\\b" : "(?:" + x.p + ")"; }).join("|");
+    if (src) GL_RE = new RegExp(src, "gi");
+  })();
+  function glossify(root) {
+    if (!GL_RE || !root) return;
+    var parts = root.querySelectorAll(".pr-stage, .pr-block:not(.pr-details)");
+    if (parts.length) { Array.prototype.forEach.call(parts, function (el) { glossifyOne(el, {}); }); return; }
+    glossifyOne(root, {});
+  }
+  function glossifyOne(root, seen) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentNode;
+      if (p.closest && p.closest("button, a, .gl, [contenteditable=true], input, textarea, abbr")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    } });
+    var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      var t = n.nodeValue; GL_RE.lastIndex = 0; if (!GL_RE.test(t)) return; GL_RE.lastIndex = 0;
+      var frag = document.createDocumentFragment(), last = 0, m;
+      while ((m = GL_RE.exec(t))) {
+        var hit = m[0], idx = -1;
+        for (var k = 0; k < GL_MAP.length; k++) if (GL_MAP[k].re.test(hit)) { idx = GL_MAP[k].i; break; }
+        if (idx < 0 || seen[idx]) continue;
+        seen[idx] = 1;
+        if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+        var b = document.createElement("button"); b.type = "button"; b.className = "gl"; b.setAttribute("data-gl", idx); b.textContent = hit; b.title = "용어 설명";
+        frag.appendChild(b); last = m.index + hit.length;
+      }
+      if (last === 0) return;
+      if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  var glPop = null;
+  function closeGloss() { if (glPop) { glPop.remove(); glPop = null; } }
+  function openGloss(btn) {
+    closeGloss();
+    var g = (G.gloss || [])[+btn.getAttribute("data-gl")]; if (!g) return;
+    var d = document.createElement("div"); d.className = "gl-pop"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", g[0]);
+    d.innerHTML = '<div class="gl-h"><b>' + esc(g[0]) + '</b><button type="button" class="gl-x" aria-label="닫기">×</button></div><p>' + esc(g[2]) + "</p>" +
+      (g[3] ? '<h5>실무 포인트</h5><p>' + esc(g[3]) + "</p>" : "") +
+      ((g[4] || []).length ? '<h5>관련 법령</h5><ul>' + g[4].map(function (l) { return '<li><a href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + "</a></li>"; }).join("") + "</ul>" : "") +
+      '<p class="gl-note">일반 설명이며 법률자문이 아닙니다. 딜별 적용 여부는 법무·준법감시와 확인하세요.</p>';
+    document.body.appendChild(d); glPop = d;
+    var r = btn.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
+    if (W > 640) {
+      var w = Math.min(420, W - 24), left = Math.max(12, Math.min(W - w - 12, r.left));
+      d.style.width = w + "px"; d.style.left = left + "px";
+      var below = r.bottom + 8, h = d.offsetHeight;
+      d.style.top = (below + h > H - 12 && r.top - h - 8 > 12 ? r.top - h - 8 : Math.min(below, H - h - 12)) + "px";
+    } else d.classList.add("gl-sheet");
+    var x = d.querySelector(".gl-x"); if (x) x.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".gl");
+    if (b) { e.preventDefault(); if (glPop && glPop._src === b) { closeGloss(); return; } openGloss(b); if (glPop) glPop._src = b; return; }
+    if (glPop && (e.target.closest(".gl-x") || !e.target.closest(".gl-pop"))) closeGloss();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && glPop) closeGloss(); });
+  window.addEventListener("scroll", function () { if (glPop && !glPop.classList.contains("gl-sheet")) closeGloss(); }, { passive: true });
+
+  /* ---------- Investment process ---------- */
+  function ownerChip(key) {
+    var nm = (window.GUIDE && GUIDE.ownerAll ? GUIDE.ownerAll() : {})[key] || "";
+    return '<button type="button" class="own' + (nm ? " on" : "") + '" data-owner="' + esc(key) + '" title="담당자 ' + (nm ? "수정" : "입력") + '">' + (nm ? esc(nm) : "+ 담당자") + "</button>";
+  }
+  function collabLine(l) {
+    var i = l.indexOf(":"), dept = i < 0 ? l : l.slice(0, i).trim(), role = i < 0 ? "" : l.slice(i + 1).trim();
+    return "<b>" + esc(dept) + "</b> " + ownerChip(dept + "|" + role) + (role ? '<span class="own-role">' + esc(role) + "</span>" : "");
+  }
+  var ownersSeen = "";
+  document.addEventListener("so-data", function () {
+    var cur = JSON.stringify((GUIDE.ownerAll && GUIDE.ownerAll()) || {});
+    if (cur === ownersSeen || state.editing || document.querySelector(".own-ed")) return;
+    ownersSeen = cur; renderProcess();
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-owner]");
+    if (b) {
+      if (!GUIDE.ownerReady || !GUIDE.ownerReady()) { (GUIDE.flash || alert)("담당자는 딜소싱에 팀 비밀번호를 입력한 뒤(GitHub) 또는 편집 권한이 있는 계정(claude.ai)에서 입력할 수 있습니다."); return; }
+      var key = b.getAttribute("data-owner"), nm = GUIDE.ownerAll()[key] || "";
+      var sp = document.createElement("span"); sp.className = "own-ed";
+      sp.innerHTML = '<input data-owner-in="' + esc(key) + '" value="' + esc(nm) + '" placeholder="이름 직급 (예: 홍길동 차장)"><button type="button" data-owner-save>저장</button><button type="button" data-owner-cancel>취소</button>';
+      b.replaceWith(sp); sp.querySelector("input").focus(); return;
+    }
+    var sv = e.target.closest("[data-owner-save]"), cc = e.target.closest("[data-owner-cancel]");
+    if (sv || cc) {
+      var ed2 = (sv || cc).closest(".own-ed"), inp = ed2.querySelector("input");
+      if (sv) { GUIDE.ownerSet(inp.getAttribute("data-owner-in"), inp.value.trim()); if (GUIDE.flash) GUIDE.flash("담당자를 저장했습니다"); }
+      ed2.remove(); ownersSeen = JSON.stringify(GUIDE.ownerAll()); renderProcess();
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    var inp = e.target.closest && e.target.closest("[data-owner-in]"); if (!inp) return;
+    if (e.key === "Enter") { e.preventDefault(); inp.parentNode.querySelector("[data-owner-save]").click(); }
+    if (e.key === "Escape") inp.parentNode.querySelector("[data-owner-cancel]").click();
+  });
+  function renderProcess() {
+    var P = G.process, box = document.getElementById("process-body");
+    if (!P || !box) return;
+    var E = function (k, v, tag, cls) { return ed("p~" + k, v, tag, cls); };
+    var h = [];
+    resetAbbr();
+    h.push('<div class="pr-block"><h3 class="pr-h">' + E("h-nature", "Investment Pod 전략투자의 성격") + "</h3><dl class=\"pr-kv\">" + P.nature.map(function (r, i) {
+      return "<div><dt>" + E("nat~" + i + "~k", r[0]) + "</dt><dd>" + E("nat~" + i + "~v", r[1]) + "</dd></div>";
+    }).join("") + "</dl></div>");
+    /* overview stepper */
+    h.push('<div class="pr-block"><h3 class="pr-h">' + E("h-steps", "단계별 개요") + '</h3><ol class="pr-steps">' + P.stages.map(function (st) {
+      return '<li class="pr-step"><a class="pr-step-h" href="#pr-' + st.id + '"><span class="pr-no">' + esc(st.no) + "</span>" + E(st.id + "~name", st.name) + "</a><ul>" + st.steps.map(function (x, i) {
+        return "<li><span class=\"pr-task\">" + E(st.id + "~step~" + i + "~t", x[0]) + "</span>" + (x[1] || state.editing ? '<span class="pr-out">' + E(st.id + "~step~" + i + "~o", x[1]) + "</span>" : "") + "</li>";
+      }).join("") + "</ul></li>";
+    }).join("") + "</ol></div>");
+    /* roles */
+    h.push('<div class="pr-block"><h3 class="pr-h">' + E("h-roles", "관련 부서별 역할") + '</h3><p class="pr-note">' + E("roles-note", P.rolesNote) + '</p><div class="tbl-wrap"><table class="stack pr-roles"><thead><tr><th>' + E("rc~0", "부서") + "</th><th>" + E("rc~1", "담당자") + "</th><th>" + E("rc~2", "역할") + "</th></tr></thead><tbody>" + P.roles.map(function (r, i) {
+      return "<tr><td>" + E("role~" + i + "~d", r[0]) + '</td><td data-l="담당자">' + (state.editing || !r[2] || r[0] === "Investment Pod" ? E("role~" + i + "~p", r[1]) : ownerChip(r[0] + "|" + r[2])) + '</td><td data-l="역할">' + E("role~" + i + "~r", r[2]) + "</td></tr>";
+    }).join("") + "</tbody></table></div></div>");
+    /* stage details */
+    h.push('<div class="pr-block pr-details"><h3 class="pr-h">' + E("h-detail", "단계별 상세 내용") + "</h3>" + P.stages.map(function (st) {
+      resetAbbr();
+      var k = st.id + "~";
+      var o = '<div class="pr-stage' + (st.draft ? " draft" : "") + '" id="pr-' + st.id + '"><h4 class="pr-sh"><span class="pr-no">' + esc(st.no) + "</span>" + ed("p~" + k + "name", st.name) + (st.draft ? '<span class="pr-tag">작성 중</span>' : "") + "</h4>";
+      if (st.intro.length) o += '<ul class="pr-intro">' + st.intro.map(function (t, i) { return "<li>" + E(k + "intro~" + i, t) + "</li>"; }).join("") + "</ul>";
+      if (st.table.length) o += '<dl class="pr-kv pr-tbl">' + st.table.map(function (r, i) {
+        var lines = r[1];
+        var isCol = r[0] === "협업 부서" && !state.editing;
+        var cell = function (j, l) { return isCol ? '<span class="own-line">' + collabLine(ev("p~" + k + "t~" + i + "~" + j, l)) + "</span>" : E(k + "t~" + i + "~" + j, l); };
+        var body = lines.length === 1 ? cell(0, lines[0]) : "<ol>" + lines.map(function (l, j) { return "<li>" + cell(j, l) + "</li>"; }).join("") + "</ol>";
+        var cm = r[2];
+        if (cm && cm.rows) body += '<div class="tbl-wrap pr-cmp-w"><table class="pr-cmp"><thead><tr>' + cm.head.map(function (hd, hi) { return "<th>" + E(k + "t~" + i + "~ch~" + hi, hd) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          cm.rows.map(function (row, ri) { return "<tr>" + row.map(function (c, ci) { return (ci ? "<td>" : "<th>") + E(k + "t~" + i + "~c~" + ri + "~" + ci, c) + (ci ? "</td>" : "</th>"); }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+        return "<div><dt>" + E(k + "t~" + i + "~k", r[0]) + "</dt><dd>" + body + "</dd></div>";
+      }).join("") + "</dl>";
+      st.subs.forEach(function (sb, si) {
+        var sk = k + "sub~" + si + "~";
+        o += '<div class="pr-sub"><h5><span class="pr-sn">' + (si + 1) + "</span>" + E(sk + "h", sb.h) + "</h5>";
+        o += sb.desc.map(function (d, di) { return "<p>" + E(sk + "d~" + di, d) + "</p>"; }).join("");
+        sb.groups.forEach(function (g, gi) {
+          o += '<div class="pr-grp' + (g.reg ? " pr-reg" : "") + '">' + (g.reg ? '<span class="pr-reg-tag">사내 규정</span>' : "") + '<b>' + E(sk + "g~" + gi + "~h", g.h) + "</b><ul>" + g.items.map(function (it, ii) { return "<li>" + E(sk + "g~" + gi + "~" + ii, it) + "</li>"; }).join("") + "</ul></div>";
+        });
+        o += "</div>";
+      });
+      return o + "</div>";
+    }).join("") + "</div>");
+    box.innerHTML = h.join("");
+    box.classList.toggle("compact", state.compact && !state.editing);
+    if (!state.editing) glossify(box);
+  }
+
+  /* ---------- Valuation ---------- */
+  function renderValuation() {
+    var VA = G.valuation, box = document.getElementById("valuation-body");
+    if (!VA || !box) return;
+    var E = function (k, v, tag, cls, na) { return ed("v~" + k, v, tag, cls, na); };
+    var h = [];
+    resetAbbr();
+    h.push('<p class="lead">' + E("lead", VA.stageNote) + "</p>");
+    h.push('<div class="va-btns" style="margin:-6px 0 18px"><button type="button" class="va-calc" data-calc="records">내 평가 기록 ›</button></div>');
+    h.push('<div class="pr-block"><h3 class="pr-h">' + E("h-stage", "단계별로 주로 쓰는 방법") + '</h3><div class="tbl-wrap"><table class="stack"><thead><tr><th>' + E("sc~0", "투자 단계") + "</th><th>" + E("sc~1", "주된 방법") + "</th><th>" + E("sc~2", "핵심 포인트") + "</th></tr></thead><tbody>" + VA.stages.map(function (r, i) {
+      return '<tr><td class="doc">' + E("st~" + i + "~0", r[0]) + '</td><td data-l="주된 방법">' + E("st~" + i + "~1", r[1]) + '</td><td data-l="핵심 포인트">' + E("st~" + i + "~2", r[2]) + "</td></tr>";
+    }).join("") + "</tbody></table></div></div>");
+    var F = [["what", "개념"], ["how", "계산"], ["use", "언제 쓰나"], ["watch", "주의"]];
+    h.push('<div class="pr-block"><h3 class="pr-h">' + E("h-methods", "주요 평가 방법") + '</h3><div class="va-grid">' + VA.methods.map(function (m) {
+      resetAbbr();
+      var k = "m~" + m.id + "~";
+      return '<div class="va-card"><h4>' + E(k + "name", m.name, "span", "", true) + '<span class="va-en">' + E(k + "en", m.en, "span", "", true) + '</span></h4><dl>' + F.map(function (f) {
+        return '<div class="va-' + f[0] + '"><dt>' + E("f~" + f[0], f[1]) + "</dt><dd>" + E(k + f[0], m[f[0]]) + "</dd></div>";
+      }).join("") + '</dl><div class="va-btns"><button type="button" class="va-calc" data-calc="' + m.id + '">간이 계산기 ›</button>' + (m.id === "dcf" ? '<button type="button" class="va-calc va-x" data-calc="dcfx">상세평가 ›</button>' : "") + "</div></div>";
+    }).join("") + "</div></div>");
+    resetAbbr();
+    h.push('<div class="pr-block"><h3 class="pr-h">' + E("h-notes", "실무 체크") + '</h3><dl class="pr-kv">' + VA.notes.map(function (r, i) {
+      return "<div><dt>" + E("n~" + i + "~k", r[0]) + "</dt><dd>" + E("n~" + i + "~v", r[1]) + "</dd></div>";
+    }).join("") + "</dl></div>");
+    box.innerHTML = h.join("");
   }
 
   /* ---------- Flow + downloads ---------- */
@@ -537,33 +952,74 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
   }
 
   /* ---------- Closing ---------- */
+  var closeReg = "ALL";
+  var CREGS = G.closingRegions || [["ALL", "공통", "🌐"]];
+  function regOfText(t) { t = String(t || ""); for (var i = 1; i < CREGS.length; i++) if (t.indexOf(CREGS[i][1]) >= 0) return CREGS[i][0]; return "ALL"; }
+  /* 국기 아이콘: Windows는 국기 이모지를 'US'처럼 글자로 보여주므로 SVG로 그립니다 */
+  var FLAG = {
+    US: '<rect width="30" height="20" fill="#fff"/><path d="M0 0h30M0 3.08h30M0 6.15h30M0 9.23h30M0 12.3h30M0 15.4h30M0 18.46h30" stroke="#b22234" stroke-width="1.54" transform="translate(0 .77)"/><rect width="13" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.5" cy="2.2" r=".7"/><circle cx="6.5" cy="2.2" r=".7"/><circle cx="10.5" cy="2.2" r=".7"/><circle cx="4.5" cy="5.4" r=".7"/><circle cx="8.5" cy="5.4" r=".7"/><circle cx="2.5" cy="8.6" r=".7"/><circle cx="6.5" cy="8.6" r=".7"/><circle cx="10.5" cy="8.6" r=".7"/></g>',
+    SG: '<rect width="30" height="10" fill="#ef3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="7" cy="5" r="3.6" fill="#fff"/><circle cx="8.4" cy="5" r="3.4" fill="#ef3340"/><g fill="#fff"><circle cx="11.2" cy="3" r=".7"/><circle cx="9.7" cy="4.4" r=".7"/><circle cx="12.7" cy="4.4" r=".7"/><circle cx="10.3" cy="6.3" r=".7"/><circle cx="12.1" cy="6.3" r=".7"/></g>',
+    AE: '<rect width="30" height="6.67" fill="#00732f"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#000"/><rect width="8" height="20" fill="#ff0000"/>',
+    TH: '<rect width="30" height="20" fill="#a51931"/><rect y="3.33" width="30" height="13.33" fill="#f4f5f8"/><rect y="6.67" width="30" height="6.67" fill="#2d2a4a"/>',
+    KR: '<rect width="30" height="20" fill="#fff"/><g transform="translate(15 10) rotate(33.7)"><path d="M-5 0a5 5 0 0 1 10 0a2.5 2.5 0 0 1 -5 0a2.5 2.5 0 0 0 -5 0z" fill="#cd2e3a"/><path d="M-5 0a5 5 0 0 0 10 0a2.5 2.5 0 0 0 -5 0a2.5 2.5 0 0 1 -5 0z" fill="#0047a0"/></g><g stroke="#000" stroke-width="1"><path d="M3.5 3.6l3-2.4M4.2 4.5l3-2.4M4.9 5.4l3-2.4M22.6 14.6l3 2.4M23.3 13.7l3 2.4M24 12.8l3 2.4M22.6 5.4l3-2.4M23.3 6.3l3-2.4M24 7.2l3-2.4M3.5 16.4l3 2.4M4.2 15.5l3 2.4M4.9 14.6l3 2.4"/></g>'
+  };
+  function flagIcon(code, label) {
+    if (FLAG[code]) return '<svg class="cflag" viewBox="0 0 30 20" role="img" aria-label="' + esc(label || code) + '">' + FLAG[code] + "</svg>";
+    return '<svg class="cflag globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="10" cy="10" rx="3.6" ry="8.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2 10h16M3.4 5.6h13.2M3.4 14.4h13.2" stroke="currentColor" stroke-width="1.1" fill="none"/></svg>';
+  }
+  function regBadge(code) { var r = CREGS.filter(function (x) { return x[0] === code; })[0] || CREGS[0]; return '<span class="creg-b">' + flagIcon(r[0], r[1]) + esc(r[1]) + "</span>"; }
   function renderClosing() {
     var q = state.q.toLowerCase(), lang = state.lang;
     var hit = function (arr) { return !q || arr.join(" ").toLowerCase().indexOf(q) >= 0; };
-    var h = "<thead><tr><th>" + esc(U("colItem")) + "</th><th>" + esc(U("colDeal")) + "</th><th>" + esc(U("colWho")) + "</th><th>" + esc(U("colNote")) + "</th>" + (state.editing ? "<th></th>" : "") + "</tr></thead><tbody>";
+    var inReg = function (code) { return q || closeReg === code; };
+    var addedIds = Object.keys(added).filter(function (id) { return added[id].cid === "__closing"; });
+    var cnt = {}; G.closing.forEach(function (r) { cnt[r.reg || "ALL"] = (cnt[r.reg || "ALL"] || 0) + 1; });
+    addedIds.forEach(function (id) { var c = regOfText(added[id].deal && added[id].deal[lang]); cnt[c] = (cnt[c] || 0) + 1; });
+    document.getElementById("closing-reg").innerHTML = CREGS.map(function (r) {
+      var n = cnt[r[0]] || 0;
+      var on = !q && closeReg === r[0];
+      return '<button type="button" role="tab" data-creg="' + r[0] + '" class="' + (on ? "on" : "") + '" aria-selected="' + on + '">' + flagIcon(r[0], r[1]) + esc(r[1]) + '<span class="n">' + n + "</span></button>";
+    }).join("");
+    document.getElementById("closing-tip").textContent = "공통은 모든 딜에서 당사가 챙길 항목, 국가는 투자 대상 회사 소재지 기준입니다. 기한·세율은 일반 기준이니 딜마다 현지 자문으로 확인하세요.";
+    var cards = [];
+    var h = "<thead><tr><th>" + esc(U("colDeal")) + "</th><th>" + esc(U("colItem")) + "</th><th>" + esc(U("colWho")) + "</th><th>" + esc(U("colNote")) + "</th>" + (state.editing ? "<th></th>" : "") + "</tr></thead><tbody>";
     var rows = G.closing.map(function (r) {
       resetAbbr();
+      if (!inReg(r.reg || "ALL")) return "";
       var base = "z~" + slug(r.item.en) + "~";
       var hidden = edits[base + "hidden"];
       if (hidden && !state.editing) return "";
-      var vals = ["cat", "item", "deal", "who", "note"].map(function (f) { return ev(base + f + "~" + lang, L(r[f])); });
-      if (!hit(vals)) return "";
+      var vals = ["cat", "item", "who", "note"].map(function (f) { return ev(base + f + "~" + lang, L(r[f])); });
+      if (!hit(vals.concat([regBadge(r.reg || "ALL")]))) return "";
+      if (!hidden) cards.push({ reg: r.reg || "ALL", cat: vals[0], item: vals[1], who: vals[2], note: vals[3] });
       var tools = state.editing ? '<td><div class="etools"><button type="button" data-act="toggle-hide" data-base="' + base + '">' + esc(hidden ? V("show") : V("hide")) + "</button>" + (isEdited(base) ? '<button type="button" data-act="reset" data-base="' + base + '">' + esc(V("reset")) + "</button>" : "") + "</div></td>" : "";
-      return '<tr' + (hidden ? ' class="hiddenc"' : "") + '><td class="doc"><span class="count">' + ed(base + "cat~" + lang, L(r.cat)) + "</span><br>" + ed(base + "item~" + lang, L(r.item)) + '</td><td data-l="' + esc(U("colDeal")) + '">' + ed(base + "deal~" + lang, L(r.deal)) + '</td><td data-l="' + esc(U("colWho")) + '">' + ed(base + "who~" + lang, L(r.who)) + '</td><td data-l="' + esc(U("colNote")) + '">' + ed(base + "note~" + lang, L(r.note)) + "</td>" + tools + "</tr>";
+      return '<tr' + (hidden ? ' class="hiddenc"' : "") + '><td class="reg" data-l="' + esc(U("colDeal")) + '">' + regBadge(r.reg || "ALL") + '</td><td class="doc"><span class="count">' + ed(base + "cat~" + lang, L(r.cat)) + "</span><br>" + ed(base + "item~" + lang, L(r.item)) + '</td><td data-l="' + esc(U("colWho")) + '">' + ed(base + "who~" + lang, L(r.who)) + '</td><td data-l="' + esc(U("colNote")) + '">' + ed(base + "note~" + lang, L(r.note)) + "</td>" + tools + "</tr>";
     }).join("");
-    var addedRows = Object.keys(added).filter(function (id) { return added[id].cid === "__closing"; })
+    var addedRows = addedIds
       .sort(function (a, b) { return String(added[a].at || "").localeCompare(String(added[b].at || "")); })
       .map(function (id) {
         resetAbbr();
         var d = added[id], g = function (f) { return (d[f] && d[f][lang]) || ""; };
+        if (!inReg(regOfText(g("deal")))) return "";
         if (!hit([g("cat"), g("item"), g("deal"), g("who"), g("note")])) return "";
+        cards.push({ reg: regOfText(g("deal")), cat: g("cat"), item: g("item"), who: g("who"), note: g("note") });
         var tools = state.editing ? '<td><div class="etools"><button type="button" data-act="del-added" data-aid="' + id + '">' + esc(V("del")) + "</button></div></td>" : "";
-        return '<tr><td class="doc"><span class="count">' + edA(id, "cat." + lang, g("cat")) + "</span><br>" + edA(id, "item." + lang, g("item")) + '</td><td data-l="' + esc(U("colDeal")) + '">' + edA(id, "deal." + lang, g("deal")) + '</td><td data-l="' + esc(U("colWho")) + '">' + edA(id, "who." + lang, g("who")) + '</td><td data-l="' + esc(U("colNote")) + '">' + edA(id, "note." + lang, g("note")) + "</td>" + tools + "</tr>";
+        return '<tr><td class="reg" data-l="' + esc(U("colDeal")) + '">' + (state.editing ? edA(id, "deal." + lang, g("deal")) : regBadge(regOfText(g("deal")))) + '</td><td class="doc"><span class="count">' + edA(id, "cat." + lang, g("cat")) + "</span><br>" + edA(id, "item." + lang, g("item")) + '</td><td data-l="' + esc(U("colWho")) + '">' + edA(id, "who." + lang, g("who")) + '</td><td data-l="' + esc(U("colNote")) + '">' + edA(id, "note." + lang, g("note")) + "</td>" + tools + "</tr>";
       }).join("");
     document.getElementById("closing-table").innerHTML = h + rows + addedRows + "</tbody>";
+    var cr = CREGS.filter(function (x) { return x[0] === closeReg; })[0] || CREGS[0];
+    var head = q ? '<div class="jc-head"><b>검색 결과</b><span>' + cards.length + "개 항목</span></div>" : '<div class="jc-head">' + flagIcon(cr[0], cr[1]) + "<b>" + esc(cr[1]) + "</b><span>" + cards.length + "개 항목</span></div>";
+    document.getElementById("closing-cards").innerHTML = head + (cards.length ? '<dl class="jc-list">' + cards.map(function (c) {
+      resetAbbr();
+      return '<div><dt>' + (q ? regBadge(c.reg) + " · " : "") + hi(esc(c.cat)) + '</dt><dd><div class="cl-item">' + hi(xa(c.item)) + "</div>" + (c.who ? '<div class="cl-who">담당 · ' + hi(esc(c.who)) + "</div>" : "") + (c.note ? '<p class="cl-note">' + hi(xa(c.note)) + "</p>" : "") + "</dd></div>";
+    }).join("") + "</dl>" : '<p class="cl-empty">해당하는 항목이 없습니다.</p>');
     var addBox = document.getElementById("closing-add");
     addBox.hidden = !(state.editing && db);
   }
+  document.getElementById("closing-reg").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-creg]"); if (!b) return;
+    closeReg = b.getAttribute("data-creg"); renderClosing();
+  });
 
   /* ---------- References ---------- */
   var usedRefs = {};
@@ -638,7 +1094,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
     var jn = isAdded ? null : G.jn && G.jn["k~" + c.id + "~" + sl];
     if (jn) {
       var jl2 = G.jurisdictions.filter(function (j) { return jn[j.id] && (state.jur === "ALL" || state.jur === j.id); });
-      if (jl2.length) r += '<div class="jn"><h4>' + esc(V("jn")) + "</h4>" + jl2.map(function (j) { return '<div><span class="jchip">' + esc(j[lang]) + "</span>" + ed(base + "jn-" + j.id + "~" + lang, L(jn[j.id])) + "</div>"; }).join("") + "</div>";
+      if (jl2.length) r += '<div class="jn"><h4>' + esc(V("jn")) + "</h4>" + jl2.map(function (j) { return '<div><span class="jflag">' + flagIcon(j.id, j[lang]) + esc(j[lang]) + "</span>" + ed(base + "jn-" + j.id + "~" + lang, L(jn[j.id])) + "</div>"; }).join("") + "</div>";
     }
     if (modelVal || state.editing) r += '<div class="model' + (modelVal ? "" : " placeholder") + '"><h4>' + esc(U("model")) + "</h4>" + F("model", k.model || { ko: "", en: "" }, "p") + "</div>";
     return r + "</div></div>";
@@ -692,13 +1148,51 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
     var em = document.getElementById("empty");
     em.hidden = any; em.textContent = U("noResult");
     var SHORT = { nda: "NDA", ts: "텀시트", loi: "LOI", rcps: "SSA", sha: "SHA", "spa-kr": "SPA" };
-    var nav = [["assumptions", TV("assume", U("assumptions"))], ["jurisdictions", TV("jur", V("jur"))], ["matrix", TV("flow", V("flow"))], "|"]
-      .concat(contracts.map(function (c) { return [c.id, SHORT[c.id] || c.code]; }))
-      .concat(["|", ["closing", TV("closing", U("closing"))], ["refs", TV("refs", V("refs"))]]);
-    document.getElementById("secnav").innerHTML = nav.map(function (n) {
-      return n === "|" ? '<span class="sep"></span>' : '<a href="#' + n[0] + '" data-sec="' + n[0] + '">' + esc(n[1]) + "</a>";
-    }).join("");
+    var GROUPS = [
+      { g: "딜소싱", items: [["sourcing", "투자 맵", "map"], ["sourcing", "기업 조회", "co"], ["sourcing", "네트워크", "nw"]] },
+      { g: "가이드", items: [["valuation", TV("valuation", "가치평가")], ["assumptions", TV("assume", U("assumptions"))], ["jurisdictions", TV("jur", V("jur"))], ["process", TV("process", "투자 프로세스")], ["closing", TV("closing", U("closing"))]] },
+      { g: "계약서", items: [["matrix", TV("flow", V("flow"))]].concat(contracts.map(function (c) { return [c.id, SHORT[c.id] || c.code]; })) }
+    ];
+    var NI = {
+      map: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+      co: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+      nw: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+      valuation: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
+      assumptions: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+      jurisdictions: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+      process: '<path d="M4 6h16M4 12h10M4 18h6"/>',
+      closing: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>',
+      matrix: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+      doc: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>'
+    };
+    function navIcon(k) { return '<svg class="sn-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (NI[k] || NI.doc) + "</svg>"; }
+    var navHtml = function (only) {
+      return GROUPS.filter(function (gr) { return !only || only.indexOf(gr.g) >= 0; }).map(function (gr, gi) {
+        return (gi ? '<span class="sep"></span>' : "") + '<span class="sn-g">' + esc(gr.g) + "</span>" + gr.items.map(function (n) {
+          return '<a href="#' + n[0] + '" data-sec="' + n[0] + '"' + (n[2] ? ' data-tab="' + n[2] + '"' : "") + ">" + navIcon(n[2] || n[0]) + "<span>" + esc(n[1]) + "</span></a>";
+        }).join("");
+      }).join("");
+    };
+    document.getElementById("secnav").innerHTML = navHtml();
+    var gs = document.getElementById("guide-sheet-list"); if (gs) gs.innerHTML = navHtml(["가이드", "계약서"]);
+    spyNav();
   }
+  function spyNav() {
+    var links = document.querySelectorAll("#secnav a"), cur = null, y = 170;
+    var soT = (window.GUIDE && GUIDE.soCur && GUIDE.soCur()) || "map";
+    if (document.body.classList.contains("v-src")) cur = document.querySelector('#secnav a[data-tab="' + soT + '"]');
+    else if (document.body.classList.contains("v-val")) cur = document.querySelector('#secnav a[data-sec="valuation"]');
+    else links.forEach(function (a) { var el = document.getElementById(a.getAttribute("data-sec")); if (el && el.offsetParent !== null && el.getBoundingClientRect().top <= y) cur = a; });
+    links.forEach(function (a) { a.classList.toggle("on", a === cur); });
+    var sh = document.getElementById("t-sourcing");
+    if (sh && !state.editing && document.body.classList.contains("v-src")) sh.textContent = { map: "투자 맵", co: "기업 조회", nw: "네트워크" }[soT] || "딜소싱";
+    var tb = document.getElementById("tabbar");
+    if (tb) {
+      var key = document.body.classList.contains("v-src") ? soT : "guide";
+      tb.querySelectorAll("[data-tb]").forEach(function (b) { var on = b.getAttribute("data-tb") === key; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    }
+  }
+  document.addEventListener("so-tab", function () { spyNav(); });
 
   function numberRefs() {
     var n = 0; refNum = {};
@@ -706,7 +1200,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
   }
   numberRefs();
   function renderAll() {
-    renderStatic(); renderAssumptions(); renderJur(); renderMatrix(); renderContracts(); renderClosing(); renderRefs();
+    renderStatic(); renderAssumptions(); renderJur(); renderProcess(); renderValuation(); renderMatrix(); renderContracts(); renderClosing(); renderRefs();
     document.querySelectorAll("[data-ek],[data-ak]").forEach(function (el) {
       if (state.editing) { el.setAttribute("contenteditable", "plaintext-only"); if (el.contentEditable !== "plaintext-only") el.setAttribute("contenteditable", "true"); el.setAttribute("spellcheck", "false"); }
       else el.removeAttribute("contenteditable");
@@ -861,7 +1355,8 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
     }
     setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 5600);
   }
-  document.getElementById("logo").addEventListener("click", function (e) { toTop(e); moneyBurst(e); });
+  document.getElementById("logo").addEventListener("click", function (e) { toTop(e); moneyBurst(e); if (GUIDE.setView) { GUIDE.setView("src"); if (GUIDE.soTab) GUIDE.soTab("map"); history.replaceState(null, "", "#sourcing"); } });
+  document.getElementById("jur-cards").addEventListener("click", function (e) { var b = e.target.closest("[data-jurm]"); if (!b) return; var v = b.getAttribute("data-jurm"); if (v === "ALL") state.jurAll = !state.jurAll; else { state.jurM = v; state.jurAll = false; } renderJur(); });
   document.getElementById("t-title").addEventListener("click", function (e) { if (!state.editing) toTop(e); });
   document.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest("button") : null;
@@ -907,7 +1402,8 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
       renderAll();
     } else if (act === "add-closing") {
       var cref = db.collection("added").doc();
-      var cdoc = { cid: "__closing", cat: { ko: "분류", en: "" }, item: { ko: "새 항목", en: "" }, deal: { ko: "공통", en: "" }, who: { ko: "", en: "" }, note: { ko: "", en: "" }, by: me || "", at: new Date().toISOString() };
+      var cregName = (CREGS.filter(function (x) { return x[0] === closeReg; })[0] || CREGS[0])[1];
+      var cdoc = { cid: "__closing", cat: { ko: "분류", en: "" }, item: { ko: "새 항목", en: "" }, deal: { ko: cregName, en: "" }, who: { ko: "", en: "" }, note: { ko: "", en: "" }, by: me || "", at: new Date().toISOString() };
       added[cref.id] = cdoc;
       queue("added-" + cref.id, function () { return cref.set(cdoc); });
       renderAll();
@@ -995,6 +1491,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
     curIdx = (i + results.length) % results.length;
     document.querySelectorAll("mark.cur").forEach(function (x) { x.classList.remove("cur"); });
     var r = results[curIdx];
+    if (viewOfEl(r.el) !== curView()) setView(viewOfEl(r.el));
     r.el.classList.add("cur");
     var top = r.el.getBoundingClientRect().top + window.scrollY - 170;
     window.scrollTo({ top: top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -1016,13 +1513,46 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
   document.addEventListener("click", function (e) { if (!e.target.closest("#search-box")) panel.hidden = true; });
 
   renderAll();
+  /* 딜소싱·가치평가는 따로 보기: 누르면 그 화면만, 다른 메뉴를 누르면 가이드 내용만 보입니다 */
+  var SOLO = { sourcing: "src", valuation: "val" };
+  function setView(v) {
+    ["src", "val", "guide"].forEach(function (x) { document.body.classList.toggle("v-" + x, v === x); });
+    spyNav();
+  }
+  function viewOfEl(el) { return el.closest("#sourcing") ? "src" : el.closest("#valuation") ? "val" : "guide"; }
+  function curView() { return document.body.classList.contains("v-src") ? "src" : document.body.classList.contains("v-val") ? "val" : "guide"; }
+  GUIDE.setView = setView;
+  (function () { var h = location.hash.slice(1); setView(!h || h === "top" ? "src" : SOLO[h] || "guide"); })();
+  function navClick(e) {
+    var a = e.target.closest("a[data-sec]"); if (!a) return;
+    var sec = a.getAttribute("data-sec");
+    closeSheet();
+    if (a.hasAttribute("data-tab")) { e.preventDefault(); setView("src"); if (GUIDE.soTab) GUIDE.soTab(a.getAttribute("data-tab")); spyNav(); window.scrollTo({ top: 0 }); history.replaceState(null, "", "#sourcing"); return; }
+    if (SOLO[sec]) { e.preventDefault(); setView(SOLO[sec]); window.scrollTo({ top: 0 }); history.replaceState(null, "", "#" + sec); return; }
+    if (curView() !== "guide") setView("guide");
+  }
+  document.getElementById("secnav").addEventListener("click", navClick);
+  var sheet = document.getElementById("guide-sheet");
+  function closeSheet() { if (sheet && !sheet.hidden) { sheet.hidden = true; document.body.classList.remove("sheet-open"); } }
+  sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("[data-sheet-close]")) { closeSheet(); return; } navClick(e); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  document.getElementById("tabbar").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tb]"); if (!b) return;
+    var k = b.getAttribute("data-tb");
+    if (k === "guide") { sheet.hidden = false; document.body.classList.add("sheet-open"); var f = sheet.querySelector("a"); if (f) f.focus(); return; }
+    if (k === "search") { closeSheet(); window.scrollTo({ top: 0 }); var q = document.getElementById("q"); document.body.classList.add("show-search"); setTimeout(function () { q.focus(); }, 60); return; }
+    closeSheet(); setView("src"); if (GUIDE.soTab) GUIDE.soTab(k); spyNav(); window.scrollTo({ top: 0 }); history.replaceState(null, "", "#sourcing");
+  });
+  window.addEventListener("hashchange", function () {
+    var h = location.hash.slice(1); if (!h || h === "top") return;
+    var el = document.getElementById(h); var v = SOLO[h] || (el ? viewOfEl(el) : "guide");
+    if (v !== curView()) setView(v);
+  });
   var spyT;
   window.addEventListener("scroll", function () {
     clearTimeout(spyT);
     spyT = setTimeout(function () {
-      var links = document.querySelectorAll("#secnav a"), cur = null, y = 170;
-      links.forEach(function (a) { var el = document.getElementById(a.getAttribute("data-sec")); if (el && el.getBoundingClientRect().top <= y) cur = a; });
-      links.forEach(function (a) { a.classList.toggle("on", a === cur); });
+      spyNav();
     }, 60);
   }, { passive: true });
 
