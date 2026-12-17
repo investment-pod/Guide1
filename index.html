@@ -396,6 +396,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: var(--
 .secnav .sn-g { display: none; }
 .secnav .sn-i { display: none; }
 .tabbar, .gsheet { display: none; }
+body.v-src #search-box { display: none; }
 #sourcing .so-tabs { display: none !important; }
 @media (min-width: 1100px) {
   body { padding-left: 232px; }
@@ -561,34 +562,34 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: var(--
   </main>
 </div>
 
-<script src="logo.js?v=202612171040"></script>
-<script src="data-a.js?v=202612171040"></script>
-<script src="data-b.js?v=202612171040"></script>
-<script src="data-c.js?v=202612171040"></script>
-<script src="data-d.js?v=202612171040"></script>
-<script src="data-e.js?v=202612171040"></script>
-<script src="data-f.js?v=202612171040"></script>
-<script src="data-g.js?v=202612171040"></script>
-<script src="data-h.js?v=202612171040"></script>
-<script src="data-i.js?v=202612171040"></script>
-<script src="data-j.js?v=202612171040"></script>
-<script src="data-k.js?v=202612171040"></script>
-<script src="data-l.js?v=202612171040"></script>
-<script src="data-m.js?v=202612171040"></script>
-<script src="data-n.js?v=202612171040"></script>
-<script src="data-gloss.js?v=202612171040"></script>
-<script src="jszip.min.js?v=202612171040" defer></script>
-<script src="rec-xlsx.js?v=202612171040" defer></script>
-<script src="calc-help.js?v=202612171040" defer></script>
-<script src="calc.js?v=202612171040" defer></script>
-<script src="nw-sample.js?v=202612171040" defer></script>
-<script src="sourcing.js?v=202612171040" defer></script>
-<script src="templates.js?v=202612171040" defer></script>
-<script src="snapshot.js?v=202612171040"></script>
-<script src="config.js?v=202612171040"></script>
-<script src="tpl-data.js?v=202612171040"></script>
-<script src="docgen.js?v=202612171040"></script>
-<script src="docx.js?v=202612171040" defer></script>
+<script src="logo.js?v=202612171050"></script>
+<script src="data-a.js?v=202612171050"></script>
+<script src="data-b.js?v=202612171050"></script>
+<script src="data-c.js?v=202612171050"></script>
+<script src="data-d.js?v=202612171050"></script>
+<script src="data-e.js?v=202612171050"></script>
+<script src="data-f.js?v=202612171050"></script>
+<script src="data-g.js?v=202612171050"></script>
+<script src="data-h.js?v=202612171050"></script>
+<script src="data-i.js?v=202612171050"></script>
+<script src="data-j.js?v=202612171050"></script>
+<script src="data-k.js?v=202612171050"></script>
+<script src="data-l.js?v=202612171050"></script>
+<script src="data-m.js?v=202612171050"></script>
+<script src="data-n.js?v=202612171050"></script>
+<script src="data-gloss.js?v=202612171050"></script>
+<script src="jszip.min.js?v=202612171050" defer></script>
+<script src="rec-xlsx.js?v=202612171050" defer></script>
+<script src="calc-help.js?v=202612171050" defer></script>
+<script src="calc.js?v=202612171050" defer></script>
+<script src="nw-sample.js?v=202612171050" defer></script>
+<script src="sourcing.js?v=202612171050" defer></script>
+<script src="templates.js?v=202612171050" defer></script>
+<script src="snapshot.js?v=202612171050"></script>
+<script src="config.js?v=202612171050"></script>
+<script src="tpl-data.js?v=202612171050"></script>
+<script src="docgen.js?v=202612171050"></script>
+<script src="docx.js?v=202612171050" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
@@ -1600,7 +1601,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: var(--
     var b = e.target.closest("[data-tb]"); if (!b) return;
     var k = b.getAttribute("data-tb");
     if (k === "guide") { sheet.hidden = false; document.body.classList.add("sheet-open"); var f = sheet.querySelector("a"); if (f) f.focus(); return; }
-    if (k === "search") { closeSheet(); window.scrollTo({ top: 0 }); var q = document.getElementById("q"); document.body.classList.add("show-search"); setTimeout(function () { q.focus(); }, 60); return; }
+    if (k === "search") { closeSheet(); if (curView() === "src") { setView("guide"); showSec(curSec); } window.scrollTo({ top: 0 }); var q = document.getElementById("q"); document.body.classList.add("show-search"); setTimeout(function () { q.focus(); }, 60); return; }
     closeSheet(); setView("src"); if (GUIDE.soTab) GUIDE.soTab(k); spyNav(); window.scrollTo({ top: 0 }); history.replaceState(null, "", "#sourcing");
   });
   window.addEventListener("hashchange", function () {
