@@ -175,7 +175,7 @@ window.GUIDE = window.GUIDE || {};
   "k~sha~information-and-inspection": [
     ["KR", "분기 공정가치 평가 일정에 맞춥니다.", "Align with quarterly fair-value close."],
     ["US", "IRA의 Information Rights와 경쟁사 예외 정의를 확인합니다.", "Check IRA information rights and the competitor carve-out."],
-    ["SG", "자회사(태국 등) 재무정보도 포함합니다.", "Include subsidiaries' financials."],
+    ["SG", "해외 자회사 재무정보도 포함합니다.", "Include subsidiaries' financials."],
     ["AE", "온쇼어 자회사 재무정보를 포함합니다.", "Include onshore subsidiary financials."]],
   "k~sha~board-and-observer-rights": [
     ["KR", "이사 지명 시 D&O 보험과 내부 겸직 승인을 확인합니다.", "D&O insurance and internal approval if a director."],

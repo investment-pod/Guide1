@@ -55,8 +55,15 @@
     ".so-map{display:grid;gap:10px}.so-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:stretch}.so-rh{background:var(--accent-soft);border-radius:10px;padding:12px;font-weight:700;font-size:var(--fs-md);display:flex;flex-direction:column;gap:4px}.so-rh small{font-weight:500;color:var(--muted);font-size:var(--fs-xs)}",
     ".so-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.so-cell{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:74px}.so-cell.gap{border:1.5px dashed #c2410c;background:color-mix(in srgb,#c2410c 5%,var(--sheet))}",
     ".pfv{max-width:780px;position:relative}.pfv .pfv-h{padding-right:40px}.pfv .so-x2[data-pfv-close]{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:9px;background:var(--paper);display:flex;align-items:center;justify-content:center;line-height:1}" +
+    ".so-rh{border-left:4px solid var(--ar-c,var(--accent));background:var(--ar-bg,var(--accent-soft))!important}" +
+    ".ar-infra{--ar-c:#c8530a;--ar-bg:#fdeee3}.ar-product{--ar-c:#b7791f;--ar-bg:#fcf3df}.ar-bank{--ar-c:#2f7d6d;--ar-bg:#e7f3ef}.ar-ai{--ar-c:#3b6fb6;--ar-bg:#e9f0fa}.ar-etc{--ar-c:#8a94a6;--ar-bg:#f0f2f5}" +
+    ".pfv-inv th{text-align:center!important;vertical-align:middle!important}" +
+    ".pfv-acct-b{font:inherit;font-size:inherit;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);text-align:left;display:inline-flex;flex-direction:column;gap:2px}.pfv-acct-b:hover{color:var(--accent)}.pfv-acct-t{font-size:var(--fs-xs);color:var(--accent);border-bottom:1px dashed var(--accent);align-self:flex-start;line-height:1.3}.pfv-acct-b.on .pfv-acct-t{font-weight:700}" +
+    ".pfv-acct-row td{background:#f6f8fb;font-size:var(--fs-sm);line-height:1.6;color:var(--ink)}.pfv-inv-tip{margin:6px 0 4px}.pfv-inv-notes{margin:6px 0 10px;padding-left:18px;font-size:var(--fs-sm);color:var(--muted);line-height:1.6}" +
+    ".pfv-price{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#f6f8fb;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:var(--fs-sm)}.pfv-price span{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.pfv-price a{text-decoration:none}" +
+    "@media (max-width:760px){.pft{display:none!important}}" +
     ".pfv-inv{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}" +
-    "@media (max-width:760px){.so-back{padding:12px 8px}.so-form.pfv{padding:16px 14px}.pfv-inv th,.pfv-inv td{padding:5px 6px;font-size:var(--fs-xs)}.pfv-inv th{white-space:normal!important;vertical-align:bottom}.pfv-inv table{min-width:0}.so-cells{grid-template-columns:repeat(2,minmax(0,1fr))!important}.so-cell{min-width:0;padding:8px}.xl-load{display:none!important}.pfv-tabs{gap:14px;overflow-x:auto}}" +
+    "@media (max-width:760px){.so-back{padding:12px 8px}.so-form.pfv{padding:16px 14px}.pfv-inv th,.pfv-inv td{padding:5px 6px;font-size:var(--fs-xs)}.pfv-inv th{white-space:normal!important}.pfv-inv table{min-width:0}.so-cells{grid-template-columns:repeat(2,minmax(0,1fr))!important}.so-cell{min-width:0;padding:8px}.xl-load{display:none!important}.pfv-tabs{gap:14px;overflow-x:auto}}" +
     ".pfv-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pfv-h h3{margin:0!important}.pfv-h .sp,.pfv-sec .sp{flex:1}.so-x2{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted);padding:0 4px}",
     ".pfv-sum{margin:6px 0 12px;font-size:var(--fs-md);color:var(--muted)}.pfv .m{color:var(--muted);font-size:var(--fs-sm)}.so-pen{border:0;background:none;cursor:pointer;color:var(--muted);font-size:var(--fs-md);padding:0 4px;border-radius:5px}.so-pen:hover{background:var(--accent-soft);color:var(--accent)}",
     ".pfv-ed{display:flex;gap:6px;margin:6px 0 12px}.pfv-ed input{flex:1}.pfv-tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:14px}.pfv-tabs button{font:inherit;font-size:var(--fs-md);border:0;background:none;padding:6px 0;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}.pfv-tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}",
@@ -170,7 +177,7 @@
             '<div><button class="so-add" data-so-new="deal" data-so-area="' + s[0] + '">+ 후보</button></div></div>';
         }).join("");
         if (!cells) return;
-        h += '<div class="so-row"><div class="so-rh">' + (nmEdit ? '<input class="so-nm" data-nm="' + a.id + '" value="' + esc(a.name) + '" placeholder="' + esc(a.base) + '">' : esc(a.name)) + "<small>보유 " + cnt + "개사</small></div><div class=\"so-cells\">" + cells + "</div></div>";
+        h += '<div class="so-row ar-' + a.id + '"><div class="so-rh">' + (nmEdit ? '<input class="so-nm" data-nm="' + a.id + '" value="' + esc(a.name) + '" placeholder="' + esc(a.base) + '">' : esc(a.name)) + "<small>보유 " + cnt + "개사</small></div><div class=\"so-cells\">" + cells + "</div></div>";
       });
       h += "</div>" + pfTableHtml();
     } else {
@@ -781,6 +788,45 @@
   }
   /* ---------- 보유 포트폴리오 상세: 기본 정보 / 히스토리 / 팀 기록 (모두 팀 전용 저장소, 직접 수정 가능) ---------- */
   function nkey(n) { return String(n || "").toLowerCase().replace(/\(주\)|㈜|주식회사|\b(inc|llc|ltd|pte|co|corp|limited|holdings?)\b/g, "").replace(/[\s.()·,'’\-]/g, ""); }
+  /* 계정분류 설명 (투자형태를 누르면 펼쳐짐) */
+  var ACCT = {
+    "FV-PL": "당기손익-공정가치(FVPL) 측정 금융자산 · 매 분기 공정가치 변동을 당기손익에 반영합니다. 우선주·RCPS·SAFE처럼 계약상 현금흐름이 원리금만이 아닌 투자는 대부분 여기에 해당합니다.",
+    "FV-OCI(지분)": "기타포괄손익-공정가치(FVOCI) 지분상품 · 공정가치 변동은 기타포괄손익(자본)에 쌓이고, 처분해도 당기손익으로 넘어가지 않고 이익잉여금으로 대체됩니다. 최초 인식 때 선택하며 이후 바꿀 수 없습니다.",
+    "파생상품자산": "파생상품자산 · 풋옵션 등 계약 자체를 공정가치로 측정하고 변동을 당기손익에 반영합니다. 별도 원금 없이 인식될 수 있습니다.",
+    "관계기업": "관계기업 투자 · 유의적 영향력(통상 지분 20% 이상, 또는 이사 선임 등)이 있어 지분법을 적용합니다. 피투자회사 순손익 중 당사 몫을 장부가액에 반영합니다."
+  };
+  function acctInfo(a) { a = String(a || "").trim(); if (ACCT[a]) return ACCT[a]; for (var k in ACCT) if (a.replace(/\s/g, "").indexOf(k.replace(/\s/g, "")) >= 0) return ACCT[k]; return ""; }
+  /* 비상장·상장 시세 바로가기 (해당 회사만) */
+  var PRICE_LINKS = [
+    { re: /두나무/, label: "두나무 비상장 주가", links: [["증권플러스 비상장", "https://www.ustockplus.com/"], ["네이버 검색", "https://search.naver.com/search.naver?query=" + encodeURIComponent("두나무 비상장 주가")]] },
+    { re: /securitize/i, label: "Securitize 주가 (2026.7 SPAC 상장 · NYSE: SECZ)", links: [["Yahoo Finance", "https://finance.yahoo.com/quote/SECZ/"], ["Google Finance", "https://www.google.com/finance/quote/SECZ:NYSE"]] }
+  ];
+  function priceHtml(name) {
+    var p = PRICE_LINKS.filter(function (x) { return x.re.test(name || ""); })[0]; if (!p) return "";
+    return '<div class="pfv-price"><b>' + esc(p.label) + '</b><span>' + p.links.map(function (l) { return '<a class="so-mini" href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + " ↗</a>"; }).join("") + "</span></div>";
+  }
+  function pfInvHtml(r, inv) {
+    var cols = inv.cols, unit = inv.unit;
+    var head = cols.map(function (c) { return '<th class="' + (c[1] !== "시기" && c[1] !== "투자형태" ? "num" : "") + '">' + c[1] + ((c[1] === "원금" || c[1] === "장부가액") && unit ? " (" + esc(unit) + ")" : "") + "</th>"; }).join("");
+    var body = inv.rows.map(function (row, ri) {
+      var acct = inv.acct >= 0 ? row[inv.acct] : "", open = pfvAcctOpen === ri;
+      var tds = cols.map(function (c) {
+        var v = row[c[0]]; if (v == null) v = "";
+        if (c[1] === "지분율") return '<td class="num">' + (typeof v === "number" ? (v * 100).toFixed(2) + "%" : esc(v)) + "</td>";
+        if (c[1] === "원금" || c[1] === "장부가액") return '<td class="num">' + (v === "" ? "" : pfNum(v, 1)) + "</td>";
+        if (c[1] === "투자형태" && acct) return '<td><button class="pfv-acct-b' + (open ? " on" : "") + '" data-pfv-acct="' + ri + '" aria-expanded="' + open + '">' + esc(v) + '<span class="pfv-acct-t">' + esc(acct) + "</span></button></td>";
+        return "<td>" + esc(v) + "</td>";
+      }).join("");
+      var info = open ? '<tr class="pfv-acct-row"><td colspan="' + cols.length + '"><b>계정분류 · ' + esc(acct) + "</b><br>" + esc(acctInfo(acct) || "계정 설명이 등록되지 않은 분류입니다.") + "</td></tr>" : "";
+      return "<tr>" + tds + "</tr>" + info;
+    }).join("");
+    var notes = (inv.notes || []).map(function (n) { return "<li>" + esc(String(n).replace(/^※\s*/, "")) + "</li>"; }).join("");
+    return '<div class="pfv-inv"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
+      '<p class="m pfv-inv-tip">투자형태를 누르면 계정분류(FVPL·FVOCI 등) 설명이 열립니다.</p>' +
+      (notes ? '<ul class="pfv-inv-notes">' + notes + "</ul>" : "") +
+      '<p class="m">투자 포트폴리오 회계 반영' + (inv.sub ? " · " + esc(String(inv.sub).trim()) : inv.asof ? " · " + esc(inv.asof) + " 기준" : "") + "</p>";
+  }
+  var pfvAcctOpen = -1;
   function pfInvRows(name) {
     var t = rows[PFT_ID]; if (!t || !t.rows) return null;
     var hd = t.header || [], k = nkey(name);
@@ -790,7 +836,10 @@
     var hit = t.rows.filter(function (r) { var rk = nkey(r[cName]); return rk && (rk === k || rk.indexOf(k) === 0 || k.indexOf(rk) === 0); });
     var unit = (String(t.title || "").match(/단위[:：]?\s*([^)）]+)/) || [])[1] || "";
     var asof = (String(t.sub || "").match(/기준일[:：]?\s*([0-9.]+)/) || [])[1] || "";
-    return { cols: cols, rows: hit, unit: unit, asof: asof };
+    var cAcct = ci(/계정/);
+    var short = String(name || "").replace(/\(주\)|㈜|주식회사|,?\s*(Inc|LLC|Ltd|Pte|Corp|Holdings?)\.?/gi, "").replace(/[.,]/g, " ").trim().split(/\s+/)[0] || "";
+    var notes = (t.notes || []).filter(function (n) { return short.length > 1 && String(n).indexOf(short) >= 0; });
+    return { cols: cols, rows: hit, unit: unit, asof: asof, acct: cAcct, notes: notes, sub: t.sub || "" };
   }
   var topNote = "";
   var PFN_TYPES = ["딜소싱", "투자구조", "사업현황", "사후관리", "협업", "이슈"];
@@ -809,6 +858,7 @@
   function canTouch(n) { return !n.lock || (me && n.by === me); }
   var pfvId = null, pfvTab = "hist", pfvEdit = null;
   function pfView(id) {
+    pfvAcctOpen = -1;
     var r = rows[id]; if (!r) return;
     pfvId = id; pfvTab = "info"; pfvEdit = null;
     var back = document.createElement("div"); back.className = "so-back"; back.setAttribute("data-pfv", "1");
@@ -827,10 +877,10 @@
     h += '<div class="pfv-tabs">' + tabs.map(function (t) { return '<button data-pfv-tab="' + t[0] + '" class="' + (pfvTab === t[0] ? "on" : "") + '">' + esc(t[1]) + "</button>"; }).join("") + "</div>";
     if (pfvTab === "info") {
       var areaOpts = '<option value="">선택</option>' + AREAS.map(function (a) { return '<optgroup label="' + esc(a.name) + '">' + a.subs.map(function (x) { return '<option value="' + x[0] + '"' + (r.area === x[0] ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join("") + "</optgroup>"; }).join("");
-      h += '<label>회사명<input data-pfi="name" value="' + esc(r.name) + '"></label><label>분야<select data-pfi="area">' + areaOpts + '</select></label><label>국가<select data-pfi="country"><option value="">선택</option>' + COUNTRIES.map(function (c) { return "<option" + (r.country === c ? " selected" : "") + ">" + c + "</option>"; }).join("") + '</select></label><div class="pc-wrap"><span class="pc-h">컨택포인트</span><table class="pc-tb"><thead><tr><th>이름</th><th>직책</th><th>연락처</th><th>이메일</th><th></th></tr></thead><tbody>' + (function () { var cs = pcList(r).slice(); while (cs.length < 3) cs.push(null); return cs.map(pcRow).join(""); })() + '</tbody></table><button class="so-mini" data-pc-add>+ 줄 추가</button></div><label>메모<textarea data-pfi="memo">' + esc(r.memo || "") + '</textarea></label><div class="acts"><span>' + ((r.notes || []).length ? '<button class="so-btn ghost del off" data-pfv-del title="히스토리가 있어 삭제할 수 없습니다">삭제 불가 · 히스토리 ' + r.notes.length + '건</button>' : '<button class="so-btn ghost del" data-pfv-del>삭제</button>') + '</span><span><button class="so-btn" data-pfv-info-save>저장</button></span></div>';
+      h += priceHtml(r.name) + '<label>회사명<input data-pfi="name" value="' + esc(r.name) + '"></label><label>분야<select data-pfi="area">' + areaOpts + '</select></label><label>국가<select data-pfi="country"><option value="">선택</option>' + COUNTRIES.map(function (c) { return "<option" + (r.country === c ? " selected" : "") + ">" + c + "</option>"; }).join("") + '</select></label><div class="pc-wrap"><span class="pc-h">컨택포인트</span><table class="pc-tb"><thead><tr><th>이름</th><th>직책</th><th>연락처</th><th>이메일</th><th></th></tr></thead><tbody>' + (function () { var cs = pcList(r).slice(); while (cs.length < 3) cs.push(null); return cs.map(pcRow).join(""); })() + '</tbody></table><button class="so-mini" data-pc-add>+ 줄 추가</button></div><label>메모<textarea data-pfi="memo">' + esc(r.memo || "") + '</textarea></label><div class="acts"><span>' + ((r.notes || []).length ? '<button class="so-btn ghost del off" data-pfv-del title="히스토리가 있어 삭제할 수 없습니다">삭제 불가 · 히스토리 ' + r.notes.length + '건</button>' : '<button class="so-btn ghost del" data-pfv-del>삭제</button>') + '</span><span><button class="so-btn" data-pfv-info-save>저장</button></span></div>';
     } else if (pfvTab === "hist") {
       var inv = pfInvRows(r.name);
-      if (inv && inv.rows.length) h += '<div class="pfv-inv"><table><thead><tr>' + inv.cols.map(function (c) { return '<th class="' + (c[1] !== "시기" && c[1] !== "투자형태" ? "num" : "") + '">' + c[1] + ((c[1] === "원금" || c[1] === "장부가액") && inv.unit ? " (" + esc(inv.unit) + ")" : "") + "</th>"; }).join("") + "</tr></thead><tbody>" + inv.rows.map(function (row) { return "<tr>" + inv.cols.map(function (c) { var v = row[c[0]]; if (v == null) v = ""; return c[1] === "지분율" ? '<td class="num">' + (typeof v === "number" ? (v * 100).toFixed(2) + "%" : esc(v)) + "</td>" : (c[1] === "원금" || c[1] === "장부가액") ? '<td class="num">' + (v === "" ? "" : pfNum(v, 1)) + "</td>" : "<td>" + esc(v) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table><p class=\"m\">포트폴리오 현황표" + (inv.asof ? " " + esc(inv.asof) + " 기준" : "") + " · 투자 맵 아래 표를 엑셀로 갱신하면 함께 바뀝니다</p></div>";
+      if (inv && inv.rows.length) h += pfInvHtml(r, inv);
       else h += '<p class="m pfv-note">투자 맵 아래 포트폴리오 현황표에 이 회사가 없어 투자 정보 표를 표시하지 않습니다. 현황표의 회사명과 이름이 같은지 확인하세요.</p>';
       (r.hist || []).forEach(function (sec, i) {
         if (pfvEdit === "s" + i) h += '<div class="pfv-sec ed"><input data-pfh-h value="' + esc(sec.h || "") + '" placeholder="주제 (예: 투자 경위)"><textarea data-pfh-t rows="7" placeholder="한 줄에 한 항목씩">' + esc(sec.text || "") + '</textarea><div class="acts"><span><button class="so-mini" data-pfh-del="' + i + '">이 주제 삭제</button></span><span><button class="so-mini" data-pfv-cancel>취소</button> <button class="so-mini pri" data-pfh-save="' + i + '">저장</button></span></div></div>';
@@ -849,7 +899,8 @@
   function pfvSave(o) { write(pfvId, o); pfvEdit = null; pfvRender(); }
   function pfvClick(e) {
     var back = e.currentTarget, r = rows[pfvId], t;
-    if (e.target === back || e.target.closest("[data-pfv-close]")) { back.remove(); return; }
+    if (e.target === back || e.target.closest("[data-pfv-close]")) { back.remove(); pfvAcctOpen = -1; return; }
+    if ((t = e.target.closest("[data-pfv-acct]"))) { var ai = +t.getAttribute("data-pfv-acct"); pfvAcctOpen = pfvAcctOpen === ai ? -1 : ai; pfvRender(); return; }
     if (!r) return;
     if ((t = e.target.closest("[data-pfv-tab]"))) { pfvTab = t.getAttribute("data-pfv-tab"); pfvEdit = null; pfvRender(); return; }
     if (e.target.closest("[data-pfv-cancel]")) { pfvEdit = null; pfvRender(); return; }

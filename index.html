@@ -395,7 +395,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: var(--
 /* ---------- 앱형 내비게이션: PC 왼쪽 사이드바 · 모바일 하단 탭바 ---------- */
 .secnav .sn-g { display: none; }
 .secnav .sn-i { display: none; }
-.tabbar, .gsheet { display: none; }
+.tabbar, .gsheet, .fab-search { display: none; }
 body.v-src #search-box { display: none; }
 #sourcing .so-tabs { display: none !important; }
 @media (min-width: 1100px) {
@@ -425,6 +425,13 @@ body.v-src #search-box { display: none; }
   .brand .brand-sub { display: none; }
   .bar-in { padding: 10px 14px; }
   .search { flex: 1 1 100%; }
+  .bar-in { position: relative; }
+  .brand { padding-right: 70px; }
+  .ctl-edit { position: absolute; top: 10px; right: 14px; }
+  body:not(.show-search) #search-box { display: none; }
+  .fab-search { display: flex; align-items: center; justify-content: center; position: fixed; right: 16px; bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom)); width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(200,83,10,.35); z-index: 41; cursor: pointer; }
+  body.sheet-open .fab-search, body.show-search .fab-search { display: none; }
+  .ctl-edit .btn-edit { padding: 5px 10px; font-size: var(--fs-sm); }
   html { scroll-padding-top: 120px; }
   .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding: 4px 4px env(safe-area-inset-bottom); background: rgba(255,255,255,.97); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(16,24,40,.05); }
   .tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: none; font-size: var(--fs-xs); font-weight: 500; color: var(--muted); min-height: 52px; cursor: pointer; }
@@ -495,7 +502,7 @@ body.v-src #search-box { display: none; }
     <div class="controls" style="display:none"><button type="button" class="ghost" id="toggle-compact" hidden></button></div>
     <div class="search" id="search-box"><div class="search-row"><input id="q" type="search" autocomplete="off" aria-label="검색" aria-controls="sr-panel"><span class="sr-nav" id="sr-nav" hidden><span id="sr-count"></span><button type="button" id="sr-prev" aria-label="이전 결과">▲</button><button type="button" id="sr-next" aria-label="다음 결과">▼</button></span></div>
       <div class="sr-panel" id="sr-panel" role="listbox" hidden></div></div>
-    <div class="controls"><button type="button" class="btn-edit" id="toggle-edit" aria-pressed="false" hidden></button></div>
+    <div class="controls ctl-edit"><button type="button" class="btn-edit" id="toggle-edit" aria-pressed="false" hidden></button></div>
   </div>
   <nav class="secnav" aria-label="섹션 이동"><div class="secnav-in" id="secnav"></div></nav>
   <div class="editbar" id="editbar" hidden><div class="bar-in"><b id="t-edithelp-h"></b><span id="t-edithelp"></span><span class="save-state" id="save-state"></span></div></div>
@@ -506,9 +513,10 @@ body.v-src #search-box { display: none; }
   <button type="button" data-tb="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>기업 발굴</button>
   <button type="button" data-tb="nw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>네트워크</button>
   <button type="button" data-tb="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>가이드</button>
-  <button type="button" data-tb="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8 11h6"/></svg>검색</button>
+  <button type="button" data-tb="contract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>계약</button>
 </nav>
-<div class="gsheet" id="guide-sheet" hidden><div class="gsheet-in" role="dialog" aria-modal="true" aria-label="가이드 메뉴"><div class="gsheet-h"><span class="gsheet-grab"></span><b>가이드</b><button type="button" data-sheet-close aria-label="닫기">×</button></div><nav class="gsheet-list" id="guide-sheet-list"></nav></div></div>
+<button type="button" class="fab-search" id="fab-search" aria-label="가이드 검색"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+<div class="gsheet" id="guide-sheet" hidden><div class="gsheet-in" role="dialog" aria-modal="true" aria-label="가이드 메뉴"><div class="gsheet-h"><span class="gsheet-grab"></span><b id="gsheet-title">가이드</b><button type="button" data-sheet-close aria-label="닫기">×</button></div><nav class="gsheet-list" id="guide-sheet-list"></nav></div></div>
 
 <div class="wrap" id="top">
   <main id="main">
@@ -562,39 +570,53 @@ body.v-src #search-box { display: none; }
   </main>
 </div>
 
-<script src="logo.js?v=202612171050"></script>
-<script src="data-a.js?v=202612171050"></script>
-<script src="data-b.js?v=202612171050"></script>
-<script src="data-c.js?v=202612171050"></script>
-<script src="data-d.js?v=202612171050"></script>
-<script src="data-e.js?v=202612171050"></script>
-<script src="data-f.js?v=202612171050"></script>
-<script src="data-g.js?v=202612171050"></script>
-<script src="data-h.js?v=202612171050"></script>
-<script src="data-i.js?v=202612171050"></script>
-<script src="data-j.js?v=202612171050"></script>
-<script src="data-k.js?v=202612171050"></script>
-<script src="data-l.js?v=202612171050"></script>
-<script src="data-m.js?v=202612171050"></script>
-<script src="data-n.js?v=202612171050"></script>
-<script src="data-gloss.js?v=202612171050"></script>
-<script src="jszip.min.js?v=202612171050" defer></script>
-<script src="rec-xlsx.js?v=202612171050" defer></script>
-<script src="calc-help.js?v=202612171050" defer></script>
-<script src="calc.js?v=202612171050" defer></script>
-<script src="nw-sample.js?v=202612171050" defer></script>
-<script src="sourcing.js?v=202612171050" defer></script>
-<script src="templates.js?v=202612171050" defer></script>
-<script src="snapshot.js?v=202612171050"></script>
-<script src="config.js?v=202612171050"></script>
-<script src="tpl-data.js?v=202612171050"></script>
-<script src="docgen.js?v=202612171050"></script>
-<script src="docx.js?v=202612171050" defer></script>
+<script src="logo.js?v=202612171310"></script>
+<script src="data-a.js?v=202612171310"></script>
+<script src="data-b.js?v=202612171310"></script>
+<script src="data-c.js?v=202612171310"></script>
+<script src="data-d.js?v=202612171310"></script>
+<script src="data-e.js?v=202612171310"></script>
+<script src="data-f.js?v=202612171310"></script>
+<script src="data-g.js?v=202612171310"></script>
+<script src="data-h.js?v=202612171310"></script>
+<script src="data-i.js?v=202612171310"></script>
+<script src="data-j.js?v=202612171310"></script>
+<script src="data-k.js?v=202612171310"></script>
+<script src="data-l.js?v=202612171310"></script>
+<script src="data-m.js?v=202612171310"></script>
+<script src="data-n.js?v=202612171310"></script>
+<script src="data-gloss.js?v=202612171310"></script>
+<script src="jszip.min.js?v=202612171310" defer></script>
+<script src="rec-xlsx.js?v=202612171310" defer></script>
+<script src="calc-help.js?v=202612171310" defer></script>
+<script src="calc.js?v=202612171310" defer></script>
+<script src="nw-sample.js?v=202612171310" defer></script>
+<script src="sourcing.js?v=202612171310" defer></script>
+<script src="templates.js?v=202612171310" defer></script>
+<script src="snapshot.js?v=202612171310"></script>
+<script src="config.js?v=202612171310"></script>
+<script src="tpl-data.js?v=202612171310"></script>
+<script src="docgen.js?v=202612171310"></script>
+<script src="docx.js?v=202612171310" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
+  /* 검토 대상 관할에서 태국 제외 (자료에 남아 있어도 화면에는 나오지 않음) */
+  (function (G, X) {
+    var drop = function (arr) { return (arr || []).filter(function (v) { return v !== X; }); };
+    G.jurisdictions = (G.jurisdictions || []).filter(function (j) { return j.id !== X; });
+    if (G.jurOf) Object.keys(G.jurOf).forEach(function (k) { G.jurOf[k] = drop(G.jurOf[k]); if (!G.jurOf[k].length) delete G.jurOf[k]; });
+    if (G.contracts) G.contracts = G.contracts.filter(function (c) { return c.id !== "th"; });
+    if (G.matrixCols && G.matrix) { var mi = G.matrixCols.indexOf(X); if (mi >= 0) { G.matrixCols.splice(mi, 1);
+      G.matrix = G.matrix.filter(function (r) { return r.v.some(function (v, j) { return j !== mi && v !== "–"; }); }).map(function (r) { var o = {}; for (var k in r) o[k] = r[k]; o.v = r.v.filter(function (_, j) { return j !== mi; }); return o; }); } }
+    var gone = {}; G.refs = (G.refs || []).filter(function (r) { if (r.j === X) { gone[r.id] = 1; return false; } return true; });
+    if (G.refsOf) Object.keys(G.refsOf).forEach(function (k) { G.refsOf[k] = G.refsOf[k].filter(function (id) { return !gone[id]; }); });
+    if (G.jn) Object.keys(G.jn).forEach(function (k) { if (G.jn[k]) delete G.jn[k][X]; });
+    if (G.closingRegions) G.closingRegions = G.closingRegions.filter(function (r) { return r[0] !== X; });
+    if (G.closing) G.closing = G.closing.filter(function (r) { return (r.reg || "ALL") !== X && !(r.jur && r.jur.length === 1 && r.jur[0] === X); });
+  })(G, "TH");
   var X = {
-    ko: { jurAll: "전체", jur: "관할별 비교", jurLead: "주요 투자 지역 5곳의 법인 형태, 표준 문서, 규제 차이입니다. 조항별 관할 유의사항은 각 조항 아래에 있습니다.",
+    ko: { jurAll: "전체", jur: "관할별 비교", jurLead: "주요 투자 지역 4곳의 법인 형태, 표준 문서, 규제 차이입니다. 조항별 관할 유의사항은 각 조항 아래에 있습니다.",
       refs: "법령·출처", refsLead: "본문의 각주 번호를 누르면 이곳으로 이동합니다. ‘해설’ 표시는 원문이 아닌 법무법인·언론의 해설 자료입니다.",
       basis: "근거", edit: "편집", editing: "편집 종료", editH: "편집 모드", editHelp: "테두리 친 글을 눌러 바로 고치세요. 다른 곳을 누르면 자동 저장되고, 공유받은 팀원에게도 같은 내용이 보입니다. 지금 보는 언어의 문구만 바뀝니다.",
       saving: "저장 중…", saved: "저장됨", saveErr: "저장 실패: 편집 권한(소유자·편집자)이 있는지 확인하세요", loadSlow: "저장된 수정 내용을 아직 불러오지 못했습니다",
@@ -759,7 +781,7 @@ body.v-src #search-box { display: none; }
     var allOn = !!state.jurAll;
     document.getElementById("jurisdictions").classList.toggle("jur-all", allOn);
     var m = '<div class="jc-tabs" role="tablist">' + all.map(function (j) { var on = !allOn && j.id === cur.id; return '<button type="button" role="tab" data-jurm="' + j.id + '" class="' + (on ? "on" : "") + '" aria-selected="' + on + '">' + flagIcon(j.id, j[lang]) + esc(j[lang]) + "</button>"; }).join("") +
-      '<button type="button" class="jc-cmp' + (allOn ? " on" : "") + '" data-jurm="ALL"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12M6 3v10M10 3v10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>' + (lang === "ko" ? "5개국 한눈에 비교" : "Compare all") + "</button></div>";
+      '<button type="button" class="jc-cmp' + (allOn ? " on" : "") + '" data-jurm="ALL"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12M6 3v10M10 3v10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>' + (lang === "ko" ? all.length + "개국 한눈에 비교" : "Compare all") + "</button></div>";
     m += '<div class="jc-card"><div class="jc-head">' + flagIcon(cur.id, cur[lang]) + "<b>" + esc(cur[lang]) + '</b><span>' + G.jurTable.length + (lang === "ko" ? "개 항목" : " items") + '</span></div><dl class="jc-list">' + G.jurTable.map(function (r) {
       resetAbbr();
       return "<div><dt>" + hi(xa(ev("j~" + r.id + "~item~" + lang, L(r.item)))) + "</dt><dd>" + hi(xa(ev("j~" + r.id + "~" + cur.id + "~" + lang, L(r[cur.id])))) + "</dd></div>";
@@ -1194,7 +1216,7 @@ body.v-src #search-box { display: none; }
       }).join("");
     };
     document.getElementById("secnav").innerHTML = navHtml();
-    var gs = document.getElementById("guide-sheet-list"); if (gs) gs.innerHTML = navHtml(["가이드", "계약"]);
+    window.__navHtml = navHtml;
     spyNav();
   }
   function spyNav() {
@@ -1204,11 +1226,13 @@ body.v-src #search-box { display: none; }
     else if (document.body.classList.contains("v-val")) cur = document.querySelector('#secnav a[data-sec="valuation"]');
     else cur = document.querySelector('#secnav a[data-sec="' + curSec + '"]:not([data-tab])');
     links.forEach(function (a) { a.classList.toggle("on", a === cur); });
+    var curKey = cur ? cur.getAttribute("data-sec") : "";
+    document.querySelectorAll("#guide-sheet-list a").forEach(function (a) { a.classList.toggle("on", !a.hasAttribute("data-tab") && a.getAttribute("data-sec") === curKey); });
     var sh = document.getElementById("t-sourcing");
     if (sh && !state.editing && document.body.classList.contains("v-src")) sh.textContent = { map: "투자 맵", co: "기업 발굴", nw: "네트워크" }[soT] || "딜소싱";
     var tb = document.getElementById("tabbar");
     if (tb) {
-      var key = document.body.classList.contains("v-src") ? soT : "guide";
+      var key = document.body.classList.contains("v-src") ? soT : (typeof curSec !== "undefined" && (curSec === "matrix" || isContract(curSec)) && !document.body.classList.contains("v-val") ? "contract" : "guide");
       tb.querySelectorAll("[data-tb]").forEach(function (b) { var on = b.getAttribute("data-tb") === key; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     }
   }
@@ -1597,11 +1621,21 @@ body.v-src #search-box { display: none; }
   function closeSheet() { if (sheet && !sheet.hidden) { sheet.hidden = true; document.body.classList.remove("sheet-open"); } }
   sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("[data-sheet-close]")) { closeSheet(); return; } navClick(e); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  document.getElementById("fab-search").addEventListener("click", function () {
+    closeSheet(); if (curView() === "src") { setView("guide"); showSec(curSec); }
+    document.body.classList.add("show-search"); window.scrollTo({ top: 0, behavior: "instant" });
+    var q = document.getElementById("q"); setTimeout(function () { q.focus(); }, 50);
+  });
+  document.getElementById("q").addEventListener("blur", function () { var q = this; setTimeout(function () { if (!q.value.trim() && document.activeElement !== q) document.body.classList.remove("show-search"); }, 200); });
   document.getElementById("tabbar").addEventListener("click", function (e) {
     var b = e.target.closest("[data-tb]"); if (!b) return;
     var k = b.getAttribute("data-tb");
-    if (k === "guide") { sheet.hidden = false; document.body.classList.add("sheet-open"); var f = sheet.querySelector("a"); if (f) f.focus(); return; }
-    if (k === "search") { closeSheet(); if (curView() === "src") { setView("guide"); showSec(curSec); } window.scrollTo({ top: 0 }); var q = document.getElementById("q"); document.body.classList.add("show-search"); setTimeout(function () { q.focus(); }, 60); return; }
+    if (k === "guide" || k === "contract") {
+      var grp = k === "guide" ? "가이드" : "계약";
+      document.getElementById("gsheet-title").textContent = grp;
+      document.getElementById("guide-sheet-list").innerHTML = window.__navHtml ? window.__navHtml([grp]) : "";
+      sheet.hidden = false; document.body.classList.add("sheet-open"); spyNav(); var f = sheet.querySelector("a"); if (f) f.focus(); return;
+    }
     closeSheet(); setView("src"); if (GUIDE.soTab) GUIDE.soTab(k); spyNav(); window.scrollTo({ top: 0 }); history.replaceState(null, "", "#sourcing");
   });
   window.addEventListener("hashchange", function () {

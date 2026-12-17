@@ -114,7 +114,7 @@ GUIDE.refsOf = {
 /* ---------- Extra threshold issue ---------- */
 GUIDE.assumptions.push({ sev: "high",
   t: { ko: "어느 법인에 투자하는가 (홀딩 구조·플립)", en: "Holding structure and flips" },
-  d: { ko: "태국·UAE 스타트업은 운영회사가 아니라 싱가포르·ADGM·델라웨어 홀딩회사로 투자를 받는 경우가 많습니다. UAE 온쇼어 회사는 종류주식 발행이 원칙적으로 어렵고, 태국 비상장회사는 SAFE·전환사채 사용이 제한적이기 때문입니다. 후속 라운드에서 미국 리드 투자자가 들어오면 델라웨어로 다시 옮기는(플립) 경우도 있습니다.", en: "Thai and UAE startups often raise at a Singapore, ADGM or Delaware holdco rather than the operating company, because onshore UAE companies struggle to issue share classes and Thai private companies have limited access to SAFEs and convertibles. A later US lead may require a Delaware flip." },
+  d: { ko: "UAE 스타트업은 운영회사가 아니라 싱가포르·ADGM·델라웨어 홀딩회사로 투자를 받는 경우가 많습니다. UAE 온쇼어 회사는 종류주식 발행이 원칙적으로 어렵기 때문입니다. 후속 라운드에서 미국 리드 투자자가 들어오면 델라웨어로 다시 옮기는(플립) 경우도 있습니다.", en: "UAE startups often raise at a Singapore, ADGM or Delaware holdco rather than the operating company, because onshore UAE companies struggle to issue share classes. A later US lead may require a Delaware flip." },
   a: { ko: "투자 법인과 운영회사의 지분 구조도를 받고, 플립 시 권리가 동일하게 승계된다는 조항과 비용 부담 주체를 정할 것", en: "Obtain the group chart; require that rights carry over on any flip and allocate its costs." } });
 
 /* ---------- Comparison table by jurisdiction ---------- */
@@ -204,7 +204,7 @@ GUIDE.contracts.push(
 {
   id: "sg", deal: "os", code: "O-7",
   title: { ko: "싱가포르 투자 (SSA · SHA · Constitution)", en: "Singapore Investment (SSA, SHA, Constitution)" },
-  when: { ko: "싱가포르 법인 투자, 동남아(태국 포함) 스타트업의 싱가포르 홀딩", en: "Singapore companies, including SEA startups holding through Singapore" },
+  when: { ko: "싱가포르 법인 투자, 동남아 스타트업의 싱가포르 홀딩", en: "Singapore companies, including SEA startups holding through Singapore" },
   parties: { ko: "회사 – 창업자(보증인) – 투자자", en: "Company, founders as warrantors, investors" },
   law: { ko: "싱가포르법, Companies Act 1967. VIMA 양식 기준", en: "Singapore law, Companies Act 1967; VIMA forms" },
   summary: { ko: "VIMA 모델계약이 사실상 출발점입니다. 미국과 달리 진술·보장 위반 손해배상(Indemnity)을 받는 것이 일반적이고, 상환우선주와 회사의 주식 매수에는 회사법상 자본유지 규정이 걸립니다.", en: "VIMA is the usual starting point. Unlike the US, indemnities for warranty breaches are customary, and redemptions or company buy-backs are subject to capital maintenance rules." },
@@ -215,7 +215,7 @@ GUIDE.contracts.push(
       flag: { ko: "VIMA라고 하면서 투자자 보호 조항을 삭제", en: "Labelled VIMA but stripped of investor protections" } },
     { l: "R", ko: "보증인과 손해배상", en: "Warrantors and Indemnity",
       def: { ko: "진술·보장의 주체와 위반 시 배상.", en: "Who warrants and how breaches are compensated." },
-      must: { ko: "회사 + 창업자(한도 설정), 배상 한도·청구 기간·최소 청구액, 자회사(태국 등) 관련 진술 포함.", en: "Company plus founders (capped), caps, survival, de minimis; cover subsidiaries (e.g. Thailand)." },
+      must: { ko: "회사 + 창업자(한도 설정), 배상 한도·청구 기간·최소 청구액, 해외 자회사 관련 진술 포함.", en: "Company plus founders (capped), caps, survival, de minimis; cover overseas subsidiaries." },
       flag: { ko: "자회사 사업에 대한 진술 누락", en: "No warranties on operating subsidiaries" } },
     { l: "R", ko: "유보사항", en: "Reserved Matters",
       def: { ko: "투자자 동의가 필요한 사항.", en: "Matters needing investor consent." },

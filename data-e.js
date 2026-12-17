@@ -11,13 +11,13 @@ window.GUIDE = window.GUIDE || {};
   var nda = byId.nda; nda.code = "1";
   var ssa = byId.rcps; ssa.code = "4";
   ssa.title = { ko: "SSA – 신주인수계약 (RCPS 기준)", en: "SSA – Share Subscription Agreement (RCPS)" };
-  ssa.law = { ko: "한국: 상법(종류주식은 정관 근거) / 해외: 회사 설립지 법 (싱가포르법·델라웨어법·ADGM 법·태국법)", en: "Korea: Commercial Act (class shares need a charter basis) / Overseas: law of incorporation (Singapore, Delaware, ADGM, Thailand)" };
+  ssa.law = { ko: "한국: 상법(종류주식은 정관 근거) / 해외: 회사 설립지 법 (싱가포르법·델라웨어법·ADGM 법)", en: "Korea: Commercial Act (class shares need a charter basis) / Overseas: law of incorporation (Singapore, Delaware, ADGM)" };
   ssa.summary = { ko: "신주 인수 거래와 상환전환우선주(RCPS)의 권리를 정합니다. 우선주 권리는 정관에 근거가 있어야 효력이 있으므로 계약과 정관 변경안을 함께 검토합니다. 미국은 NVCA의 Stock Purchase Agreement와 정관(COI)으로 나뉘어 들어갑니다.", en: "Covers the subscription and the RCPS terms. Preferred rights need a basis in the constitution, so review the charter amendment with the agreement. In the US, the NVCA Stock Purchase Agreement and the COI carry the same content." };
   ssa.when = { ko: "가격이 확정된 신주 라운드 (국내·해외 공통)", en: "Priced primary rounds, Korean or cross-border" };
   var sha = byId.sha; sha.code = "5";
   sha.when = { ko: "신주·구주 투자와 함께 체결", en: "Signed with any primary or secondary investment" };
   sha.title = { ko: "SHA – 주주간계약", en: "SHA – Shareholders’ Agreement" };
-  sha.law = { ko: "한국: 한국법 / 해외: 싱가포르·ADGM·태국은 SHA 한 문서, 미국은 IRA·Voting·ROFR & Co-Sale 세 문서로 나뉨", en: "Korea: Korean law / Overseas: one SHA in Singapore, ADGM and Thailand; the US splits it into IRA, Voting and ROFR & Co-Sale agreements" };
+  sha.law = { ko: "한국: 한국법 / 해외: 싱가포르·ADGM은 SHA 한 문서, 미국은 IRA·Voting·ROFR & Co-Sale 세 문서로 나뉨", en: "Korea: Korean law / Overseas: one SHA in Singapore and ADGM; the US splits it into IRA, Voting and ROFR & Co-Sale agreements" };
   var spa = byId["spa-kr"]; spa.code = "6";
   spa.title = { ko: "SPA – 주식매매계약 (구주)", en: "SPA – Share Purchase Agreement (Secondary)" };
 
@@ -117,7 +117,7 @@ window.GUIDE = window.GUIDE || {};
       TH: { ko: "회사는 매수 의무자가 될 수 없습니다. 창업자·홀딩을 의무자로 하고 주식 질권을 받으세요.", en: "The company cannot be the obligor; use founders or a holdco with a share pledge." } },
     "k~sha~consent-and-consultation-matters": {
       AE: { ko: "온쇼어 자회사 단계 행위(지분 처분·담보·차입)까지 동의 사항에 포함하세요.", en: "Extend consents to onshore subsidiary actions." },
-      SG: { ko: "자회사(태국 등) 행위도 유보사항에 포함하세요.", en: "Cover subsidiaries (e.g. Thailand) in reserved matters." },
+      SG: { ko: "해외 자회사 행위도 유보사항에 포함하세요.", en: "Cover overseas subsidiaries in reserved matters." },
       US: { ko: "NVCA에서는 정관(COI)의 Protective Provisions에 들어갑니다.", en: "Under NVCA this sits in the COI protective provisions." } },
     "k~sha~preemptive-right": {
       SG: { ko: "정관상 선매권과 함께 운영됩니다.", en: "Works alongside constitutional pre-emption." },
