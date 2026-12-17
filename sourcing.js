@@ -93,6 +93,7 @@
     ".nw-pv{border:1.5px solid var(--accent);margin:4px 0 14px}.nw-pv-h{font-size:var(--fs-sm);font-weight:600;color:var(--accent);margin-bottom:8px}.nw-pv-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}" +
     ".co-ask.nw-ask{display:flex;flex-wrap:wrap;align-items:stretch}.nw-ask input{flex:1 1 200px;min-width:0}.nw-ask input[data-co-hint]{flex:1.3 1 240px}.nw-ask .so-btn{flex:none}.nw-seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sheet)}.nw-seg button{border:0;background:transparent;font:inherit;font-size:var(--fs-sm);padding:0 16px;min-height:40px;cursor:pointer;color:var(--muted)}.nw-seg button+button{border-left:1px solid var(--line)}.nw-seg button[aria-checked=true]{background:var(--accent);color:#fff;font-weight:600}" +
     "@media (max-width:760px){.nw-seg{width:100%}.nw-seg button{flex:1}}" +
+    ".adm-in{display:inline-flex;gap:6px;align-items:center}.adm-in input{font:inherit;font-size:var(--fs-sm);padding:3px 8px;border:1px solid var(--line);border-radius:7px;width:150px}" +
     ".nw-edu{margin:0;padding-left:18px}.nw-edu li{margin:3px 0}" +
     ".so-sc.nw-pt{margin-right:6px;background:#eaf2fe;color:#175cd3;border-color:#c9dcfb}.nw-career{list-style:none;margin:0;padding:0}.nw-career li{display:flex;gap:14px;padding:8px 0;border-top:1px solid var(--line)}.nw-career li:first-child{border-top:0}.nw-per{flex:none;width:120px;font-size:var(--fs-sm);color:var(--muted);padding-top:2px}" +
     ".so-kpi{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.so-kpi div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:var(--fs-sm);color:var(--muted)}.so-kpi b{display:block;font-size:var(--fs-lg);color:var(--ink)}",
@@ -151,7 +152,10 @@
     var gaps = 0; AREAS.forEach(function (a) { if (a.id === "etc") return; a.subs.forEach(function (s) { if (!pfs.some(function (p) { return p.area === s[0]; })) gaps++; }); });
     var h = tab !== "map" ? "" : '<div class="so-kpi"><div>보유 기업<b>' + pfs.length + '</b></div><div>검토 중<b>' + active.length + '</b></div><div>조회 기업<b>' + (apiMode ? apiList().filter(function (c) { return (c.kind || "co") === "co"; }).length : list("co").length) + "</b></div></div>";
     h += '<div class="so-tabs">' + TABS.map(function (t) { return '<button data-so-tab="' + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + "</button>"; }).join("") + "</div>";
-    var foot = apiMode ? '<p class="so-small" style="margin-top:16px"><button class="so-mini" data-api-logout>팀 비밀번호 다시 입력</button> 이 브라우저에 비밀번호가 기억되어 있습니다.</p>' : "";
+    var foot = apiMode ? '<p class="so-small" style="margin-top:16px"><button class="so-mini" data-api-logout>팀 비밀번호 다시 입력</button> 이 브라우저에 비밀번호가 기억되어 있습니다. ' +
+      (isAdmin ? '<span class="so-sc go">관리자</span> <button class="so-mini" data-admin-out>관리자 로그아웃</button>'
+        : adminAsk ? '<span class="adm-in"><input type="password" data-admin-key placeholder="관리자 비밀번호" autocomplete="current-password"><button class="so-mini pri" data-admin-go>확인</button><button class="so-mini" data-admin-cancel>취소</button></span>'
+        : '<button class="so-mini" data-admin-ask>관리자 로그인</button>') + "</p>" : "";
     if (topNote) h = '<div class="so-note" style="margin-bottom:10px">' + esc(topNote) + ' <button class="so-mini" data-topnote-x>닫기</button></div>' + h;
     if (tab === "co" || tab === "nw") { LK = tab; box.innerHTML = h + renderCo() + foot; return; }
     if (tab === "scr") { box.innerHTML = h + renderScr(deals); return; }
@@ -237,7 +241,7 @@
   GUIDE.soTab = function (t) { if (t !== tab) switchTab(t); };
   GUIDE.soCur = function () { return tab; };
   /* 협업 부서 담당자: 공개 파일에 두지 않고 팀 전용 저장소(cfg-owners)에만 보관 */
-  GUIDE.ownerReady = function () { return state === "ok" && !!db; };
+  GUIDE.ownerReady = function () { return state === "ok" && !!db && (!apiMode || isAdmin); };
   GUIDE.ownerAll = function () { return ((rows["cfg-owners"] || {}).owners) || {}; };
   GUIDE.ownerSet = function (key, val) {
     if (!GUIDE.ownerReady()) return false;
@@ -656,6 +660,14 @@
   /* ---------- 실시간 조회 모드 (GitHub 사이트 + 중계 서버) ---------- */
   var API = String(window.GUIDE_LOOKUP_API || "").replace(/\/+$/, ""), apiIdx = [], apiRecs = {}, apiPending = {}, apiErr = "", apiKey = "";
   try { apiKey = localStorage.getItem("pod-team-key") || ""; } catch (e) {}
+  /* 관리자(본인) 비밀번호: 잠금 기록·담당자·회계 반영 표·명칭은 관리자만 고침 */
+  var adminKey = "", isAdmin = false, adminAsk = false;
+  try { adminKey = localStorage.getItem("pod-admin-key") || ""; } catch (e) {}
+  function adminCheck() {
+    if (!apiMode || !adminKey) { isAdmin = false; return; }
+    apiFetch("/whoami").then(function (j) { var was = isAdmin; isAdmin = !!(j && j.admin); if (!isAdmin && adminKey) { adminKey = ""; try { localStorage.removeItem("pod-admin-key"); } catch (e) {} flash("관리자 비밀번호가 맞지 않습니다"); } if (was !== isAdmin) render(); }).catch(function () {});
+  }
+  function needAdmin() { if (apiMode && !isAdmin) { flash("관리자만 할 수 있습니다. 맨 아래 '관리자 로그인'을 먼저 해 주세요."); return true; } return false; }
   function renderApi() {
     if (apiKey && !apiErr) return '<div class="so-note">불러오는 중…</div>';
     return '<div class="so-note"><b>팀 비밀번호를 입력하세요.</b> 딜소싱(투자 맵·기업 발굴·네트워크)은 팀원만 볼 수 있습니다. 한 번 입력하면 이 브라우저에 기억되어 다음부터는 바로 열립니다.' + (apiErr ? '<br><b style="color:#b3261e">' + esc(apiErr) + "</b>" : "") +
@@ -674,7 +686,7 @@
   }
   function apiFetch(path, opts) {
     opts = opts || {};
-    return fetch(API + path, { method: opts.method || "GET", headers: { "X-Team-Key": apiKey, "Content-Type": "application/json" }, body: opts.body ? JSON.stringify(opts.body) : undefined })
+    return fetch(API + path, { method: opts.method || "GET", headers: adminKey ? { "X-Team-Key": apiKey, "X-Admin-Key": adminKey, "Content-Type": "application/json" } : { "X-Team-Key": apiKey, "Content-Type": "application/json" }, body: opts.body ? JSON.stringify(opts.body) : undefined })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) {
           if (r.status === 401) { apiKey = ""; try { localStorage.removeItem("pod-team-key"); } catch (e) {} apiErr = "팀 비밀번호가 맞지 않습니다."; render(); throw new Error("auth"); }
@@ -686,7 +698,7 @@
   function apiLoad() {
     if (!apiKey) { render(); return; }
     Promise.all([apiFetch("/lookups"), apiFetch("/docs").catch(function (e) { if (e.message === "auth") throw e; throw new Error("조회 서버가 예전 버전입니다. Cloudflare에 새 worker.js를 붙여넣고 배포하세요."); })]).then(function (r) {
-      apiIdx = r[0].items || []; rows = r[1].docs || {}; apiErr = ""; state = "ok"; db = apiDb; render(); var teB = document.getElementById("toggle-edit"); if (teB) teB.hidden = false;
+      apiIdx = r[0].items || []; rows = r[1].docs || {}; apiErr = ""; state = "ok"; db = apiDb; adminCheck(); render(); var teB = document.getElementById("toggle-edit"); if (teB) teB.hidden = false;
     }).catch(function (e) { if (e.message !== "auth") { apiErr = "조회 서버에 연결하지 못했습니다: " + e.message; } state = "init"; render(); });
     render();
   }
@@ -866,7 +878,7 @@
   function pcRow(c) { return '<tr data-pc-row>' + PC_KEYS.map(function (k) { return '<td><input data-pc="' + k[0] + '" value="' + esc((c && c[k[0]]) || "") + '" placeholder="' + k[1] + '"' + (k[0] === "email" ? ' type="email"' : "") + "></td>"; }).join("") + '<td><button class="so-pen" data-pc-x aria-label="이 줄 비우기">×</button></td></tr>'; }
   function tLabel(t) { var i = PFN_TYPES.indexOf(t); return i < 0 ? (t || "") : (i + 1) + ". " + t; }
   /* 잠금 기록: 엑셀로 올린 히스토리는 올린 사람만 수정·삭제 (다른 사람 화면에서는 버튼이 없음) */
-  function canTouch(n) { return !n.lock || (me && n.by === me); }
+  function canTouch(n) { return !n.lock || (apiMode ? isAdmin : !!(me && n.by === me)); }
   var pfvId = null, pfvTab = "hist", pfvEdit = null;
   function pfView(id) {
     pfvAcctOpen = -1;
@@ -940,7 +952,7 @@
     if ((t = e.target.closest("[data-pfh-del]"))) { if (armed(t)) { var hd = (r.hist || []).slice(); hd.splice(+t.getAttribute("data-pfh-del"), 1); pfvSave({ hist: hd }); } return; }
     if (e.target.closest("[data-pfn-add]")) {
       var tx = back.querySelector("[data-pfn-text]").value.trim(); if (!tx) { back.querySelector("[data-pfn-text]").focus(); return; }
-      pfvSave({ notes: (r.notes || []).concat([{ id: "n" + Date.now().toString(36), date: back.querySelector("[data-pfn-date]").value, type: back.querySelector("[data-pfn-type]").value, text: tx, at: new Date().toISOString(), by: me || "" }]) }); flash("기록을 추가했습니다"); return;
+      pfvSave({ notes: (r.notes || []).concat([{ id: "n" + Date.now().toString(36), date: back.querySelector("[data-pfn-date]").value, type: back.querySelector("[data-pfn-type]").value, text: tx, at: new Date().toISOString(), by: me || (isAdmin ? "admin" : ""), lock: !!(apiMode && isAdmin) }]) }); flash("기록을 추가했습니다"); return;
     }
     if ((t = e.target.closest("[data-pfn-edit]"))) { var en = (r.notes || []).filter(function (n) { return n.id === t.getAttribute("data-pfn-edit"); })[0]; if (en && !canTouch(en)) return; pfvEdit = "n" + t.getAttribute("data-pfn-edit"); pfvRender(); return; }
     if ((t = e.target.closest("[data-pfn-save]"))) {
@@ -1166,7 +1178,7 @@
           var type = String(r["구분"] || "").replace(/^\s*\d+\s*[.)]\s*/, "") || "사업현황";
           o.notes = o.notes || [];
           if (o.notes.some(function (n) { return (n.date || "") === date && String(n.text || "").trim() === text; })) { nDup++; return; }
-          o.notes.push({ id: "x" + Date.now().toString(36) + "_" + i, date: date, type: type, text: text, at: new Date().toISOString(), by: me || "", lock: r["잠금"] === "잠금", src: file.name });
+          o.notes.push({ id: "x" + Date.now().toString(36) + "_" + i, date: date, type: type, text: text, at: new Date().toISOString(), by: me || (isAdmin ? "admin" : ""), lock: r["잠금"] === "잠금" || !!(apiMode && isAdmin), src: file.name });
           nAdd++;
         });
         Object.keys(touched).forEach(function (k) { write(touched[k].id, touched[k].o); });
@@ -1300,7 +1312,8 @@
   }
 
   document.addEventListener("change", function (e) {
-    if (e.target && e.target.classList && e.target.classList.contains("so-nm") && box && box.contains(e.target)) { saveNames(); return; }
+    if (e.target && e.target.classList && e.target.classList.contains("so-nm") && box && box.contains(e.target)) { if (needAdmin()) { render(); return; } saveNames(); return; }
+    if (e.target && e.target.hasAttribute && (e.target.hasAttribute("data-xl-load") || e.target.hasAttribute("data-pft-load")) && e.target.files && e.target.files[0] && needAdmin()) { e.target.value = ""; return; }
     if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-xl-load") && e.target.files && e.target.files[0]) { xlImport(e.target.files[0]); e.target.value = ""; return; }
     if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-histx-load") && e.target.files && e.target.files[0]) { histXlsxLoad(e.target.files[0]); e.target.value = ""; return; }
     if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-hist-load") && e.target.files && e.target.files[0]) { histLoad(e.target.files[0]); e.target.value = ""; return; }
@@ -1343,6 +1356,10 @@
     if (e.target.closest("[data-nw-cancel]")) { nwPrev = null; render(); return; }
     if (e.target.closest("[data-co-req]")) { if (apiMode) apiRequestFromForm(); else coRequest(); return; }
     if (e.target.closest("[data-api-save]")) { var kin = box.querySelector("[data-api-key]"); apiKey = kin ? kin.value.trim() : ""; try { localStorage.setItem("pod-team-key", apiKey); } catch (x) {} apiErr = ""; apiLoad(); return; }
+    if (e.target.closest("[data-admin-ask]")) { adminAsk = true; render(); var ai = box.querySelector("[data-admin-key]"); if (ai) ai.focus(); return; }
+    if (e.target.closest("[data-admin-cancel]")) { adminAsk = false; render(); return; }
+    if (e.target.closest("[data-admin-go]")) { var ak = box.querySelector("[data-admin-key]"); adminKey = ak ? ak.value.trim() : ""; adminAsk = false; try { localStorage.setItem("pod-admin-key", adminKey); } catch (x) {} apiFetch("/whoami").then(function (j) { isAdmin = !!(j && j.admin); if (!isAdmin) { adminKey = ""; try { localStorage.removeItem("pod-admin-key"); } catch (x) {} flash("관리자 비밀번호가 맞지 않습니다"); } else flash("관리자로 로그인했습니다"); render(); }).catch(function (er) { flash("확인하지 못했습니다: " + er.message); }); return; }
+    if (e.target.closest("[data-admin-out]")) { adminKey = ""; isAdmin = false; try { localStorage.removeItem("pod-admin-key"); } catch (x) {} render(); flash("관리자에서 로그아웃했습니다"); return; }
     if (e.target.closest("[data-api-logout]")) { apiKey = ""; state = "init"; rows = {}; try { localStorage.removeItem("pod-team-key"); } catch (x) {} render(); return; }
     if (e.target.closest("[data-api-retry]")) { apiErr = ""; apiLoad(); return; }
     if (apiMode && (t = e.target.closest("[data-nw-as]"))) { var aw = apiList().filter(function (c) { return c._id === t.getAttribute("data-id"); })[0]; if (aw) apiRun(aw.name, aw.hint, true, "nw", t.getAttribute("data-nw-as")); return; }
