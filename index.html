@@ -394,6 +394,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: var(--
 
 /* ---------- 앱형 내비게이션: PC 왼쪽 사이드바 · 모바일 하단 탭바 ---------- */
 .secnav .sn-g { display: none; }
+.sn-grp { display: contents; }
 .secnav .sn-i { display: none; }
 .tabbar, .gsheet, .fab-search { display: none; }
 body.v-src #search-box { display: none; }
@@ -407,11 +408,17 @@ body.v-src #search-box { display: none; }
   .secnav::-webkit-scrollbar-track { background: transparent; }
   .secnav::-webkit-scrollbar-thumb { background: transparent; border-radius: 6px; }
   .secnav:hover::-webkit-scrollbar-thumb { background: #e2e6ec; }
-  .secnav-in { flex-direction: column; gap: 1px; padding: 14px 10px 16px; overflow: visible; max-width: none; }
-  .secnav .sn-g { display: block; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .04em; color: var(--muted); padding: 10px 12px 3px; }
-  .secnav .sn-g:first-child { padding-top: 4px; }
+  .secnav-in { flex-direction: column; gap: 8px; padding: 12px 10px 16px; overflow: visible; max-width: none; }
+  .secnav .sn-grp { display: flex; flex-direction: column; gap: 1px; padding: 6px; border-radius: 12px; background: var(--grp-bg); border: 1px solid var(--grp-line); }
+  .secnav .sn-src { --grp-bg: #fdf5ee; --grp-line: #f6e2d2; --grp-c: #b4500f; }
+  .secnav .sn-guide { --grp-bg: #f3f6fb; --grp-line: #e0e7f1; --grp-c: #35588f; }
+  .secnav .sn-ctr { --grp-bg: #f2f7f4; --grp-line: #dcebe2; --grp-c: #2f6b4f; }
+  .secnav .sn-g { display: flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; color: var(--grp-c); padding: 4px 8px 4px; }
+  .secnav .sn-g::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--grp-c); }
+  .secnav .sn-grp a:hover { background: rgba(255,255,255,.7); }
+  .secnav .sn-grp a.on { background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.08); }
   .secnav .sep { display: none; }
-  .secnav a { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 8px; font-size: var(--fs-md); line-height: 1.45; color: var(--ink); white-space: nowrap; }
+  .secnav a { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; font-size: 14.5px; line-height: 1.45; color: var(--ink); white-space: nowrap; }
   .secnav a.on { color: var(--accent); background: var(--accent-soft); }
   .secnav .sn-i { display: block; width: 17px; height: 17px; flex: none; }
   html { scroll-padding-top: 96px; }
@@ -444,6 +451,8 @@ body.v-src #search-box { display: none; }
   .gsheet-h b { font-size: var(--fs-lg); }
   .gsheet-h button { margin-left: auto; width: 40px; height: 40px; border: 0; border-radius: 10px; background: var(--paper); font-size: 22px; line-height: 1; cursor: pointer; }
   .gsheet-list { display: flex; flex-direction: column; }
+  .gsheet-list .sn-grp { display: contents; }
+  .gsheet-list .sn-g, .gsheet-list .sep { display: none !important; }
   .gsheet-list .sep { height: 1px; background: var(--line); margin: 8px 0; }
   .gsheet-list .sn-g { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); padding: 10px 6px 4px; }
   .gsheet-list a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: var(--fs-base); }
@@ -570,34 +579,34 @@ body.v-src #search-box { display: none; }
   </main>
 </div>
 
-<script src="logo.js?v=202612171310"></script>
-<script src="data-a.js?v=202612171310"></script>
-<script src="data-b.js?v=202612171310"></script>
-<script src="data-c.js?v=202612171310"></script>
-<script src="data-d.js?v=202612171310"></script>
-<script src="data-e.js?v=202612171310"></script>
-<script src="data-f.js?v=202612171310"></script>
-<script src="data-g.js?v=202612171310"></script>
-<script src="data-h.js?v=202612171310"></script>
-<script src="data-i.js?v=202612171310"></script>
-<script src="data-j.js?v=202612171310"></script>
-<script src="data-k.js?v=202612171310"></script>
-<script src="data-l.js?v=202612171310"></script>
-<script src="data-m.js?v=202612171310"></script>
-<script src="data-n.js?v=202612171310"></script>
-<script src="data-gloss.js?v=202612171310"></script>
-<script src="jszip.min.js?v=202612171310" defer></script>
-<script src="rec-xlsx.js?v=202612171310" defer></script>
-<script src="calc-help.js?v=202612171310" defer></script>
-<script src="calc.js?v=202612171310" defer></script>
-<script src="nw-sample.js?v=202612171310" defer></script>
-<script src="sourcing.js?v=202612171310" defer></script>
-<script src="templates.js?v=202612171310" defer></script>
-<script src="snapshot.js?v=202612171310"></script>
-<script src="config.js?v=202612171310"></script>
-<script src="tpl-data.js?v=202612171310"></script>
-<script src="docgen.js?v=202612171310"></script>
-<script src="docx.js?v=202612171310" defer></script>
+<script src="logo.js?v=202612171355"></script>
+<script src="data-a.js?v=202612171355"></script>
+<script src="data-b.js?v=202612171355"></script>
+<script src="data-c.js?v=202612171355"></script>
+<script src="data-d.js?v=202612171355"></script>
+<script src="data-e.js?v=202612171355"></script>
+<script src="data-f.js?v=202612171355"></script>
+<script src="data-g.js?v=202612171355"></script>
+<script src="data-h.js?v=202612171355"></script>
+<script src="data-i.js?v=202612171355"></script>
+<script src="data-j.js?v=202612171355"></script>
+<script src="data-k.js?v=202612171355"></script>
+<script src="data-l.js?v=202612171355"></script>
+<script src="data-m.js?v=202612171355"></script>
+<script src="data-n.js?v=202612171355"></script>
+<script src="data-gloss.js?v=202612171355"></script>
+<script src="jszip.min.js?v=202612171355" defer></script>
+<script src="rec-xlsx.js?v=202612171355" defer></script>
+<script src="calc-help.js?v=202612171355" defer></script>
+<script src="calc.js?v=202612171355" defer></script>
+<script src="nw-sample.js?v=202612171355" defer></script>
+<script src="sourcing.js?v=202612171355" defer></script>
+<script src="templates.js?v=202612171355" defer></script>
+<script src="snapshot.js?v=202612171355"></script>
+<script src="config.js?v=202612171355"></script>
+<script src="tpl-data.js?v=202612171355"></script>
+<script src="docgen.js?v=202612171355"></script>
+<script src="docx.js?v=202612171355" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
@@ -1210,9 +1219,10 @@ body.v-src #search-box { display: none; }
     function navIcon(k) { return '<svg class="sn-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (NI[k] || NI.doc) + "</svg>"; }
     var navHtml = function (only) {
       return GROUPS.filter(function (gr) { return !only || only.indexOf(gr.g) >= 0; }).map(function (gr, gi) {
-        return (gi ? '<span class="sep"></span>' : "") + '<span class="sn-g">' + esc(gr.g) + "</span>" + gr.items.map(function (n) {
+        var gk = { "딜소싱": "src", "가이드": "guide", "계약": "ctr" }[gr.g] || "x";
+        return (gi ? '<span class="sep"></span>' : "") + '<div class="sn-grp sn-' + gk + '"><span class="sn-g">' + esc(gr.g) + "</span>" + gr.items.map(function (n) {
           return '<a href="#' + n[0] + '" data-sec="' + n[0] + '"' + (n[2] ? ' data-tab="' + n[2] + '"' : "") + ">" + navIcon(n[2] || n[0]) + "<span>" + esc(n[1]) + "</span></a>";
-        }).join("");
+        }).join("") + "</div>";
       }).join("");
     };
     document.getElementById("secnav").innerHTML = navHtml();

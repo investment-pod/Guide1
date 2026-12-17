@@ -63,7 +63,7 @@
     ".pfv-price{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#f6f8fb;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:var(--fs-sm)}.pfv-price span{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.pfv-price a{text-decoration:none}" +
     "@media (max-width:760px){.pft{display:none!important}}" +
     ".pfv-inv{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}" +
-    "@media (max-width:760px){.so-back{padding:12px 8px}.so-form.pfv{padding:16px 14px}.pfv-inv th,.pfv-inv td{padding:5px 6px;font-size:var(--fs-xs)}.pfv-inv th{white-space:normal!important}.pfv-inv table{min-width:0}.so-cells{grid-template-columns:repeat(2,minmax(0,1fr))!important}.so-cell{min-width:0;padding:8px}.xl-load{display:none!important}.pfv-tabs{gap:14px;overflow-x:auto}}" +
+    "@media (max-width:760px){.so-bar .sp{display:none}.so-bar [data-so-new=pf]{order:1}.so-bar [data-so-new=deal]{order:2}.so-bar [data-xl-save]{order:3}.so-bar [data-nm-reset]{order:4}.so-back{padding:12px 8px}.so-form.pfv{padding:16px 14px}.pfv-inv th,.pfv-inv td{padding:5px 6px;font-size:var(--fs-xs)}.pfv-inv th{white-space:normal!important}.pfv-inv table{min-width:0}.so-cells{grid-template-columns:repeat(2,minmax(0,1fr))!important}.so-cell{min-width:0;padding:8px}.xl-load{display:none!important}.pfv-tabs{gap:14px;overflow-x:auto}}" +
     ".pfv-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pfv-h h3{margin:0!important}.pfv-h .sp,.pfv-sec .sp{flex:1}.so-x2{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted);padding:0 4px}",
     ".pfv-sum{margin:6px 0 12px;font-size:var(--fs-md);color:var(--muted)}.pfv .m{color:var(--muted);font-size:var(--fs-sm)}.so-pen{border:0;background:none;cursor:pointer;color:var(--muted);font-size:var(--fs-md);padding:0 4px;border-radius:5px}.so-pen:hover{background:var(--accent-soft);color:var(--accent)}",
     ".pfv-ed{display:flex;gap:6px;margin:6px 0 12px}.pfv-ed input{flex:1}.pfv-tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:14px}.pfv-tabs button{font:inherit;font-size:var(--fs-md);border:0;background:none;padding:6px 0;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}.pfv-tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}",
@@ -91,6 +91,9 @@
     ".so-form textarea{min-height:70px;resize:vertical}.so-form .acts{display:flex;justify-content:space-between;gap:8px;margin-top:14px}.so-form .acts .del{color:#b3261e;border-color:#e6b4b0;background:none}",
     ".nw-ct-f{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.nw-ct-f label{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm);color:var(--muted);flex:1 1 180px}.nw-ct-f input{font:inherit;font-size:var(--fs-md);color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sheet)}" +
     ".nw-pv{border:1.5px solid var(--accent);margin:4px 0 14px}.nw-pv-h{font-size:var(--fs-sm);font-weight:600;color:var(--accent);margin-bottom:8px}.nw-pv-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}" +
+    ".co-ask.nw-ask{display:flex;flex-wrap:wrap;align-items:stretch}.nw-ask input{flex:1 1 200px;min-width:0}.nw-ask input[data-co-hint]{flex:1.3 1 240px}.nw-ask .so-btn{flex:none}.nw-seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sheet)}.nw-seg button{border:0;background:transparent;font:inherit;font-size:var(--fs-sm);padding:0 16px;min-height:40px;cursor:pointer;color:var(--muted)}.nw-seg button+button{border-left:1px solid var(--line)}.nw-seg button[aria-checked=true]{background:var(--accent);color:#fff;font-weight:600}" +
+    "@media (max-width:760px){.nw-seg{width:100%}.nw-seg button{flex:1}}" +
+    ".nw-edu{margin:0;padding-left:18px}.nw-edu li{margin:3px 0}" +
     ".so-sc.nw-pt{margin-right:6px;background:#eaf2fe;color:#175cd3;border-color:#c9dcfb}.nw-career{list-style:none;margin:0;padding:0}.nw-career li{display:flex;gap:14px;padding:8px 0;border-top:1px solid var(--line)}.nw-career li:first-child{border-top:0}.nw-per{flex:none;width:120px;font-size:var(--fs-sm);color:var(--muted);padding-top:2px}" +
     ".so-kpi{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.so-kpi div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:var(--fs-sm);color:var(--muted)}.so-kpi b{display:block;font-size:var(--fs-lg);color:var(--ink)}",
     ".so-spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin-right:8px;vertical-align:-1px;animation:sospin .8s linear infinite}@keyframes sospin{to{transform:rotate(360deg)}}",
@@ -254,31 +257,35 @@
     co: { ph: "회사명 (예: Securitize, 두나무)", hint: "구분용 메모 (선택): 국가, 홈페이지, 업종 등", noun: "기업",
       intro: "CEO·창업자 정보, 최근 1년 주요 기사, 당사 사업 연계성, 보유 기업과의 시너지" },
     nw: { ph: "기관명 또는 인물 이름 (예: a16z crypto, Liberty City Ventures)", hint: "구분용 메모 (선택): 국가, 소속·직함, 홈페이지", noun: "기관",
-      intro: "기관 개요, 창업자·핵심 파트너, 주요 딜, 당사 포트폴리오와 겹치는 투자, 당사와의 협력 포인트" },
+      intro: "기관 개요, 핵심 파트너, 주요 딜, 당사 포트폴리오와 겹치는 투자, 당사와의 협력 포인트" },
   };
-  function isPerson(c) { return !!c && (c.sub === "person" || (c.result && c.result.entity === "person") || /^nwp-/.test(String(c._id || c.id || ""))); }
+  function isPerson(c) {
+    if (!c) return false; var r = c.result || {};
+    if (r.entity === "org") return false;
+    return c.sub === "person" || r.entity === "person" || /^nwp-/.test(String(c._id || c.id || "")) || !!(r.currentTitle || (r.career && r.career.length) || r.profile && !r.deals);
+  }
   var COST = { queued: ["대기", ""], working: ["조사 중", "mid"], done: ["완료", "go"], error: ["실패", "no"] };
   function link(url, text) { return /^https:\/\//.test(url || "") ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(text || url) + "</a>" : esc(text || ""); }
   /* 네트워크: 등록해 두고 계속 관리하는 기관 목록 (클릭하면 아래에 상세가 펼쳐짐) */
-  var nwPrev = null; /* 조회만 하고 아직 등록하지 않은 결과 */
+  var nwPrev = null, nwSub = "org"; /* 조회만 하고 아직 등록하지 않은 결과 */
   function nwPreviewHtml() {
     var p = nwPrev; if (!p) return "";
     var body;
     if (p.status === "working") body = '<div class="so-note"><span class="so-spin"></span>' + esc(p.name) + " 조사 중입니다. 보통 30초~1분 걸립니다.</div>";
     else if (p.status === "error") body = '<div class="so-note">조사하지 못했습니다: ' + esc(p.error || "") + '</div><div class="so-acts"><button class="so-mini" data-nw-relook>다시 조회</button><button class="so-mini" data-nw-cancel>닫기</button></div>';
     else body = nwDetail({ _id: "preview", _preview: true, name: p.rec.name || p.name, hint: p.hint, sub: p.rec.sub, status: "done", result: p.rec.result || {}, updatedAt: p.rec.updatedAt }) +
-      '<div class="co-sec nw-ct"><h5>연락처 <small class="m" style="font-weight:500">등록할 때 함께 저장됩니다 (선택)</small></h5><div class="nw-ct-f">' + contactFields(p.ct, p.rec.sub === "person" || (p.rec.result || {}).entity === "person") + "</div></div>" +
-      '<div class="nw-pv-acts"><button class="so-btn solid" data-nw-reg>네트워크에 등록</button><button class="so-btn ghost" data-nw-relook>다시 조회</button><button class="so-btn ghost" data-nw-cancel>등록하지 않고 닫기</button></div>';
+      '<div class="co-sec nw-ct"><h5>연락처 <small class="m" style="font-weight:500">등록할 때 함께 저장됩니다 (선택)</small></h5><div class="nw-ct-f">' + contactFields(p.ct, isPerson({ sub: p.rec.sub, result: p.rec.result || {} })) + "</div></div>" +
+      '<div class="nw-pv-acts"><button class="so-btn solid" data-nw-reg>네트워크에 등록</button><button class="so-btn ghost" data-nw-relook>다시 조회</button>' + '<button class="so-btn ghost" data-nw-cancel>등록하지 않고 닫기</button></div>';
     return '<div class="so-panel nw-detail nw-pv"><div class="nw-pv-h">조회 결과 · 아직 등록 전</div>' + body + "</div>";
   }
-  function nwLook(force) {
+  function nwLook(force, as) {
     var inp = box.querySelector("[data-co-name]"), hint = box.querySelector("[data-co-hint]");
     var name = (force && nwPrev ? nwPrev.name : inp.value.trim()), hv = force && nwPrev ? nwPrev.hint : hint.value.trim();
     if (!name) { inp.focus(); return; }
     var dup = apiList().filter(function (c) { return c.kind === "nw" && c.name.replace(/\s+/g, "").toLowerCase() === name.replace(/\s+/g, "").toLowerCase(); })[0];
     if (dup && !force) { nwPrev = null; coSel = dup._id; render(); flash("이미 네트워크에 등록된 이름입니다"); return; }
     var p = nwPrev = { name: name, hint: hv, status: "working" }; render();
-    apiFetch("/lookup", { method: "POST", body: { name: name, hint: hv, force: !!force, kind: "nw", preview: true } }).then(function (rec) {
+    apiFetch("/lookup", { method: "POST", body: { name: name, hint: hv, force: !!force, kind: "nw", preview: true, as: as || nwSub } }).then(function (rec) {
       if (nwPrev !== p) return; p.status = "done"; p.rec = rec; render();
     }).catch(function (e) { if (nwPrev !== p) return; p.status = "error"; p.error = e.message === "auth" ? "팀 비밀번호 확인 필요" : e.message; render(); });
   }
@@ -299,9 +306,10 @@
   function renderNw() {
     var isApi = apiMode, T = LKT.nw;
     var cos = (isApi ? apiList().filter(function (c) { return c.kind === "nw"; }) : list("nw")).sort(function (a, b) { return String(b.requestedAt || "").localeCompare(String(a.requestedAt || "")); });
-    var h = '<div class="co-ask"><input data-co-name placeholder="' + T.ph + '" value="' + esc(nwPrev ? nwPrev.name : "") + '"><input data-co-hint placeholder="' + T.hint + '" value="' + esc(nwPrev ? nwPrev.hint : "") + '"><button class="so-btn" ' + (isApi ? "data-nw-look>조회" : "data-co-req>등록") + "</button></div>" +
+    var isP = nwSub === "person";
+    var h = '<div class="co-ask nw-ask"><div class="nw-seg" role="radiogroup" aria-label="조회 대상"><button type="button" role="radio" data-nw-sub="org" aria-checked="' + !isP + '">기관</button><button type="button" role="radio" data-nw-sub="person" aria-checked="' + isP + '">인물</button></div><input data-co-name placeholder="' + (isP ? "인물 이름 (예: 홍길동, Jane Doe)" : "기관명 (예: a16z crypto, Liberty City Ventures)") + '" value="' + esc(nwPrev ? nwPrev.name : "") + '"><input data-co-hint placeholder="' + (isP ? "구분용 메모 (권장): 소속 회사·직함, 국가" : "구분용 메모 (선택): 국가, 홈페이지") + '" value="' + esc(nwPrev ? nwPrev.hint : "") + '"><button class="so-btn" ' + (isApi ? "data-nw-look>조회" : "data-co-req>등록") + "</button></div>" +
       (isApi ? nwPreviewHtml() : "") +
-      '<p class="so-small">' + (isApi ? "먼저 조회해 내용을 확인한 뒤, 맞으면 '네트워크에 등록'을 누르세요. " : "") + '기관인지 인물인지는 자동으로 가려서 조사합니다. 인물은 공개된 직업 정보(프로필·경력·관련 회사)만 모으며, 동명이인이 많으면 메모에 소속·직함을 적어 주세요.</p>' +
+      '<p class="so-small">' + (isApi ? "기관·인물 중 하나를 고르고 조회한 뒤, 내용이 맞으면 '네트워크에 등록'을 누르세요. " : "") + '인물은 공개된 직업 정보(프로필·경력·관련 회사)만 모으며, 동명이인이 많으면 메모에 소속·직함을 적어 주세요.</p>' +
       (apiErr ? '<p class="so-small"><b style="color:#b3261e">' + esc(apiErr) + "</b></p>" : "");
     var SMP = window.GUIDE && GUIDE.nwSample;
     if (!isApi && SMP && !cos.some(function (c) { return pkey(c.name) === pkey(SMP.name); }))
@@ -387,12 +395,14 @@
     var r = c.result || {};
     var pfNames = list("pf").map(function (p) { return pkey(p.name).replace(/(inc|llc|ltd|pte|corp|주식회사|주)$/g, ""); }).filter(function (n) { return n.length > 2; });
     function isPf(name) { var k = pkey(name); return pfNames.some(function (n) { return k.indexOf(n) >= 0 || n.indexOf(k) >= 0 && k.length > 2; }); }
-    var facts = [["현재 직함", r.currentTitle], ["소속", r.currentOrg], ["활동 국가", r.country], ["학력", (r.education || []).filter(function (e) { return e && e.school; }).map(function (e) { return [e.school, e.degree, e.year].filter(Boolean).join(" · "); }).join(" / ")], ["홈페이지", r.website ? link(r.website, r.website.replace(/^https:\/\//, "")) : ""]].filter(function (x) { return x[1]; });
+    var edu = (r.education || []).filter(function (e) { return e && e.school; });
+    var facts = [["현재 직함", [r.currentTitle, r.currentOrg].filter(Boolean).join(" · ")], ["홈페이지", r.website ? link(r.website, r.website.replace(/^https:\/\//, "")) : ""]].filter(function (x) { return x[1]; });
     var career = (r.career || []).filter(function (x) { return x && (x.org || x.title); });
     var cos = (r.companies || []).filter(function (x) { return x && x.name; });
     return head +
       (facts.length ? '<dl class="co-facts">' + facts.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + (x[0] === "홈페이지" ? x[1] : esc(x[1])) + "</dd></div>"; }).join("") + "</dl>" : "") +
       '<div class="co-sec"><h5>프로필</h5>' + (r.profile ? "<p>" + esc(r.profile) + "</p>" : '<p class="m">확인된 정보 없음</p>') + "</div>" +
+      '<div class="co-sec"><h5>출신 학교</h5>' + (edu.length ? '<ul class="nw-edu">' + edu.map(function (e) { return "<li><b>" + esc(e.school) + "</b>" + (e.degree || e.year ? ' <span class="m">' + esc([e.degree, e.year].filter(Boolean).join(" · ")) + "</span>" : "") + "</li>"; }).join("") + "</ul>" : '<p class="m">공개된 학력 정보 없음</p>') + "</div>" +
       '<div class="co-sec"><h5>경력</h5>' + (career.length ? '<ol class="nw-career">' + career.map(function (x) { return '<li><span class="nw-per">' + esc(x.period || "") + "</span><div><b>" + esc(x.org || "") + "</b>" + (x.title ? ' <span class="m">' + esc(x.title) + "</span>" : "") + (x.note ? '<div class="m">' + esc(x.note) + "</div>" : "") + "</div></li>"; }).join("") + "</ol>" : '<p class="m">확인된 경력 없음</p>') + "</div>" +
       '<div class="co-sec"><h5>관련 회사</h5>' + (cos.length ? '<div class="tbl-wrap"><table class="co-deals"><thead><tr><th>회사</th><th>관계</th><th>시기</th><th>내용</th></tr></thead><tbody>' +
         cos.map(function (x) { return "<tr><td><b>" + esc(x.name) + "</b>" + (isPf(x.name) ? ' <span class="so-sc go">보유사</span>' : "") + "</td><td>" + esc(x.relation || "") + "</td><td>" + esc(x.period || "") + "</td><td>" + esc(x.note || "") + "</td></tr>"; }).join("") +
@@ -406,8 +416,8 @@
   function nwDetail(c) {
     var st = COST[c.status] || COST.queued, r = c.result || {}, isApi = apiMode;
     if (c.loading) return '<div class="so-note">불러오는 중…</div>';
-    var acts = c.status === "working" ? "" : '<div class="so-acts"><button class="so-mini" data-co-rerun="' + esc(c._id) + '">정보 업데이트</button><button class="so-mini" data-co-del="' + esc(c._id) + '">목록에서 삭제</button></div>';
-    var head = '<div class="so-ph"><div><h4>' + esc(c.name) + (isPerson(c) ? ' <span class="so-sc nw-pt">인물</span>' : r.type ? ' <span class="so-sc">' + esc(r.type) + "</span>" : "") + (r.country ? ' <span class="so-sc">' + esc(r.country) + "</span>" : "") + "</h4>" + (r.oneLiner ? '<span class="m">' + esc(r.oneLiner) + "</span>" : "") + '</div><span class="so-sc ' + st[1] + '">' + st[0] + "</span></div>";
+    var acts = c.status === "working" ? "" : '<div class="so-acts"><button class="so-mini" data-co-rerun="' + esc(c._id) + '">정보 업데이트</button>' + (apiMode ? '<button class="so-mini" data-nw-as="' + (isPerson(c) ? "org" : "person") + '" data-id="' + esc(c._id) + '">' + (isPerson(c) ? "기관으로 다시 조회" : "인물로 다시 조회") + "</button>" : "") + '<button class="so-mini" data-co-del="' + esc(c._id) + '">목록에서 삭제</button></div>';
+    var head = '<div class="so-ph"><div><h4>' + esc(c.name) + (isPerson(c) ? ' <span class="so-sc nw-pt">인물</span>' : r.type ? ' <span class="so-sc">' + esc(r.type) + "</span>" : "") + (r.country && !isPerson(c) ? ' <span class="so-sc">' + esc(r.country) + "</span>" : "") + "</h4>" + (r.oneLiner ? '<span class="m">' + esc(r.oneLiner) + "</span>" : "") + '</div><span class="so-sc ' + st[1] + '">' + st[0] + "</span></div>";
     if (c.status !== "done") {
       var msg = c.status === "error" ? "조사하지 못했습니다" + (c.error ? ": " + esc(c.error) : "") + ". 정보 업데이트 버튼을 누르면 대부분 해결됩니다. 이름이 같은 다른 대상이 섞이면 구분용 메모(국가·소속·홈페이지)를 보강하세요." :
         c.status === "working" ? (isApi ? '<span class="so-spin"></span>Claude가 웹에서 조사하고 있습니다. 보통 30초~1분 걸립니다.' : "Claude가 조사하고 있습니다.") :
@@ -415,13 +425,13 @@
       return head + '<div class="so-note">' + msg + (c.hint ? "<br>메모: " + esc(c.hint) : "") + "</div>" + (c._preview ? "" : nwContactHtml(c) + nwNotes(c) + acts);
     }
     if (isPerson(c)) return personDetail(c, head, acts);
-    var facts = [["국가", r.country], ["본사", r.hq], ["설립", r.founded], ["운용 규모", r.aum], ["투자 분야", r.focus], ["투자 단계", r.stages], ["투자 지역", r.regions], ["홈페이지", r.website ? link(r.website, r.website.replace(/^https:\/\//, "")) : ""]].filter(function (x) { return x[1]; });
+    var facts = [["본사", r.hq], ["투자 분야", r.focus], ["투자 지역", r.regions], ["홈페이지", r.website ? link(r.website, r.website.replace(/^https:\/\//, "")) : ""]].filter(function (x) { return x[1]; });
     var pfNames = list("pf").map(function (p) { return pkey(p.name).replace(/(inc|llc|ltd|pte|corp|주식회사|주)$/g, ""); }).filter(function (n) { return n.length > 2; });
     function isPf(name) { var k = pkey(name); return pfNames.some(function (n) { return k.indexOf(n) >= 0 || n.indexOf(k) >= 0 && k.length > 2; }); }
     var people = (r.people || []).filter(function (p) { return p && p.name; });
     return head +
       (facts.length ? '<dl class="co-facts">' + facts.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + (x[0] === "홈페이지" ? x[1] : esc(x[1])) + "</dd></div>"; }).join("") + "</dl>" : "") +
-      '<div class="co-sec"><h5>창업자 · 핵심 파트너</h5>' + (people.length ? people.map(function (p) { return person(p, p.isFounder ? "Founder" : "Partner"); }).join("") : '<p class="m">확인된 정보 없음</p>') + "</div>" +
+      '<div class="co-sec"><h5>핵심 파트너</h5>' + (people.length ? people.map(function (p) { return person(p, "Partner"); }).join("") : '<p class="m">확인된 정보 없음</p>') + "</div>" +
       '<div class="co-sec"><h5>주요 딜</h5>' + ((r.deals || []).length ? '<div class="tbl-wrap"><table class="co-deals"><thead><tr><th>시기</th><th>투자 기업</th><th>라운드</th><th>규모</th><th>역할</th></tr></thead><tbody>' +
         r.deals.map(function (d) { return "<tr><td>" + esc(d.date || "") + "</td><td><b>" + esc(d.company || "") + "</b>" + (isPf(d.company) ? ' <span class="so-sc go">보유사</span>' : "") + (d.note ? '<div class="m">' + esc(d.note) + "</div>" : "") + "</td><td>" + esc(d.round || "") + "</td><td>" + esc(d.amount || "") + "</td><td>" + esc(d.role || "") + "</td></tr>"; }).join("") +
         "</tbody></table></div>" : '<p class="m">확인된 딜 없음</p>') + "</div>" +
@@ -711,7 +721,7 @@
     var tmp = "p" + Date.now();
     apiPending[tmp] = { _id: tmp, kind: kind, sub: sub || "", name: name, hint: hint, requestedAt: new Date().toISOString(), status: "working", result: {} };
     coSel = tmp; apiErr = ""; render();
-    apiFetch("/lookup", { method: "POST", body: { name: name, hint: hint, force: !!force, kind: kind, sub: sub || "" } }).then(function (rec) {
+    apiFetch("/lookup", { method: "POST", body: { name: name, hint: hint, force: !!force, kind: kind, sub: sub || "", as: sub || "" } }).then(function (rec) {
       delete apiPending[tmp];
       apiRecs[rec.id] = rec;
       apiIdx = [{ id: rec.id, kind: rec.kind || kind, sub: rec.sub || sub || "", name: rec.name, hint: rec.hint, requestedAt: rec.requestedAt, oneLiner: (rec.result || {}).oneLiner || "" }].concat(apiIdx.filter(function (x) { return x.id !== rec.id; }));
@@ -736,6 +746,7 @@
     var ref = db.collection("sourcing").doc();
     var o = { kind: LK, name: name, hint: hint.value.trim(), status: "queued", requestedAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
     if (me) o.by = me;
+    if (LK === "nw" && nwSub === "person") o.sub = "person";
     rows[ref.id] = o; coSel = ref.id; render();
     Promise.resolve(ref.set(o)).catch(function (err) { console.warn(err); flash("요청하지 못했습니다. 편집 권한을 확인하세요."); });
   }
@@ -1324,7 +1335,9 @@
       saveNotes(did, notesOf(dr).filter(function (n) { return n.id !== nn; })); return;
     }
     if ((t = e.target.closest("[data-nwc-save]"))) { var cid = t.getAttribute("data-nwc-save"); saveContact(cid, readContact(t.closest(".nw-ct"))); flash("연락처를 저장했습니다"); return; }
+    if ((t = e.target.closest("[data-nw-sub]"))) { nwSub = t.getAttribute("data-nw-sub"); var nv = box.querySelector("[data-co-name]"), hv2 = box.querySelector("[data-co-hint]"); var keep = [nv ? nv.value : "", hv2 ? hv2.value : ""]; render(); nv = box.querySelector("[data-co-name]"); hv2 = box.querySelector("[data-co-hint]"); if (nv) { nv.value = keep[0]; nv.focus(); } if (hv2) hv2.value = keep[1]; return; }
     if (e.target.closest("[data-nw-look]")) { nwLook(false); return; }
+    if ((t = e.target.closest("[data-nw-relook-as]"))) { nwLook(true, t.getAttribute("data-nw-relook-as")); return; }
     if (e.target.closest("[data-nw-relook]")) { nwLook(true); return; }
     if (e.target.closest("[data-nw-reg]")) { nwRegister(); return; }
     if (e.target.closest("[data-nw-cancel]")) { nwPrev = null; render(); return; }
@@ -1332,7 +1345,8 @@
     if (e.target.closest("[data-api-save]")) { var kin = box.querySelector("[data-api-key]"); apiKey = kin ? kin.value.trim() : ""; try { localStorage.setItem("pod-team-key", apiKey); } catch (x) {} apiErr = ""; apiLoad(); return; }
     if (e.target.closest("[data-api-logout]")) { apiKey = ""; state = "init"; rows = {}; try { localStorage.removeItem("pod-team-key"); } catch (x) {} render(); return; }
     if (e.target.closest("[data-api-retry]")) { apiErr = ""; apiLoad(); return; }
-    if (apiMode && (t = e.target.closest("[data-co-rerun]"))) { var ar = apiList().filter(function (c) { return c._id === t.getAttribute("data-co-rerun"); })[0]; if (ar) apiRun(ar.name, ar.hint, true, ar.kind || "co", isPerson(ar) ? "person" : ""); return; }
+    if (apiMode && (t = e.target.closest("[data-nw-as]"))) { var aw = apiList().filter(function (c) { return c._id === t.getAttribute("data-id"); })[0]; if (aw) apiRun(aw.name, aw.hint, true, "nw", t.getAttribute("data-nw-as")); return; }
+    if (apiMode && (t = e.target.closest("[data-co-rerun]"))) { var ar = apiList().filter(function (c) { return c._id === t.getAttribute("data-co-rerun"); })[0]; if (ar) apiRun(ar.name, ar.hint, true, ar.kind || "co", ar.kind === "nw" ? (isPerson(ar) ? "person" : "org") : ""); return; }
     if (apiMode && (t = e.target.closest("[data-co-del]"))) { var ad = t.getAttribute("data-co-del"), an = apiList().filter(function (c) { return c._id === ad; })[0]; if (an && armed(t)) apiDelete(ad); return; }
     if (e.target.closest("[data-co-more]")) { coMore = !coMore; render(); return; }
     if (e.target.closest("[data-bk-save]")) { backupSave(); return; }
