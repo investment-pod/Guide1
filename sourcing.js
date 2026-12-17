@@ -97,7 +97,7 @@
     "@media (max-width:760px){.nw-seg{width:100%}.nw-seg button{flex:1}}" +
     ".adm-in{display:inline-flex;gap:6px;align-items:center}.adm-in input{font:inherit;font-size:var(--fs-sm);padding:3px 8px;border:1px solid var(--line);border-radius:7px;width:150px}" +
     ".nw-edu{margin:0;padding-left:18px}.nw-edu li{margin:3px 0}" +
-    ".so-sc.nw-pt{margin-right:6px;background:#eaf2fe;color:#175cd3;border-color:#c9dcfb}.nw-career{list-style:none;margin:0;padding:0}.nw-career li{display:flex;gap:14px;padding:8px 0;border-top:1px solid var(--line)}.nw-career li:first-child{border-top:0}.nw-per{flex:none;width:120px;font-size:var(--fs-sm);color:var(--muted);padding-top:2px}" +
+    ".so-sc.nw-pt.nw-ot{background:#e8f3ec;color:#1f7a4d;border-color:#cbe5d5}.so-sc.nw-pt{margin-right:6px;background:#eaf2fe;color:#175cd3;border-color:#c9dcfb}.nw-career{list-style:none;margin:0;padding:0}.nw-career li{display:flex;gap:14px;padding:8px 0;border-top:1px solid var(--line)}.nw-career li:first-child{border-top:0}.nw-per{flex:none;width:120px;font-size:var(--fs-sm);color:var(--muted);padding-top:2px}" +
     ".so-kpi{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.so-kpi div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:var(--fs-sm);color:var(--muted)}.so-kpi b{display:block;font-size:var(--fs-lg);color:var(--ink)}",
     ".so-spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin-right:8px;vertical-align:-1px;animation:sospin .8s linear infinite}@keyframes sospin{to{transform:rotate(360deg)}}",
     ".co-ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;margin:0 0 6px}.co-ask input{font:inherit;font-size:var(--fs-md);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--sheet);color:var(--ink)}",
@@ -152,7 +152,7 @@
     var deals = list("deal"), pfs = list("pf");
     var active = deals.filter(function (d) { return d.status !== "drop" && d.status !== "hold"; });
     var gaps = 0; AREAS.forEach(function (a) { if (a.id === "etc") return; a.subs.forEach(function (s) { if (!pfs.some(function (p) { return p.area === s[0]; })) gaps++; }); });
-    var h = tab !== "map" ? "" : '<div class="so-kpi"><div>보유 기업<b>' + pfs.length + '</b></div><div>검토 중<b>' + active.length + '</b></div><div>조회 기업<b>' + (apiMode ? apiList().filter(function (c) { return (c.kind || "co") === "co"; }).length : list("co").length) + "</b></div></div>";
+    var h = "";
     h += '<div class="so-tabs">' + TABS.map(function (t) { return '<button data-so-tab="' + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + "</button>"; }).join("") + "</div>";
     var teBtn = document.getElementById("toggle-edit"), ep = teBtn && !teBtn.hidden ? '<button class="so-mini so-ep" data-edit-proxy aria-pressed="' + (teBtn.getAttribute("aria-pressed") === "true") + '">' + esc(teBtn.textContent || "편집") + "</button> " : "";
     var foot = apiMode ? '<p class="so-small" style="margin-top:16px"><button class="so-mini" data-api-logout>팀 비밀번호 다시 입력</button> 이 브라우저에 비밀번호가 기억되어 있습니다. ' +
@@ -327,7 +327,7 @@
       var r = c.result || {}, st = COST[c.status] || COST.queued, on = c._id === coSel, nN = (c.notes || []).length;
       if (on && isApi && c.loading) apiGet(c._id);
       return '<div class="nw-row' + (on ? " on" : "") + '"><button class="nw-li" data-nw-open="' + esc(c._id) + '" aria-expanded="' + on + '">' +
-        '<b>' + (isPerson(c) ? '<span class="so-sc nw-pt">인물</span>' : "") + esc(c.name) + "</b><span>" + esc(r.country || "—") + '</span><span class="m">' + esc(r.oneLiner || c.hint || "") +
+        '<b>' + (isPerson(c) ? '<span class="so-sc nw-pt">인물</span>' : '<span class="so-sc nw-pt nw-ot">기관</span>') + esc(c.name) + "</b><span>" + esc(r.country || "—") + '</span><span class="m">' + esc(r.oneLiner || c.hint || "") +
         (c.status !== "done" ? ' <span class="so-sc ' + st[1] + '">' + st[0] + "</span>" : "") + "</span>" +
         '<span class="nw-n">' + (nN ? "기록 " + nN : "") + '</span><span class="nw-car">' + (on ? "▴" : "▾") + "</span></button>" +
         (on ? '<div class="so-panel nw-detail">' + nwDetail(c) + "</div>" : "") + "</div>";
@@ -424,7 +424,7 @@
     var st = COST[c.status] || COST.queued, r = c.result || {}, isApi = apiMode;
     if (c.loading) return '<div class="so-note">불러오는 중…</div>';
     var acts = c.status === "working" ? "" : '<div class="so-acts"><button class="so-mini" data-co-rerun="' + esc(c._id) + '">정보 업데이트</button>' + (apiMode ? '<button class="so-mini" data-nw-as="' + (isPerson(c) ? "org" : "person") + '" data-id="' + esc(c._id) + '">' + (isPerson(c) ? "기관으로 다시 조회" : "인물로 다시 조회") + "</button>" : "") + '<button class="so-mini" data-co-del="' + esc(c._id) + '">목록에서 삭제</button></div>';
-    var head = '<div class="so-ph"><div><h4>' + esc(c.name) + (isPerson(c) ? ' <span class="so-sc nw-pt">인물</span>' : r.type ? ' <span class="so-sc">' + esc(r.type) + "</span>" : "") + (r.country && !isPerson(c) ? ' <span class="so-sc">' + esc(r.country) + "</span>" : "") + "</h4>" + (r.oneLiner ? '<span class="m">' + esc(r.oneLiner) + "</span>" : "") + '</div><span class="so-sc ' + st[1] + '">' + st[0] + "</span></div>";
+    var head = '<div class="so-ph"><div><h4>' + (isPerson(c) ? '<span class="so-sc nw-pt">인물</span>' : '<span class="so-sc nw-pt nw-ot">기관</span>') + esc(c.name) + (!isPerson(c) && r.type ? ' <span class="so-sc">' + esc(r.type) + "</span>" : "") + (r.country && !isPerson(c) ? ' <span class="so-sc">' + esc(r.country) + "</span>" : "") + "</h4>" + (r.oneLiner ? '<span class="m">' + esc(r.oneLiner) + "</span>" : "") + '</div><span class="so-sc ' + st[1] + '">' + st[0] + "</span></div>";
     if (c.status !== "done") {
       var msg = c.status === "error" ? "조사하지 못했습니다" + (c.error ? ": " + esc(c.error) : "") + ". 정보 업데이트 버튼을 누르면 대부분 해결됩니다. 이름이 같은 다른 대상이 섞이면 구분용 메모(국가·소속·홈페이지)를 보강하세요." :
         c.status === "working" ? (isApi ? '<span class="so-spin"></span>Claude가 웹에서 조사하고 있습니다. 보통 30초~1분 걸립니다.' : "Claude가 조사하고 있습니다.") :
