@@ -71,7 +71,8 @@
     ".pfv-inv{margin-bottom:14px}.pfv-inv table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}.pfv-inv th,.pfv-inv td{padding:6px 8px;border-top:1px solid var(--line);text-align:left}.pfv-inv th{background:var(--accent-soft);font-weight:600;border-top:0}.pfv-inv .num{text-align:right;white-space:nowrap}.pfv-inv .m{margin:6px 0 0}.pfv-note{margin:0 0 14px}",
     ".pfv-sec{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:10px}.pfv-sec .t{display:flex;align-items:center;gap:2px}.pfv-sec ul{margin:6px 0 0;padding-left:18px;font-size:var(--fs-md);line-height:1.65}.pfv-sec.ed{display:grid;gap:8px}.pfv-sec.ed .acts{margin:0}",
     ".pfv-notes li .x{white-space:pre-wrap;line-height:1.6}.pfv-notes li{align-items:flex-start!important}.pfv-notes li.ed{flex-wrap:wrap}.pfv-notes li.ed textarea{flex:1 1 100%;font:inherit;font-size:var(--fs-md);border:1px solid var(--line);border-radius:8px;padding:6px 8px}.pfv-add textarea{font:inherit;font-size:var(--fs-md);border:1px solid var(--line);border-radius:8px;padding:6px 8px;resize:vertical}",
-    ".pfn-lk{font-size:var(--fs-xs);opacity:.7;padding:0 2px}",
+    ".pfn-lk{font-size:var(--fs-xs);opacity:.7;padding:0 2px}.pfv-notes li .dt{display:contents}",
+    "@media (max-width:760px){.pfv-notes li .dt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:none}.pfv-notes li .d{min-width:0}}",
     ".pfv-add{margin-bottom:10px}.pfv-notes{list-style:none;margin:0;padding:0;font-size:var(--fs-md)}.pfv-notes li{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.pfv-notes li .d{color:var(--muted);min-width:86px;white-space:nowrap}.pfv-notes li .x{flex:1}.pfv-notes li.ed input[data-pfn-etext]{flex:1}",
     ".pft{margin-top:22px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.pft-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.pft-h h4{margin:0;font-size:var(--fs-base)}.pft-h .sp{flex:1}",
     ".pft-t{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}.pft-t th,.pft-t td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}.pft-t th{background:var(--accent-soft);font-weight:600;white-space:nowrap;border-top:0}.pft-t td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.pft-t th.num{text-align:right}",
@@ -876,7 +877,7 @@
     });
   }
   function pcRow(c) { return '<tr data-pc-row>' + PC_KEYS.map(function (k) { return '<td><input data-pc="' + k[0] + '" value="' + esc((c && c[k[0]]) || "") + '" placeholder="' + k[1] + '"' + (k[0] === "email" ? ' type="email"' : "") + "></td>"; }).join("") + '<td><button class="so-pen" data-pc-x aria-label="이 줄 비우기">×</button></td></tr>'; }
-  function tLabel(t) { var i = PFN_TYPES.indexOf(t); return i < 0 ? (t || "") : (i + 1) + ". " + t; }
+  function tLabel(t) { return t || ""; }
   /* 잠금 기록: 엑셀로 올린 히스토리는 올린 사람만 수정·삭제 (다른 사람 화면에서는 버튼이 없음) */
   function canTouch(n) { return !n.lock || (apiMode ? isAdmin : !!(me && n.by === me)); }
   var pfvId = null, pfvTab = "hist", pfvEdit = null;
@@ -914,7 +915,7 @@
       h += '<div class="nw-add pfv-add"><input type="date" data-pfn-date value="' + new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) + '"><select data-pfn-type>' + PFN_TYPES.map(function (x) { return '<option value="' + x + '">' + tLabel(x) + "</option>"; }).join("") + '</select><textarea data-pfn-text rows="2" placeholder="내용 (여러 줄 가능)"></textarea><button class="so-btn" data-pfn-add>추가</button></div>';
       h += notes.length ? '<ul class="pfv-notes">' + notes.map(function (n) {
         if (pfvEdit === "n" + n.id) return '<li class="ed"><input type="date" data-pfn-edate value="' + esc(n.date || "") + '"><select data-pfn-etype>' + (PFN_TYPES.indexOf(n.type) < 0 && n.type ? [n.type] : []).concat(PFN_TYPES).map(function (x) { return '<option value="' + esc(x) + '"' + (x === n.type ? " selected" : "") + ">" + esc(tLabel(x)) + "</option>"; }).join("") + '</select><textarea data-pfn-etext rows="6">' + esc(n.text || "") + '</textarea><button class="so-mini pri" data-pfn-save="' + esc(n.id) + '">저장</button><button class="so-mini" data-pfv-cancel>취소</button></li>';
-        return '<li><span class="d">' + esc(n.date || "날짜 없음") + '</span><span class="so-sc">' + esc(tLabel(n.type)) + '</span><span class="x">' + esc(n.text || "") + '</span>' + (canTouch(n) ? (n.lock ? '<span class="pfn-lk" title="잠금 기록: 올린 사람만 수정·삭제">🔒</span>' : "") + '<button class="so-pen" data-pfn-edit="' + esc(n.id) + '" aria-label="수정">✎</button><button class="so-pen" data-pfn-del="' + esc(n.id) + '" aria-label="삭제">×</button>' : '<span class="pfn-lk" title="잠금 기록: 올린 사람만 수정·삭제할 수 있습니다">🔒</span>') + "</li>";
+        return '<li><span class="dt"><span class="d">' + esc(n.date || "날짜 없음") + '</span><span class="so-sc">' + esc(tLabel(n.type)) + '</span></span><span class="x">' + esc(n.text || "") + '</span>' + (canTouch(n) ? (n.lock ? '<span class="pfn-lk" title="잠금 기록: 올린 사람만 수정·삭제">🔒</span>' : "") + '<button class="so-pen" data-pfn-edit="' + esc(n.id) + '" aria-label="수정">✎</button><button class="so-pen" data-pfn-del="' + esc(n.id) + '" aria-label="삭제">×</button>' : '<span class="pfn-lk" title="잠금 기록: 올린 사람만 수정·삭제할 수 있습니다">🔒</span>') + "</li>";
       }).join("") + "</ul>" : '<p class="m">아직 히스토리가 없습니다. 딜소싱·사후관리·협업·이슈 내용을 날짜와 함께 남겨 두세요.</p>';
     }
     back.innerHTML = h + "</div>";
