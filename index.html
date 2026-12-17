@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=3">
 <meta name="apple-mobile-web-app-title" content="전략투자">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -97,6 +97,7 @@ mark.cur { outline: 2px solid var(--accent); background: color-mix(in srgb, var(
 .ghost:hover, .seg button:not([aria-pressed="true"]):hover { color: var(--ink); }
 .btn-edit { border: 1px solid var(--edit); color: var(--edit); background: var(--sheet); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: var(--fs-sm); font-weight: 600; }
 .btn-edit[aria-pressed="true"] { background: var(--edit); color: #fff; }
+.ctl-edit { display: none; }
 .editbar { background: var(--edit-soft); color: var(--edit); border-top: 1px solid var(--line); font-size: var(--fs-sm); }
 .editbar .bar-in { padding: 7px 20px; gap: 6px 16px; }
 .editbar b { font-weight: 600; }
@@ -410,6 +411,8 @@ body.v-src #search-box { display: none; }
   body { padding-left: 232px; }
   .secnav { position: fixed; left: 0; top: 0; bottom: 0; width: 232px; border-top: 0; border-right: 1px solid var(--line); background: var(--sheet); overflow-y: auto; z-index: 20; }
   .secnav { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .ctl-edit { display: block; padding: 4px 10px 16px; }
+  .ctl-edit .btn-edit { width: 100%; padding: 8px 12px; }
   .secnav:hover { scrollbar-color: #e2e6ec transparent; }
   .secnav::-webkit-scrollbar { width: 6px; }
   .secnav::-webkit-scrollbar-track { background: transparent; }
@@ -441,11 +444,13 @@ body.v-src #search-box { display: none; }
   .search { flex: 1 1 100%; }
   .bar-in { position: relative; }
   .brand { padding-right: 70px; }
-  .ctl-edit { position: absolute; top: 10px; right: 14px; }
   body:not(.show-search) #search-box { display: none; }
+  html { overflow-x: hidden; overscroll-behavior: none; }
+  body { overflow-x: clip; overscroll-behavior: none; }
+  .tabbar, .fab-search { transform: translateZ(0); will-change: transform; }
+  .so-back, .gsheet { overscroll-behavior: contain; overflow-x: hidden; }
   .fab-search { display: flex; align-items: center; justify-content: center; position: fixed; right: 16px; bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom)); width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(200,83,10,.35); z-index: 41; cursor: pointer; }
   body.sheet-open .fab-search, body.show-search .fab-search { display: none; }
-  .ctl-edit .btn-edit { padding: 5px 10px; font-size: var(--fs-sm); }
   html { scroll-padding-top: 120px; }
   .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding: 4px 4px env(safe-area-inset-bottom); background: rgba(255,255,255,.97); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(16,24,40,.05); }
   .tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: none; font-size: var(--fs-xs); font-weight: 500; color: var(--muted); min-height: 52px; cursor: pointer; }
@@ -518,9 +523,8 @@ body.v-src #search-box { display: none; }
     <div class="controls" style="display:none"><button type="button" class="ghost" id="toggle-compact" hidden></button></div>
     <div class="search" id="search-box"><div class="search-row"><input id="q" type="search" autocomplete="off" aria-label="검색" aria-controls="sr-panel"><span class="sr-nav" id="sr-nav" hidden><span id="sr-count"></span><button type="button" id="sr-prev" aria-label="이전 결과">▲</button><button type="button" id="sr-next" aria-label="다음 결과">▼</button></span></div>
       <div class="sr-panel" id="sr-panel" role="listbox" hidden></div></div>
-    <div class="controls ctl-edit"><button type="button" class="btn-edit" id="toggle-edit" aria-pressed="false" hidden></button></div>
   </div>
-  <nav class="secnav" aria-label="섹션 이동"><div class="secnav-in" id="secnav"></div></nav>
+  <nav class="secnav" aria-label="섹션 이동"><div class="secnav-in" id="secnav"></div><div class="controls ctl-edit"><button type="button" class="btn-edit" id="toggle-edit" aria-pressed="false" hidden></button></div></nav>
   <div class="editbar" id="editbar" hidden><div class="bar-in"><b id="t-edithelp-h"></b><span id="t-edithelp"></span><span class="save-state" id="save-state"></span></div></div>
 </header>
 
@@ -586,34 +590,34 @@ body.v-src #search-box { display: none; }
   </main>
 </div>
 
-<script src="logo.js?v=202612171440"></script>
-<script src="data-a.js?v=202612171440"></script>
-<script src="data-b.js?v=202612171440"></script>
-<script src="data-c.js?v=202612171440"></script>
-<script src="data-d.js?v=202612171440"></script>
-<script src="data-e.js?v=202612171440"></script>
-<script src="data-f.js?v=202612171440"></script>
-<script src="data-g.js?v=202612171440"></script>
-<script src="data-h.js?v=202612171440"></script>
-<script src="data-i.js?v=202612171440"></script>
-<script src="data-j.js?v=202612171440"></script>
-<script src="data-k.js?v=202612171440"></script>
-<script src="data-l.js?v=202612171440"></script>
-<script src="data-m.js?v=202612171440"></script>
-<script src="data-n.js?v=202612171440"></script>
-<script src="data-gloss.js?v=202612171440"></script>
-<script src="jszip.min.js?v=202612171440" defer></script>
-<script src="rec-xlsx.js?v=202612171440" defer></script>
-<script src="calc-help.js?v=202612171440" defer></script>
-<script src="calc.js?v=202612171440" defer></script>
-<script src="nw-sample.js?v=202612171440" defer></script>
-<script src="sourcing.js?v=202612171440" defer></script>
-<script src="templates.js?v=202612171440" defer></script>
-<script src="snapshot.js?v=202612171440"></script>
-<script src="config.js?v=202612171440"></script>
-<script src="tpl-data.js?v=202612171440"></script>
-<script src="docgen.js?v=202612171440"></script>
-<script src="docx.js?v=202612171440" defer></script>
+<script src="logo.js?v=202612171610"></script>
+<script src="data-a.js?v=202612171610"></script>
+<script src="data-b.js?v=202612171610"></script>
+<script src="data-c.js?v=202612171610"></script>
+<script src="data-d.js?v=202612171610"></script>
+<script src="data-e.js?v=202612171610"></script>
+<script src="data-f.js?v=202612171610"></script>
+<script src="data-g.js?v=202612171610"></script>
+<script src="data-h.js?v=202612171610"></script>
+<script src="data-i.js?v=202612171610"></script>
+<script src="data-j.js?v=202612171610"></script>
+<script src="data-k.js?v=202612171610"></script>
+<script src="data-l.js?v=202612171610"></script>
+<script src="data-m.js?v=202612171610"></script>
+<script src="data-n.js?v=202612171610"></script>
+<script src="data-gloss.js?v=202612171610"></script>
+<script src="jszip.min.js?v=202612171610" defer></script>
+<script src="rec-xlsx.js?v=202612171610" defer></script>
+<script src="calc-help.js?v=202612171610" defer></script>
+<script src="calc.js?v=202612171610" defer></script>
+<script src="nw-sample.js?v=202612171610" defer></script>
+<script src="sourcing.js?v=202612171610" defer></script>
+<script src="templates.js?v=202612171610" defer></script>
+<script src="snapshot.js?v=202612171610"></script>
+<script src="config.js?v=202612171610"></script>
+<script src="tpl-data.js?v=202612171610"></script>
+<script src="docgen.js?v=202612171610"></script>
+<script src="docx.js?v=202612171610" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;

@@ -18,6 +18,7 @@
     if (on !== nmEdit) { nmEdit = on; if (typeof render === "function") render(); }
   }
   new MutationObserver(syncNmEdit).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  (function () { var te = document.getElementById("toggle-edit"); if (te) new MutationObserver(function () { if (box && state === "ok") render(); }).observe(te, { attributes: true, attributeFilter: ["hidden", "aria-pressed"] }); })();
   function saveNames() {
     var nmMap = {};
     box.querySelectorAll("[data-nm]").forEach(function (inp) {
@@ -71,7 +72,7 @@
     ".pfv-inv{margin-bottom:14px}.pfv-inv table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}.pfv-inv th,.pfv-inv td{padding:6px 8px;border-top:1px solid var(--line);text-align:left}.pfv-inv th{background:var(--accent-soft);font-weight:600;border-top:0}.pfv-inv .num{text-align:right;white-space:nowrap}.pfv-inv .m{margin:6px 0 0}.pfv-note{margin:0 0 14px}",
     ".pfv-sec{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:10px}.pfv-sec .t{display:flex;align-items:center;gap:2px}.pfv-sec ul{margin:6px 0 0;padding-left:18px;font-size:var(--fs-md);line-height:1.65}.pfv-sec.ed{display:grid;gap:8px}.pfv-sec.ed .acts{margin:0}",
     ".pfv-notes li .x{white-space:pre-wrap;line-height:1.6}.pfv-notes li{align-items:flex-start!important}.pfv-notes li.ed{flex-wrap:wrap}.pfv-notes li.ed textarea{flex:1 1 100%;font:inherit;font-size:var(--fs-md);border:1px solid var(--line);border-radius:8px;padding:6px 8px}.pfv-add textarea{font:inherit;font-size:var(--fs-md);border:1px solid var(--line);border-radius:8px;padding:6px 8px;resize:vertical}",
-    ".pfn-lk{font-size:var(--fs-xs);opacity:.7;padding:0 2px}.pfv-notes li .dt{display:contents}",
+    ".co-facts.nw-pf{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.co-facts.nw-pf dd{overflow-wrap:anywhere}@media (max-width:760px){.co-facts.nw-pf{grid-template-columns:1fr}}.pfn-lk{font-size:var(--fs-xs);opacity:.7;padding:0 2px}.pfv-notes li .dt{display:contents}",
     "@media (max-width:760px){.pfv-notes li .dt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:none}.pfv-notes li .d{min-width:0}}",
     ".pfv-add{margin-bottom:10px}.pfv-notes{list-style:none;margin:0;padding:0;font-size:var(--fs-md)}.pfv-notes li{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.pfv-notes li .d{color:var(--muted);min-width:86px;white-space:nowrap}.pfv-notes li .x{flex:1}.pfv-notes li.ed input[data-pfn-etext]{flex:1}",
     ".pft{margin-top:22px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.pft-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.pft-h h4{margin:0;font-size:var(--fs-base)}.pft-h .sp{flex:1}",
@@ -153,10 +154,11 @@
     var gaps = 0; AREAS.forEach(function (a) { if (a.id === "etc") return; a.subs.forEach(function (s) { if (!pfs.some(function (p) { return p.area === s[0]; })) gaps++; }); });
     var h = tab !== "map" ? "" : '<div class="so-kpi"><div>보유 기업<b>' + pfs.length + '</b></div><div>검토 중<b>' + active.length + '</b></div><div>조회 기업<b>' + (apiMode ? apiList().filter(function (c) { return (c.kind || "co") === "co"; }).length : list("co").length) + "</b></div></div>";
     h += '<div class="so-tabs">' + TABS.map(function (t) { return '<button data-so-tab="' + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + "</button>"; }).join("") + "</div>";
+    var teBtn = document.getElementById("toggle-edit"), ep = teBtn && !teBtn.hidden ? '<button class="so-mini so-ep" data-edit-proxy aria-pressed="' + (teBtn.getAttribute("aria-pressed") === "true") + '">' + esc(teBtn.textContent || "편집") + "</button> " : "";
     var foot = apiMode ? '<p class="so-small" style="margin-top:16px"><button class="so-mini" data-api-logout>팀 비밀번호 다시 입력</button> 이 브라우저에 비밀번호가 기억되어 있습니다. ' +
-      (isAdmin ? '<span class="so-sc go">관리자</span> <button class="so-mini" data-admin-out>관리자 로그아웃</button>'
+      ep + (isAdmin ? '<span class="so-sc go">관리자</span> <button class="so-mini" data-admin-out>관리자 로그아웃</button>'
         : adminAsk ? '<span class="adm-in"><input type="password" data-admin-key placeholder="관리자 비밀번호" autocomplete="current-password"><button class="so-mini pri" data-admin-go>확인</button><button class="so-mini" data-admin-cancel>취소</button></span>'
-        : '<button class="so-mini" data-admin-ask>관리자 로그인</button>') + "</p>" : "";
+        : '<button class="so-mini" data-admin-ask>관리자 로그인</button>') + "</p>" : ep ? '<p class="so-small so-epf" style="margin-top:16px">' + ep + "</p>" : "";
     if (topNote) h = '<div class="so-note" style="margin-bottom:10px">' + esc(topNote) + ' <button class="so-mini" data-topnote-x>닫기</button></div>' + h;
     if (tab === "co" || tab === "nw") { LK = tab; box.innerHTML = h + renderCo() + foot; return; }
     if (tab === "scr") { box.innerHTML = h + renderScr(deals); return; }
@@ -401,11 +403,11 @@
     var pfNames = list("pf").map(function (p) { return pkey(p.name).replace(/(inc|llc|ltd|pte|corp|주식회사|주)$/g, ""); }).filter(function (n) { return n.length > 2; });
     function isPf(name) { var k = pkey(name); return pfNames.some(function (n) { return k.indexOf(n) >= 0 || n.indexOf(k) >= 0 && k.length > 2; }); }
     var edu = (r.education || []).filter(function (e) { return e && e.school; });
-    var facts = [["현재 직함", [r.currentTitle, r.currentOrg].filter(Boolean).join(" · ")], ["홈페이지", r.website ? link(r.website, r.website.replace(/^https:\/\//, "")) : ""]].filter(function (x) { return x[1]; });
+    var facts = [["현재 직함", [r.currentTitle, r.currentOrg].filter(Boolean).join(" · ")], ["관련 사이트", r.website ? link(r.website, r.website.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "")) : ""]].filter(function (x) { return x[1]; });
     var career = (r.career || []).filter(function (x) { return x && (x.org || x.title); });
     var cos = (r.companies || []).filter(function (x) { return x && x.name; });
     return head +
-      (facts.length ? '<dl class="co-facts">' + facts.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + (x[0] === "홈페이지" ? x[1] : esc(x[1])) + "</dd></div>"; }).join("") + "</dl>" : "") +
+      (facts.length ? '<dl class="co-facts nw-pf">' + facts.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + (x[0] === "관련 사이트" ? x[1] : esc(x[1])) + "</dd></div>"; }).join("") + "</dl>" : "") +
       '<div class="co-sec"><h5>프로필</h5>' + (r.profile ? "<p>" + esc(r.profile) + "</p>" : '<p class="m">확인된 정보 없음</p>') + "</div>" +
       '<div class="co-sec"><h5>출신 학교</h5>' + (edu.length ? '<ul class="nw-edu">' + edu.map(function (e) { return "<li><b>" + esc(e.school) + "</b>" + (e.degree || e.year ? ' <span class="m">' + esc([e.degree, e.year].filter(Boolean).join(" · ")) + "</span>" : "") + "</li>"; }).join("") + "</ul>" : '<p class="m">공개된 학력 정보 없음</p>') + "</div>" +
       '<div class="co-sec"><h5>경력</h5>' + (career.length ? '<ol class="nw-career">' + career.map(function (x) { return '<li><span class="nw-per">' + esc(x.period || "") + "</span><div><b>" + esc(x.org || "") + "</b>" + (x.title ? ' <span class="m">' + esc(x.title) + "</span>" : "") + (x.note ? '<div class="m">' + esc(x.note) + "</div>" : "") + "</div></li>"; }).join("") + "</ol>" : '<p class="m">확인된 경력 없음</p>') + "</div>" +
@@ -1357,6 +1359,7 @@
     if (e.target.closest("[data-nw-cancel]")) { nwPrev = null; render(); return; }
     if (e.target.closest("[data-co-req]")) { if (apiMode) apiRequestFromForm(); else coRequest(); return; }
     if (e.target.closest("[data-api-save]")) { var kin = box.querySelector("[data-api-key]"); apiKey = kin ? kin.value.trim() : ""; try { localStorage.setItem("pod-team-key", apiKey); } catch (x) {} apiErr = ""; apiLoad(); return; }
+    if (e.target.closest("[data-edit-proxy]")) { var teP = document.getElementById("toggle-edit"); if (teP) teP.click(); return; }
     if (e.target.closest("[data-admin-ask]")) { adminAsk = true; render(); var ai = box.querySelector("[data-admin-key]"); if (ai) ai.focus(); return; }
     if (e.target.closest("[data-admin-cancel]")) { adminAsk = false; render(); return; }
     if (e.target.closest("[data-admin-go]")) { var ak = box.querySelector("[data-admin-key]"); adminKey = ak ? ak.value.trim() : ""; adminAsk = false; try { localStorage.setItem("pod-admin-key", adminKey); } catch (x) {} apiFetch("/whoami").then(function (j) { isAdmin = !!(j && j.admin); if (!isAdmin) { adminKey = ""; try { localStorage.removeItem("pod-admin-key"); } catch (x) {} flash("관리자 비밀번호가 맞지 않습니다"); } else flash("관리자로 로그인했습니다"); render(); }).catch(function (er) { flash("확인하지 못했습니다: " + er.message); }); return; }
