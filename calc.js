@@ -20,7 +20,15 @@
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function num(v) { if (v === "" || v == null) return NaN; var n = parseFloat(String(v).replace(/,/g, "")); return isFinite(n) ? n : NaN; }
+  /* 음수 입력: "-100", "−100", "△100"(재무제표 표기), "(100)" 모두 음수로 읽음 */
+  function num(v) {
+    if (v === "" || v == null) return NaN;
+    var t = String(v).replace(/,/g, "").replace(/\s/g, "").replace(/[−–]/g, "-"), neg = false;
+    if (/^\(.*\)$/.test(t)) { neg = true; t = t.slice(1, -1); }
+    if (/^[△▵]/.test(t)) { neg = true; t = t.slice(1); }
+    var n = parseFloat(t); if (!isFinite(n)) return NaN;
+    return neg ? -Math.abs(n) : n;
+  }
   function ok(n) { return typeof n === "number" && isFinite(n); }
   function fmt(n, d) {
     if (!ok(n)) return "–";
@@ -367,7 +375,7 @@
     }).join("") + "</tbody></table></div>" : '<p class="cx-note">아직 저장된 기록이 없습니다. 계산기에서 \'평가 대상 회사\'를 입력하면 입력할 때마다 자동 저장됩니다.</p>';
     return '<div class="cx" role="dialog" aria-modal="true" aria-label="내 평가 기록"><div class="cx-h"><h3>내 평가 기록</h3><button class="cx-x" data-cx="close" aria-label="닫기">×</button></div>' +
       '<p class="cx-sub">이 PC의 이 브라우저에만 저장됩니다. 브라우저 기록·쿠키를 지우거나 다른 PC·브라우저에서 열면 보이지 않으니, 중요한 기록은 엑셀로 내려받아 두세요. 내려받은 엑셀 파일은 \'백업 불러오기\'로 다시 불러올 수 있습니다.</p>' +
-      '<div class="rec-bar"><button data-cx="new">+ 새 평가 시작</button><button data-cx="export">엑셀로 내려받기 (.xlsx)</button><label class="rec-imp">백업 불러오기<input type="file" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-cx-import hidden></label></div>' + body +
+      '<div class="rec-bar"><button data-cx="new">+ 새 평가 시작</button><button data-cx="export">다운로드 (.xlsx)</button><label class="rec-imp">백업 불러오기<input type="file" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-cx-import hidden></label></div>' + body +
       '<div class="cx-foot"><span>회사명이 같아도 \'새 평가 시작\'을 누르면 별도 기록으로 저장됩니다.</span><button data-cx="back">계산기로 돌아가기</button></div></div>';
   }
   function saveFile(name, blob) {
@@ -392,6 +400,7 @@
     ".cx-fin{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}.cx-fin th,.cx-fin td{padding:3px 4px;text-align:left}.cx-fin th{font-weight:600;color:var(--muted);font-size:12px}",
     ".cx input{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg,#fff);color:var(--ink)}",
     ".cx input:focus{outline:2px solid var(--accent);outline-offset:-1px}",
+    ".cx-num{display:flex;align-items:center;gap:3px;width:100%}.cx-num input{flex:1;min-width:0}.cx-neg{flex:none;width:24px;height:24px;padding:0;border-radius:999px;border:1px solid var(--line);background:var(--sheet,#fff);color:var(--muted);font:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer}.cx-neg:hover{color:var(--ink);border-color:var(--ink)}@media (max-width:720px){.cx-num .cx-neg{display:none;width:28px;height:28px}.cx-num:focus-within .cx-neg{display:inline-block}}",
     ".cx-f{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:4px 10px;align-items:center;margin-bottom:6px;font-size:13px}.cx-f small{grid-column:1;color:var(--muted);font-size:11.5px;margin-top:-4px}",
     ".cx-f2{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-bottom:10px}.cx-f2 label{display:grid;gap:3px;color:var(--muted)}",
     ".cx-out{background:var(--bg,#f6f7f9);border:1px solid var(--line);border-radius:10px;padding:14px;align-self:start;position:sticky;top:0}",
@@ -495,6 +504,12 @@
     close(true);
     back = document.createElement("div"); back.className = "cx-back"; back.setAttribute("data-view", id);
     back.innerHTML = id === "records" ? viewRecords() : id === "dcfx" ? viewDcfx() : view(id);
+    /* 휴대폰 숫자 키패드에 '-'가 없는 경우를 위해 칸마다 ± 버튼 */
+    back.querySelectorAll('input[inputmode="decimal"]').forEach(function (inp) {
+      if (inp.parentNode.classList.contains("cx-num")) return;
+      var w = document.createElement("span"); w.className = "cx-num"; inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+      var b = document.createElement("button"); b.type = "button"; b.className = "cx-neg"; b.setAttribute("data-neg", ""); b.setAttribute("aria-label", "음수/양수 바꾸기"); b.title = "음수/양수 바꾸기"; b.textContent = "±"; w.appendChild(b);
+    });
     document.body.appendChild(back);
     document.body.style.overflow = "hidden";
     if (same) back.scrollTop = keepScroll;
@@ -517,7 +532,17 @@
       /* detailed DCF: refresh the year grid (columns, auto placeholders) after an edit is committed */
       if (cur === "dcfx" && t.getAttribute("data-a") === "n") open("dcfx");
     });
+    function flipSign(nb) {
+      var ni = nb.parentNode.querySelector("input"); if (!ni) return;
+      var nv = ni.value.trim().replace(/^[−–]/, "-");
+      if (/^\(.*\)$/.test(nv)) nv = nv.slice(1, -1); else if (/^[△▵]/.test(nv)) nv = nv.slice(1); else nv = nv.charAt(0) === "-" ? nv.slice(1) : "-" + nv;
+      ni.value = nv; ni.dispatchEvent(new Event("input", { bubbles: true })); ni.focus();
+    }
+    /* 휴대폰: 터치로 누르면 입력칸 포커스(키패드)를 유지한 채 부호만 바꿈 */
+    back.addEventListener("touchstart", function (e) { var nb = e.target.closest && e.target.closest("[data-neg]"); if (nb) { e.preventDefault(); flipSign(nb); } }, { passive: false });
     back.addEventListener("click", function (e) {
+      var nb = e.target.closest("[data-neg]");
+      if (nb) { flipSign(nb); return; }
       var hbtn = e.target.closest("[data-help]");
       if (hbtn) { e.preventDefault(); e.stopPropagation(); showHelp([hbtn.getAttribute("data-help")], "항목 설명"); return; }
       if (e.target.closest("[data-help-close]") || e.target.classList.contains("cx-help")) { var hp = back.querySelector(".cx-help"); if (hp) hp.remove(); return; }

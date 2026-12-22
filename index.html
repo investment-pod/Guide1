@@ -2,16 +2,16 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="apple-touch-icon" href="icon-180.png?v=3">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
-<link rel="manifest" href="manifest.webmanifest?v=3">
-<meta name="apple-mobile-web-app-title" content="전략투자">
+<link rel="apple-touch-icon" href="icon-180.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
+<link rel="manifest" href="manifest.webmanifest?v=5">
+<meta name="apple-mobile-web-app-title" content="딜 메이트">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#ffffff">
-<title>전략 투자 가이드</title>
+<title>딜메이트 · 전략 투자 가이드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -460,7 +460,8 @@ body.v-src #search-box { display: none; }
   .gsheet:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 60; background: rgba(20,32,51,.45); }
   .gsheet-in { position: absolute; left: 0; right: 0; bottom: 0; max-height: 82vh; overflow-y: auto; background: var(--sheet); border-radius: 18px 18px 0 0; padding: 6px 16px calc(20px + env(safe-area-inset-bottom)); }
   .gsheet-h { position: sticky; top: 0; background: var(--sheet); display: flex; align-items: center; padding: 14px 4px 10px; }
-  .gsheet-grab { position: absolute; left: 50%; top: 4px; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--line); }
+  .gsheet-grab { position: absolute; left: 50%; top: 5px; width: 44px; height: 5px; margin-left: -22px; border-radius: 3px; background: #d4d4da; }
+  .gsheet-h { touch-action: none; }
   .gsheet-h b { font-size: var(--fs-lg); }
   .gsheet-h button { margin-left: auto; width: 40px; height: 40px; border: 0; border-radius: 10px; background: var(--paper); font-size: 22px; line-height: 1; cursor: pointer; }
   .gsheet-list { display: flex; flex-direction: column; }
@@ -520,7 +521,7 @@ body.v-src #search-box { display: none; }
 <body>
 <header class="bar">
   <div class="bar-in">
-    <div class="brand"><a href="#sourcing" class="logo" id="logo" title="투자 맵 첫 화면으로" aria-label="투자 맵 첫 화면으로"></a><div class="brand-txt"><h1 id="t-title" class="to-top" title="맨 위로 이동"></h1><p id="t-sub" class="brand-sub"></p></div></div>
+    <div class="brand"><a href="#sourcing" class="logo" id="logo" title="투자 맵 첫 화면으로" aria-label="투자 맵 첫 화면으로"></a><div class="brand-txt"><div class="brand-row"><span class="brand-app" aria-hidden="true">딜메이트</span><h1 id="t-title" class="to-top" title="맨 위로 이동"></h1></div><p id="t-sub" class="brand-sub"></p></div></div>
     <div class="controls" style="display:none"><button type="button" class="ghost" id="toggle-compact" hidden></button></div>
     <div class="search" id="search-box"><div class="search-row"><input id="q" type="search" autocomplete="off" aria-label="검색" aria-controls="sr-panel"><span class="sr-nav" id="sr-nav" hidden><span id="sr-count"></span><button type="button" id="sr-prev" aria-label="이전 결과">▲</button><button type="button" id="sr-next" aria-label="다음 결과">▼</button></span></div>
       <div class="sr-panel" id="sr-panel" role="listbox" hidden></div></div>
@@ -591,34 +592,36 @@ body.v-src #search-box { display: none; }
   </main>
 </div>
 
-<script src="logo.js?v=202612180940"></script>
-<script src="data-a.js?v=202612180940"></script>
-<script src="data-b.js?v=202612180940"></script>
-<script src="data-c.js?v=202612180940"></script>
-<script src="data-d.js?v=202612180940"></script>
-<script src="data-e.js?v=202612180940"></script>
-<script src="data-f.js?v=202612180940"></script>
-<script src="data-g.js?v=202612180940"></script>
-<script src="data-h.js?v=202612180940"></script>
-<script src="data-i.js?v=202612180940"></script>
-<script src="data-j.js?v=202612180940"></script>
-<script src="data-k.js?v=202612180940"></script>
-<script src="data-l.js?v=202612180940"></script>
-<script src="data-m.js?v=202612180940"></script>
-<script src="data-n.js?v=202612180940"></script>
-<script src="data-gloss.js?v=202612180940"></script>
-<script src="jszip.min.js?v=202612180940" defer></script>
-<script src="rec-xlsx.js?v=202612180940" defer></script>
-<script src="calc-help.js?v=202612180940" defer></script>
-<script src="calc.js?v=202612180940" defer></script>
-<script src="nw-sample.js?v=202612180940" defer></script>
-<script src="sourcing.js?v=202612180940" defer></script>
-<script src="templates.js?v=202612180940" defer></script>
-<script src="snapshot.js?v=202612180940"></script>
-<script src="config.js?v=202612180940"></script>
-<script src="tpl-data.js?v=202612180940"></script>
-<script src="docgen.js?v=202612180940"></script>
-<script src="docx.js?v=202612180940" defer></script>
+<script src="logo.js?v=202612230825"></script>
+<script src="data-a.js?v=202612230825"></script>
+<script src="data-b.js?v=202612230825"></script>
+<script src="data-c.js?v=202612230825"></script>
+<script src="data-d.js?v=202612230825"></script>
+<script src="data-e.js?v=202612230825"></script>
+<script src="data-f.js?v=202612230825"></script>
+<script src="data-g.js?v=202612230825"></script>
+<script src="data-h.js?v=202612230825"></script>
+<script src="data-i.js?v=202612230825"></script>
+<script src="data-j.js?v=202612230825"></script>
+<script src="data-k.js?v=202612230825"></script>
+<script src="data-l.js?v=202612230825"></script>
+<script src="data-m.js?v=202612230825"></script>
+<script src="data-n.js?v=202612230825"></script>
+<script src="data-cb.js?v=202612230825"></script>
+<script src="data-gloss.js?v=202612230825"></script>
+<script src="jszip.min.js?v=202612230825" defer></script>
+<script src="rec-xlsx.js?v=202612230825" defer></script>
+<script src="calc-help.js?v=202612230825" defer></script>
+<script src="calc.js?v=202612230825" defer></script>
+<script src="nw-sample.js?v=202612230825" defer></script>
+<script src="sourcing.js?v=202612230825" defer></script>
+<script src="templates.js?v=202612230825" defer></script>
+<script src="snapshot.js?v=202612230825"></script>
+<script src="config.js?v=202612230825"></script>
+<script src="tpl-data.js?v=202612230825"></script>
+<script src="tpl-cb.js?v=202612230825"></script>
+<script src="docgen.js?v=202612230825"></script>
+<script src="docx.js?v=202612230825" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
@@ -645,7 +648,7 @@ body.v-src #search-box { display: none; }
       addModel: "모델 문구를 입력하세요", ph: "내용을 입력하세요", newName: "새 조항", levelHint: "등급을 눌러 바꾸기",
       dbNote: "수정 내용은 이 페이지의 공유 저장소에 기록되며, 페이지 소유자와 편집자(Editor) 권한을 가진 사람만 고칠 수 있습니다.",
       grp: { doc: "계약서", common: "공통", kr: "한국", us: "미국", local: "현지법", common2: "공통" },
-      flow: "계약서", flowLead: "6개 문서가 딜 단계별로 언제 쓰이는지와 구속력 범위입니다. 버튼을 누르면 예시 계약서(.docx)를 내려받습니다. 파일은 누를 때마다 현재 페이지 내용으로 새로 만들어져, 조항명 수정과 부록 체크리스트(정의·Red flag·관할별 유의사항 등)에 편집 내용이 반영됩니다. 한글본은 한국법, 영문본은 해외 딜(싱가포르법 기본, 관할별 주석 포함) 기준입니다.",
+      flow: "계약서", flowLead: "7개 문서가 딜 단계별로 언제 쓰이는지와 구속력 범위입니다. 버튼을 누르면 예시 계약서(.docx)를 내려받습니다. 파일은 누를 때마다 현재 페이지 내용으로 새로 만들어져, 조항명 수정과 부록 체크리스트(정의·Red flag·관할별 유의사항 등)에 편집 내용이 반영됩니다. 한글본은 한국법, 영문본은 해외 딜(싱가포르법 기본, 관할별 주석 포함) 기준입니다.",
       colStage: "단계", colBind: "구속력", colWho2: "통상 초안 작성", colFile: "예시 양식", dlKo: "한글 .docx", dlEn: "English .docx", dlFail: "다운로드할 수 없습니다. 파일을 불러오지 못했거나 이 화면에서 다운로드가 막혀 있습니다.", dlDeclined: "다운로드를 취소했습니다.", jn: "관할별 유의사항" },
     en: { jurAll: "All", jur: "Jurisdiction comparison", jurLead: "Entity forms, standard documents and regulatory differences across the five markets. Clause-level notes by jurisdiction sit under each clause.",
       refs: "Statutes and sources", refsLead: "Footnote numbers in the text link here. Items marked commentary are law-firm or press explanations, not primary text.",
@@ -655,7 +658,7 @@ body.v-src #search-box { display: none; }
       addModel: "Add model language", ph: "Type here", newName: "New clause", levelHint: "Click the level to change it",
       dbNote: "Edits are stored with this page; only the owner and people with Editor access can change them.",
       grp: { doc: "Contracts", common: "Common", kr: "Korea", us: "United States", local: "Local law", common2: "Common" },
-      flow: "Document flow and sample forms", flowLead: "When each of the six documents is used and how much of it binds. Buttons download a sample (.docx): the Korean version follows Korean law; the English version is for cross-border deals (Singapore law by default, with notes per jurisdiction).",
+      flow: "Document flow and sample forms", flowLead: "When each of the seven documents is used and how much of it binds. Buttons download a sample (.docx): the Korean version follows Korean law; the English version is for cross-border deals (Singapore law by default, with notes per jurisdiction).",
       colStage: "Stage", colBind: "Binding", colWho2: "Usually drafted by", colFile: "Sample form", dlKo: "Korean .docx", dlEn: "English .docx", dlFail: "Download unavailable: the file did not load or downloads are blocked in this view.", dlDeclined: "Download cancelled.", jn: "Jurisdiction notes" }
   };
 
@@ -735,7 +738,7 @@ body.v-src #search-box { display: none; }
   function TV(key, def) { return ev("ui~" + key, def); }
   function renderStatic() {
     document.documentElement.lang = "ko";
-    document.title = TV("title", U("title"));
+    document.title = "딜메이트 · " + TV("title", U("title"));
     var set = function (id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; };
     set("t-title", T("title", U("title")));
     set("t-sub", T("sub", "한화투자증권 미래전략실 Investment Pod 26.11.18"));
@@ -772,9 +775,22 @@ body.v-src #search-box { display: none; }
   }
 
   /* ---------- Assumptions ---------- */
+  var ACATS = [
+    { k: "internal", ko: "사내 절차·건전성", en: "Internal process & capital", dko: "고유자금 직접투자라서 먼저 거치는 사내 승인·한도, 자본비율, 정보 차단입니다.", den: "Internal approvals, limits, capital ratio and information barriers.", t: ["Internal approvals and limits for proprietary direct investment", "Net capital ratio and accounting", "Information barriers and MNPI"] },
+    { k: "limits", ko: "지분 한도·계열 규제", en: "Holding limits & group rules", dko: "지분율·대주주·계열편입·주관사처럼 금융회사라서 걸리는 한도입니다.", den: "Limits that apply because we are a financial firm.", t: ["Financial Industry Structure Improvement Act, Art. 24", "Restrictions on transactions with major shareholders", "Group affiliation under the MRFTA", "Future IPO underwriting and holding limits (Korean listings)"] },
+    { k: "overseas", ko: "해외 투자", en: "Overseas deals", dko: "해외 기업에 투자할 때 추가로 챙길 신고·현지 규제·구조·세금입니다.", den: "Filings, local rules, structure and tax for foreign deals.", t: ["Overseas direct investment filings and remittance", "Local foreign-investment rules (US, UAE)", "Holding structure and flips", "Taxes and treaties by country"] },
+    { k: "crypto", ko: "블록체인 기업", en: "Blockchain companies", dko: "피투자사가 가상자산·블록체인 사업을 할 때만 추가로 보는 항목입니다.", den: "Extra checks when the target is in crypto or blockchain.", t: ["Blockchain: limits on financial institutions' virtual-asset exposure", "Blockchain: we may face shareholder screening if the target is a licensed VASP", "Blockchain: can we hold token rights?", "Blockchain: US crypto rules remain unsettled"] },
+    { k: "target", ko: "피투자사·계약 실무", en: "Target & execution", dko: "회사 쪽 결함과 후속 라운드, 서명·송금 실무에서 자주 생기는 문제입니다.", den: "Common target defects and execution issues.", t: ["Early-stage defects", "Later rounds overriding earlier rights", "Prevailing language, execution, and FX timing"] },
+    { k: "postipo", ko: "상장 이후", en: "After IPO", dko: "피투자사가 상장한 뒤 생기는 보고·매매 제한입니다.", den: "Reporting and trading limits after listing.", t: ["Post-IPO reporting and short-swing profits"] }
+  ];
+  var acatSel = "all";
+  function acatOf(a) { var k = String(a.t.en || "").slice(0, 24); for (var i = 0; i < ACATS.length; i++) if (ACATS[i].t.some(function (t) { return t.slice(0, 24) === k; })) return ACATS[i].k; return "etc"; }
   function renderAssumptions() {
-    var lang = state.lang;
-    document.getElementById("assume-list").innerHTML = G.assumptions.map(function (a) {
+    var lang = state.lang, en = lang === "en";
+    var cats = ACATS.concat([{ k: "etc", ko: "기타", en: "Other", dko: "", den: "", t: [] }]);
+    var by = {}; cats.forEach(function (c) { by[c.k] = []; });
+    G.assumptions.forEach(function (a) { by[acatOf(a)].push(a); });
+    function card(a) {
       resetAbbr();
       var sl = slug(a.t.en), base = "a~" + sl + "~";
       var hidden = edits[base + "hidden"];
@@ -784,8 +800,28 @@ body.v-src #search-box { display: none; }
         ed(base + "d~" + lang, L(a.d), "p") + '<p class="act"><b>' + esc(U("action")) + ":</b> " + ed(base + "a~" + lang, L(a.a)) + "</p>" +
         '<div class="etools"><button type="button" data-act="toggle-hide" data-base="' + base + '">' + esc(hidden ? V("show") : V("hide")) + "</button>" +
         (isEdited(base) ? '<button type="button" data-act="reset" data-base="' + base + '">' + esc(V("reset")) + "</button>" : "") + "</div></article>";
+    }
+    var used = cats.filter(function (c) { return by[c.k].length; });
+    if (acatSel !== "all" && !by[acatSel]) acatSel = "all";
+    var nHigh = G.assumptions.filter(function (a) { return a.sev === "high"; }).length;
+    var pills = '<div class="as-pills jc-tabs" role="tablist"><button type="button" data-acat="all" class="' + (acatSel === "all" ? "on" : "") + '">' + (en ? "All" : "전체") + " <i>" + G.assumptions.length + "</i></button>" +
+      used.map(function (c) { return '<button type="button" data-acat="' + c.k + '" class="' + (acatSel === c.k ? "on" : "") + '">' + esc(en ? c.en : c.ko) + " <i>" + by[c.k].length + "</i></button>"; }).join("") + "</div>" +
+      '<p class="as-sum"><span class="sev high">' + esc(U("sevHigh")) + "</span> " + nHigh + (en ? " items · " : "건 · ") + '<span class="sev med">' + esc(U("sevMed")) + "</span> " + (G.assumptions.length - nHigh) + (en ? " items" : "건") + "</p>";
+    var n = 0;
+    var groups = used.map(function (c) {
+      var idx = ++n;
+      if (acatSel !== "all" && acatSel !== c.k) return "";
+      var items = by[c.k].slice().sort(function (x, y) { return (x.sev === "high" ? 0 : 1) - (y.sev === "high" ? 0 : 1); });
+      var body = items.map(card).join("");
+      if (!body) return "";
+      return '<section class="as-grp" data-acat-g="' + c.k + '"><div class="as-gh"><span class="as-no">' + idx + '</span><div><h3>' + esc(en ? c.en : c.ko) + ' <small>' + items.length + (en ? "" : "건") + "</small></h3>" + ((en ? c.den : c.dko) ? '<p>' + esc(en ? c.den : c.dko) + "</p>" : "") + '</div></div><div class="as-grid">' + body + "</div></section>";
     }).join("");
+    document.getElementById("assume-list").innerHTML = pills + groups;
   }
+  document.getElementById("assume-list").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-acat]"); if (!b) return;
+    acatSel = b.getAttribute("data-acat"); renderAssumptions();
+  });
 
   /* ---------- Jurisdiction table ---------- */
   function renderJur() {
@@ -1210,7 +1246,7 @@ body.v-src #search-box { display: none; }
     box.classList.toggle("compact", state.compact && !state.editing);
     var em = document.getElementById("empty");
     em.hidden = any; em.textContent = U("noResult");
-    var SHORT = { nda: "NDA", ts: "텀시트", loi: "LOI", rcps: "SSA", sha: "SHA", "spa-kr": "SPA" };
+    var SHORT = { nda: "NDA", ts: "텀시트", loi: "LOI", rcps: "SSA-RCPS", cb: "SSA-CB", sha: "SHA", "spa-kr": "SPA" };
     var GROUPS = [
       { g: "딜소싱", items: [["sourcing", "투자 맵", "map"], ["sourcing", "기업 발굴", "co"], ["sourcing", "네트워크", "nw"]] },
       { g: "가이드", items: [["valuation", TV("valuation", "가치평가")], ["assumptions", TV("assume", U("assumptions"))], ["jurisdictions", TV("jur", V("jur"))], ["process", TV("process", "투자 프로세스")], ["closing", TV("closing", U("closing"))]] },
@@ -1633,16 +1669,48 @@ body.v-src #search-box { display: none; }
     var a = e.target.closest("a[data-sec]"); if (!a) return;
     var sec = a.getAttribute("data-sec");
     closeSheet();
-    if (a.hasAttribute("data-tab")) { e.preventDefault(); setView("src"); if (GUIDE.soTab) GUIDE.soTab(a.getAttribute("data-tab")); spyNav(); window.scrollTo({ top: 0 }); history.replaceState(null, "", "#sourcing"); return; }
-    if (SOLO[sec]) { e.preventDefault(); setView(SOLO[sec]); window.scrollTo({ top: 0 }); history.replaceState(null, "", "#" + sec); return; }
-    e.preventDefault(); goSec(sec); history.replaceState(null, "", "#" + sec);
+    if (a.hasAttribute("data-tab")) { e.preventDefault(); setView("src"); if (GUIDE.soTab) GUIDE.soTab(a.getAttribute("data-tab")); spyNav(); window.scrollTo({ top: 0 }); navPush({ t: a.getAttribute("data-tab") }, "#sourcing"); return; }
+    if (SOLO[sec]) { e.preventDefault(); setView(SOLO[sec]); window.scrollTo({ top: 0 }); navPush({ sec: sec }, "#" + sec); return; }
+    e.preventDefault(); goSec(sec); navPush({ sec: sec }, "#" + sec);
   }
   document.getElementById("secnav").addEventListener("click", navClick);
   document.getElementById("sec-pager").addEventListener("click", navClick);
   var sheet = document.getElementById("guide-sheet");
   function closeSheet() { if (sheet && !sheet.hidden) { sheet.hidden = true; document.body.classList.remove("sheet-open"); } }
-  sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("[data-sheet-close]")) { closeSheet(); return; } navClick(e); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  function closeSheetUI() { var was = sheet && !sheet.hidden; closeSheet(); if (was && history.state && history.state.sheet) { ignorePop = true; history.back(); } }
+  sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("[data-sheet-close]")) { closeSheetUI(); return; } navClick(e); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheetUI(); });
+  /* 메뉴판을 엄지로 아래로 끌어내려 닫기 (× 버튼도 그대로) */
+  (function () {
+    var inner = sheet && sheet.querySelector(".gsheet-in"); if (!inner) return;
+    var y0 = null, dy = 0, t0 = 0, drag = false, noClickUntil = 0;
+    function reset() { inner.style.transform = ""; inner.style.transition = ""; sheet.style.background = ""; }
+    inner.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) { y0 = null; return; }
+      if (!e.target.closest(".gsheet-h") && inner.scrollTop > 0) { y0 = null; return; }
+      y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); drag = false;
+    }, { passive: true });
+    inner.addEventListener("touchmove", function (e) {
+      if (y0 == null) return;
+      dy = e.touches[0].clientY - y0;
+      if (!drag && dy < 0) { y0 = null; return; }
+      if (!drag && dy > 8) drag = true;
+      if (!drag) return;
+      e.preventDefault();
+      inner.style.transition = "none"; inner.style.transform = "translateY(" + Math.max(0, dy) + "px)";
+      sheet.style.background = "rgba(20,32,51," + (0.45 * Math.max(0, 1 - dy / 420)).toFixed(3) + ")";
+    }, { passive: false });
+    function end() {
+      if (y0 == null) return; y0 = null;
+      if (!drag) return; drag = false; noClickUntil = Date.now() + 400;
+      var v = dy / Math.max(1, Date.now() - t0);
+      inner.style.transition = "transform .2s ease";
+      if (dy > 90 || (dy > 40 && v > 0.6)) { inner.style.transform = "translateY(100%)"; setTimeout(function () { closeSheetUI(); reset(); }, 190); }
+      else { inner.style.transform = ""; sheet.style.background = ""; setTimeout(function () { inner.style.transition = ""; }, 220); }
+    }
+    inner.addEventListener("touchend", end); inner.addEventListener("touchcancel", end);
+    sheet.addEventListener("click", function (e) { if (Date.now() < noClickUntil) { e.stopPropagation(); e.preventDefault(); } }, true);
+  })();
   document.getElementById("fab-search").addEventListener("click", function () {
     closeSheet(); if (curView() === "src") { setView("guide"); showSec(curSec); }
     document.body.classList.add("show-search"); window.scrollTo({ top: 0, behavior: "instant" });
@@ -1656,10 +1724,49 @@ body.v-src #search-box { display: none; }
       var grp = k === "guide" ? "가이드" : "계약";
       document.getElementById("gsheet-title").textContent = grp;
       document.getElementById("guide-sheet-list").innerHTML = window.__navHtml ? window.__navHtml([grp]) : "";
-      sheet.hidden = false; document.body.classList.add("sheet-open"); spyNav(); var f = sheet.querySelector("a"); if (f) f.focus(); return;
+      var wasOpen = !sheet.hidden; sheet.hidden = false; document.body.classList.add("sheet-open"); spyNav(); if (!wasOpen) { saveY(); history.pushState({ sheet: 1, base: history.state }, "", location.hash || "#"); } var f = sheet.querySelector("a"); if (f) f.focus(); return;
     }
-    closeSheet(); setView("src"); if (GUIDE.soTab) GUIDE.soTab(k); spyNav(); window.scrollTo({ top: 0 }); history.replaceState(null, "", "#sourcing");
+    closeSheet(); var same = curView() === "src" && history.state && history.state.t === k; setView("src"); if (GUIDE.soTab) GUIDE.soTab(k); spyNav(); window.scrollTo({ top: 0 }); if (!same) navPush({ t: k }, "#sourcing");
   });
+  /* ---------- Back button: in-app history ---------- */
+  var ignorePop = false, popClosing = false;
+  function curState() {
+    if (curView() === "src") return { t: (GUIDE.soCur && GUIDE.soCur()) || "map" };
+    if (curView() === "val") return { sec: "valuation" };
+    return { sec: curSec };
+  }
+  function saveY() { try { var st = history.state && typeof history.state === "object" ? Object.assign({}, history.state) : curState(); st.y = window.scrollY; history.replaceState(st, "", location.hash || "#"); } catch (err) {} }
+  function navPush(st, hash) {
+    saveY();
+    if (history.state && history.state.sheet) history.replaceState(st, "", hash); else history.pushState(st, "", hash);
+  }
+  function restore(st) {
+    if (st && st.base !== undefined && (st.sheet || st.modal)) st = st.base;
+    if (!st) { var h = location.hash.slice(1); st = h === "sourcing" ? { t: "map" } : h ? { sec: h } : curState(); }
+    if (st.t) { setView("src"); if (GUIDE.soTab) GUIDE.soTab(st.t); }
+    else if (st.sec) { var el = document.getElementById(st.sec); if (SOLO[st.sec]) setView(SOLO[st.sec]); else if (el) goSec(secOf(el) || st.sec); }
+    spyNav();
+    var y = st.y || 0; setTimeout(function () { window.scrollTo({ top: y, behavior: "instant" }); }, 0);
+  }
+  window.addEventListener("popstate", function (e) {
+    if (ignorePop) { ignorePop = false; return; }
+    var modals = document.querySelectorAll(".so-back");
+    if (modals.length) {
+      var m = modals[modals.length - 1]; popClosing = true;
+      m.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      if (m.isConnected) m.remove();
+      popClosing = false; return;
+    }
+    if (sheet && !sheet.hidden) { closeSheet(); return; }
+    restore(e.state);
+  });
+  new MutationObserver(function (muts) {
+    muts.forEach(function (mu) {
+      mu.addedNodes.forEach(function (n) { if (n.nodeType === 1 && n.classList.contains("so-back")) { saveY(); history.pushState({ modal: 1, base: history.state }, "", location.hash || "#"); } });
+      mu.removedNodes.forEach(function (n) { if (n.nodeType === 1 && n.classList.contains("so-back") && !popClosing && history.state && history.state.modal) { ignorePop = true; history.back(); } });
+    });
+  }).observe(document.body, { childList: true });
+  setTimeout(function () { try { history.replaceState(curState(), "", location.hash || ""); } catch (err) {} }, 0);
   window.addEventListener("hashchange", function () {
     var h = location.hash.slice(1); if (!h || h === "top") return;
     var el = document.getElementById(h); var v = SOLO[h] || (el ? viewOfEl(el) : "guide");
@@ -1856,6 +1963,61 @@ th.sel, td.sel { background: var(--accent-soft); }
   .tabbar button.on { color: var(--ink) !important; }
   .fab-search { background: linear-gradient(180deg, #2b2b30, #0c0c0e) !important; color: #fff !important; box-shadow: 0 6px 18px rgba(0,0,0,.25) !important; }
   .so-form { border-radius: 22px !important; }
+}
+
+/* ===== Device consistency (iPhone / Galaxy) ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.bar { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+@media (max-width: 760px) {
+  input, select, textarea { font-size: 16px !important; }
+  .gsheet-in { max-height: 82vh; max-height: 82dvh; }
+  .so-back { padding-bottom: calc(16px + env(safe-area-inset-bottom)) !important; }
+  .fab-search { right: max(16px, env(safe-area-inset-right)); }
+}
+@media (max-width: 480px) {
+  .pc-tb thead { display: none; }
+  .pc-tb tbody tr { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 28px; gap: 6px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .pc-tb tbody tr:last-child { border-bottom: 0; }
+  .pc-tb td { padding: 0 !important; width: auto !important; }
+  .pc-tb td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .pc-tb td:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .pc-tb td:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .pc-tb td:nth-child(4) { grid-column: 2; grid-row: 2; }
+  .pc-tb td:nth-child(5) { grid-column: 3; grid-row: 1 / span 2; align-self: center; text-align: center; }
+}
+
+/* 사전 확인 사항: grouped */
+#assume-list.assume { display: block; }
+.as-pills { margin: 4px 0 8px; }
+.as-pills button i { font-style: normal; opacity: .6; font-weight: 600; margin-left: 2px; }
+.as-pills button.on i { opacity: .8; }
+.as-sum { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: var(--fs-sm); color: var(--muted); margin: 0 0 18px; }
+.as-grp { margin: 0 0 26px; }
+.as-gh { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 12px; }
+.as-no { flex: none; width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: var(--ink); color: var(--sheet); font-weight: 700; font-size: var(--fs-sm); margin-top: 1px; }
+.as-gh h3 { margin: 0; font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.02em; }
+.as-gh h3 small { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); margin-left: 4px; }
+.as-gh p { margin: 2px 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.as-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.as-grid .card { border-radius: var(--r-card); box-shadow: var(--sh-2); padding: 16px 18px 16px 20px; gap: 8px; }
+.as-grid .card .act { background: var(--accent-soft); color: var(--ink); border-radius: 10px; padding: 8px 10px; }
+.as-grid .card .act b { color: var(--accent); }
+@media (max-width: 760px) {
+  .as-grid { grid-template-columns: minmax(0, 1fr); }
+  .as-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-left: -16px; margin-right: -16px; padding: 2px 16px; }
+  .as-pills::-webkit-scrollbar { display: none; }
+  .as-pills button { flex: none; }
+}
+
+/* 앱 이름: 딜메이트 + 전략 투자 가이드 */
+.brand-row { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.brand-app { font-family: var(--font-display); font-weight: 800; font-size: 21px; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+.brand-app::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: var(--own, #ea6a12); margin-left: 3px; vertical-align: 0.5em; }
+.brand-row h1#t-title { font-weight: 500 !important; color: var(--muted); font-size: 16px; padding-left: 10px; border-left: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 760px) {
+  .brand-row { flex-direction: column; align-items: flex-start; gap: 0; }
+  .brand-app { font-size: 17px; line-height: 1.2; }
+  .brand-row h1#t-title { font-size: 11.5px !important; padding-left: 0; border-left: 0; line-height: 1.3; }
 }
 
 /* dark mode keeps its own palette */

@@ -2,7 +2,7 @@
    so edits on the page flow into the downloaded file. Requires window.docx (docx@9.5.1 IIFE). */
 window.GUIDE = window.GUIDE || {};
 (function () {
-  var TPL_ID = { nda: "nda", ts: "ts", loi: "loi", rcps: "ssa", sha: "sha", "spa-kr": "spa" };
+  var TPL_ID = { nda: "nda", ts: "ts", loi: "loi", rcps: "ssa", cb: "cb", sha: "sha", "spa-kr": "spa" };
   /* Korean article prefix -> page clause slug (headings follow the page's current clause names) */
   var ART = {
     nda: { "제2조": "definition-of-confidential-information", "제3조": "exclusions", "제4조": "permitted-purpose", "제5조": "representatives", "제6조": "compelled-and-regulatory-disclosure", "제8조": "return-or-destruction", "제9조": "no-obligation-no-agency", "제10조": "non-solicitation", "제12조": "term" },
@@ -10,6 +10,7 @@ window.GUIDE = window.GUIDE || {};
     sha: { "제1조": "consent-and-consultation-matters", "제2조": "information-and-inspection", "제3조": "board-and-observer-rights", "제4조": "preemptive-right", "제5조": "founder-lock-up", "제7조": "drag-along", "제8조": "non-compete-and-full-time-commitment", "제9조": "stock-option-pool", "제10조": "put-option", "제10조의2": "call-option-founder-or-designee", "제11조": "penalty-and-indemnification", "제12조": "scope-of-founder-liability", "제13조": "most-favored-nation", "제14조": "exit-covenant", "제15조": "compliance-anti-corruption-sanctions", "제16조": "termination-and-disputes" },
     spa: { "제1조": "sale-shares", "제2조": "purchase-price-and-payment", "제5조": "seller-representations", "제7조": "assignment-of-investor-rights-deed-of-adherence", "제8조": "taxes", "제9조": "indemnification", "제9조의2": "call-and-put-over-remaining-shares" }
   };
+  ART.cb = { "제2조": "terms-of-the-bonds", "제3조": "conditions-precedent", "제4조": "closing-payment-and-registration", "제5조": "use-of-proceeds", "제6조": "interest-and-repayment-at-maturity", "제7조": "conversion-right", "제8조": "conversion-price-adjustment-refixing", "제9조": "put-option-early-redemption", "제10조": "call-option", "제11조": "events-of-default", "제12조": "covenants-information-and-consent-rights", "제13조": "representations-and-warranties", "제14조": "transfer-and-resale-restrictions", "제15조": "termination" };
   var LEVEL = { R: "필수", C: "권장", O: "선택" };
   var JUR = { KR: "한국", US: "미국", SG: "싱가포르", AE: "UAE", TH: "태국" };
 
@@ -27,11 +28,11 @@ window.GUIDE = window.GUIDE || {};
     var bySlug = {}; clauses.forEach(function (k) { if (k.slug) bySlug[k.slug] = k; });
     function p(text, o) {
       o = o || {};
-      return new Paragraph({ alignment: o.align, spacing: { after: o.after == null ? 100 : o.after, line: 300 }, indent: o.indent, keepNext: o.keepNext,
+      return new Paragraph({ alignment: o.align, spacing: { after: o.after == null ? 100 : o.after, line: 300 }, indent: o.indent,
         children: [new TextRun({ text: String(text || ""), bold: o.bold, size: o.size, font: font, color: o.color })] });
     }
     function heading(text, size, before) {
-      return new Paragraph({ keepNext: true, spacing: { before: before || 200, after: 80 }, children: [new TextRun({ text: text, bold: true, size: size || 22, font: font })] });
+      return new Paragraph({ spacing: { before: before || 200, after: 80 }, children: [new TextRun({ text: text, bold: true, size: size || 22, font: font })] });
     }
     function cleanName(n) { return String(n || "").replace(/^\[블록체인\]\s*/, ""); }
 
@@ -79,11 +80,11 @@ window.GUIDE = window.GUIDE || {};
       ] })] }));
       kids.push(p("", { after: 120 }));
     });
-    if (t.annex) { kids.push(new Paragraph({ pageBreakBefore: true, children: [] })); section(t.annex, false); }
+    if (t.annex) { kids.push(new Paragraph({ children: [new D.PageBreak()] })); section(t.annex, false); }
 
     /* ---- Part 2: review checklist from the page (always current) ---- */
     var today = new Date(); var ds = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-    kids.push(new Paragraph({ pageBreakBefore: true, children: [] }));
+    kids.push(new Paragraph({ children: [new D.PageBreak()] }));
     kids.push(new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: lang === "ko" ? "부록. 조항별 검토 체크리스트" : "Appendix. Clause Review Checklist", bold: true, size: 28, font: font })] }));
     kids.push(p((lang === "ko" ? "전략 투자 가이드 기준 · 생성일 " : "From the Investment Pod guide · generated ") + ds + (lang === "ko" ? ". 페이지에서 수정한 내용이 반영되어 있습니다." : ". Reflects edits made on the page. Notes are in Korean."), { color: "5A6577", size: 18, after: 200 }));
     var lab = function (txt) { return new TextRun({ text: txt + "  ", bold: true, size: 19, font: font, color: "5A6577" }); };
@@ -92,7 +93,7 @@ window.GUIDE = window.GUIDE || {};
       kids.push(new Paragraph({ spacing: { after: 70, line: 290 }, indent: { left: 240 }, children: [lab(label), new TextRun({ text: text, size: 19, font: font, color: color })] }));
     };
     clauses.filter(function (k) { return !k.hidden; }).forEach(function (k, i) {
-      kids.push(new Paragraph({ keepNext: true, spacing: { before: 220, after: 80 }, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "D7DCE3", space: 2 } },
+      kids.push(new Paragraph({ spacing: { before: 220, after: 80 }, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "D7DCE3", space: 2 } },
         children: [new TextRun({ text: (i + 1) + ". " + cleanName(k.name), bold: true, size: 22, font: font }), new TextRun({ text: "   " + (k.nameEn || "") + "  [" + (LEVEL[k.level] || k.level) + "]", size: 18, font: font, color: "7A8494" })] }));
       line("정의", k.def);
       line("필수 기재사항 · 권장", k.must);
