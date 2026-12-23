@@ -410,8 +410,9 @@
     ".cx-tblw{overflow-x:auto;margin-bottom:8px}.cx-tbl{border-collapse:collapse;width:100%;font-size:12px}.cx-tbl th,.cx-tbl td{padding:3px 5px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.cx-tbl th:first-child,.cx-tbl td:first-child{text-align:left}",
     ".cx-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:11.5px;color:var(--muted)}.cx-foot button{font:inherit;font-size:12px;background:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--muted);cursor:pointer}",
     "@media (max-width:720px){.cx-back{padding:0}.cx{border-radius:0;min-height:100%;padding:16px}.cx-grid{grid-template-columns:minmax(0,1fr)}.cx-out{position:static}}",
-    ".cx-i{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:5px;border-radius:50%;border:1px solid var(--line);background:var(--bg,#fff);color:var(--muted);font:600 10.5px/1 sans-serif;cursor:pointer;padding:0;vertical-align:1px}.cx-i:hover,.cx-i:focus-visible{border-color:var(--accent);color:var(--accent)}",
-    ".cx .cx-i{padding:0!important;width:16px!important;height:16px!important;border-radius:50%!important;font-size:10.5px!important;line-height:1!important;flex:0 0 auto}",
+    ".cx-i{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:5px;border-radius:50%;border:1px solid var(--line);background:var(--bg,#fff);color:var(--muted);font:italic 700 11px/1 Georgia,'Times New Roman',serif;cursor:pointer;padding:0;vertical-align:1px}.cx-i:hover,.cx-i:focus-visible,.cx-i.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft,#fff3e8)}",
+    ".cx-tip{position:fixed;z-index:300;max-width:320px;max-height:min(52vh,420px);overflow:auto;background:#1d1d22;color:#f4f4f5;border-radius:12px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.28);font-size:12.5px;line-height:1.6;text-align:left;font-weight:400}.cx-tip[hidden]{display:none}.cx-tip h4{margin:0 0 4px!important;font-size:13.5px;font-weight:700;color:#fff}.cx-tip h5{margin:8px 0 2px!important;font-size:11.5px;font-weight:700;color:#f6b37a!important}.cx-tip p{margin:0}",
+    ".cx .cx-i{padding:0!important;width:16px!important;height:16px!important;border-radius:50%!important;font-size:11px!important;line-height:1!important;font-family:Georgia,'Times New Roman',serif!important;font-style:italic!important;font-weight:700!important;flex:0 0 auto}",
     ".cx-l{display:grid;gap:3px;color:var(--muted)}.cx-l span{display:flex;align-items:center}",
     ".cx-help{position:fixed;inset:0;z-index:260;background:rgba(15,20,30,.35);display:flex;align-items:center;justify-content:center;padding:16px}",
     ".cx-help-in{background:var(--sheet,#fff);color:var(--ink);border-radius:12px;max-width:560px;width:100%;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 16px 48px rgba(0,0,0,.25)}",
@@ -435,7 +436,7 @@
   function hb(key) {
     var H = (window.GUIDE && GUIDE.calcHelp) || {};
     if (!H[key]) { var k2 = key.replace(/^comps\.c\d([nvm])$/, "comps.c$1"); if (H[k2]) key = k2; else return ""; }
-    return '<button type="button" class="cx-i" data-help="' + esc(key) + '" aria-label="항목 설명" title="항목 설명">?</button>';
+    return '<button type="button" class="cx-i" data-help="' + esc(key) + '" aria-label="항목 설명" aria-describedby="cx-tip">i</button>';
   }
   function helpBody(key) {
     var h = ((window.GUIDE && GUIDE.calcHelp) || {})[key]; if (!h) return "";
@@ -451,6 +452,35 @@
     if (focusKey) { var t = el.querySelector('[data-hk="' + focusKey + '"]'); if (t && t.scrollIntoView) t.scrollIntoView({ block: "start" }); }
     var x = el.querySelector("[data-help-close]"); if (x) x.focus();
   }
+  /* ⓘ 툴팁: 마우스를 올리면 보이고, 누르면 고정 / 다시 누르거나 바깥을 누르면 닫힘 */
+  var tip = null, tipBtn = null, tipPinned = false, tipT = null;
+  function tipEl() {
+    if (!tip) { tip = document.createElement("div"); tip.id = "cx-tip"; tip.className = "cx-tip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; document.body.appendChild(tip);
+      tip.addEventListener("mouseenter", function () { clearTimeout(tipT); }); tip.addEventListener("mouseleave", function () { if (!tipPinned) tipHideSoon(); }); }
+    return tip;
+  }
+  function tipShow(btn, pin) {
+    var key = btn.getAttribute("data-help"), html = helpBody(key); if (!html) return;
+    clearTimeout(tipT); var t = tipEl();
+    if (tipBtn && tipBtn !== btn) tipBtn.classList.remove("on");
+    tipBtn = btn; tipPinned = !!pin; btn.classList.toggle("on", tipPinned);
+    t.innerHTML = html; t.hidden = false; t.scrollTop = 0;
+    var r = btn.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight, w = Math.min(320, vw - 16);
+    t.style.maxWidth = w + "px"; t.style.left = "0px"; t.style.top = "0px";
+    var tw = t.offsetWidth, th = t.offsetHeight;
+    var left = Math.max(8, Math.min(r.left + r.width / 2 - tw / 2, vw - tw - 8));
+    var top = r.bottom + 8; if (top + th > vh - 8 && r.top - th - 8 > 8) top = r.top - th - 8; top = Math.max(8, Math.min(top, vh - th - 8));
+    t.style.left = left + "px"; t.style.top = top + "px";
+  }
+  function tipHide() { clearTimeout(tipT); if (tip) tip.hidden = true; if (tipBtn) tipBtn.classList.remove("on"); tipBtn = null; tipPinned = false; }
+  function tipHideSoon() { clearTimeout(tipT); tipT = setTimeout(tipHide, 180); }
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  document.addEventListener("mouseover", function (e) { if (!canHover) return; var b = e.target.closest && e.target.closest(".cx [data-help]"); if (b && !tipPinned) tipShow(b, false); });
+  document.addEventListener("mouseout", function (e) { if (!canHover || tipPinned) return; var b = e.target.closest && e.target.closest(".cx [data-help]"); if (b && !(e.relatedTarget && (b.contains(e.relatedTarget) || (tip && tip.contains(e.relatedTarget))))) tipHideSoon(); });
+  document.addEventListener("focusin", function (e) { var b = e.target.closest && e.target.closest(".cx [data-help]"); if (b && !tipPinned) tipShow(b, false); else if (!(tip && tip.contains(e.target)) && !tipPinned) tipHide(); });
+  document.addEventListener("click", function (e) { if (tip && !tip.hidden && !(tip.contains(e.target) || (e.target.closest && e.target.closest("[data-help]")))) tipHide(); }, true);
+  window.addEventListener("resize", tipHide);
+  document.addEventListener("scroll", function (e) { if (tip && !tip.hidden && !tip.contains(e.target)) tipHide(); }, true);
   function finTable() {
     var R = [["rev", "매출"], ["arr", "ARR (연말 기준)"], ["ebitda", "EBITDA·영업이익"], ["fcf", "잉여현금흐름 (FCF)"]];
     return '<table class="cx-fin"><thead><tr><th>연도' + hb("fin.years") + "</th>" + S.years.map(function (y, i) { return '<th><input data-y="' + i + '" value="' + esc(y) + '" placeholder="연도" aria-label="연도"></th>'; }).join("") + "</tr></thead><tbody>" +
@@ -544,7 +574,7 @@
       var nb = e.target.closest("[data-neg]");
       if (nb) { flipSign(nb); return; }
       var hbtn = e.target.closest("[data-help]");
-      if (hbtn) { e.preventDefault(); e.stopPropagation(); showHelp([hbtn.getAttribute("data-help")], "항목 설명"); return; }
+      if (hbtn) { e.preventDefault(); e.stopPropagation(); if (tipBtn === hbtn && tipPinned) tipHide(); else tipShow(hbtn, true); return; }
       if (e.target.closest("[data-help-close]") || e.target.classList.contains("cx-help")) { var hp = back.querySelector(".cx-help"); if (hp) hp.remove(); return; }
       if (e.target.closest(".cx-help")) return;
       var b = e.target.closest("[data-cx]"), act = b && b.getAttribute("data-cx");
@@ -630,9 +660,9 @@
   }
   function close(silent) {
     if (back && back.parentNode) back.parentNode.removeChild(back);
-    back = null; document.body.style.overflow = "";
+    back = null; document.body.style.overflow = ""; tipHide();
   }
-  document.addEventListener("keydown", function (e) { if (e.key !== "Escape" || !back) return; var hp = back.querySelector(".cx-help"); if (hp) { hp.remove(); return; } close(); });
+  document.addEventListener("keydown", function (e) { if (e.key !== "Escape" || !back) return; if (tip && !tip.hidden) { tipHide(); return; } var hp = back.querySelector(".cx-help"); if (hp) { hp.remove(); return; } close(); });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-calc]");
     if (b) { e.preventDefault(); open(b.getAttribute("data-calc")); }

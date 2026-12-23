@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="apple-touch-icon" href="icon-180.png?v=5">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
-<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="apple-touch-icon" href="icon-180.png?v=6">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6">
+<link rel="manifest" href="manifest.webmanifest?v=6">
 <meta name="apple-mobile-web-app-title" content="딜 메이트">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -592,31 +592,31 @@ body.v-src #search-box { display: none; }
   </main>
 </div>
 
-<script src="logo.js?v=202612230925"></script>
-<script src="data-a.js?v=202612230925"></script>
-<script src="data-b.js?v=202612230925"></script>
-<script src="data-c.js?v=202612230925"></script>
-<script src="data-d.js?v=202612230925"></script>
-<script src="data-e.js?v=202612230925"></script>
-<script src="data-f.js?v=202612230925"></script>
-<script src="data-g.js?v=202612230925"></script>
-<script src="data-h.js?v=202612230925"></script>
-<script src="data-i.js?v=202612230925"></script>
-<script src="data-j.js?v=202612230925"></script>
-<script src="data-k.js?v=202612230925"></script>
-<script src="data-l.js?v=202612230925"></script>
-<script src="data-m.js?v=202612230925"></script>
-<script src="data-n.js?v=202612230925"></script>
-<script src="data-cb.js?v=202612230925"></script>
-<script src="data-gloss.js?v=202612230925"></script>
-<script src="jszip.min.js?v=202612230925" defer></script>
-<script src="rec-xlsx.js?v=202612230925" defer></script>
-<script src="calc-help.js?v=202612230925" defer></script>
-<script src="calc.js?v=202612230925" defer></script>
-<script src="nw-sample.js?v=202612230925" defer></script>
-<script src="sourcing.js?v=202612230925" defer></script>
-<script src="templates.js?v=202612230925" defer></script>
-<script>window.SITE_VER="202612230925";</script>
+<script src="logo.js?v=202612231105"></script>
+<script src="data-a.js?v=202612231105"></script>
+<script src="data-b.js?v=202612231105"></script>
+<script src="data-c.js?v=202612231105"></script>
+<script src="data-d.js?v=202612231105"></script>
+<script src="data-e.js?v=202612231105"></script>
+<script src="data-f.js?v=202612231105"></script>
+<script src="data-g.js?v=202612231105"></script>
+<script src="data-h.js?v=202612231105"></script>
+<script src="data-i.js?v=202612231105"></script>
+<script src="data-j.js?v=202612231105"></script>
+<script src="data-k.js?v=202612231105"></script>
+<script src="data-l.js?v=202612231105"></script>
+<script src="data-m.js?v=202612231105"></script>
+<script src="data-n.js?v=202612231105"></script>
+<script src="data-cb.js?v=202612231105"></script>
+<script src="data-gloss.js?v=202612231105"></script>
+<script src="jszip.min.js?v=202612231105" defer></script>
+<script src="rec-xlsx.js?v=202612231105" defer></script>
+<script src="calc-help.js?v=202612231105" defer></script>
+<script src="calc.js?v=202612231105" defer></script>
+<script src="nw-sample.js?v=202612231105" defer></script>
+<script src="sourcing.js?v=202612231105" defer></script>
+<script src="templates.js?v=202612231105" defer></script>
+<script>window.SITE_VER="202612231105";</script>
 <script>
 /* 새 버전 자동 반영: GitHub 사이트에서 version.txt가 바뀌면 새 주소로 다시 열어 예전 화면(캐시)을 건너뜀 */
 (function () {
@@ -631,12 +631,12 @@ body.v-src #search-box { display: none; }
   chk(); document.addEventListener("visibilitychange", function () { if (!document.hidden) chk(); });
 })();
 </script>
-<script src="snapshot.js?v=202612230925"></script>
-<script src="config.js?v=202612230925"></script>
-<script src="tpl-data.js?v=202612230925"></script>
-<script src="tpl-cb.js?v=202612230925"></script>
-<script src="docgen.js?v=202612230925"></script>
-<script src="docx.js?v=202612230925" defer></script>
+<script src="snapshot.js?v=202612231105"></script>
+<script src="config.js?v=202612231105"></script>
+<script src="tpl-data.js?v=202612231105"></script>
+<script src="tpl-cb.js?v=202612231105"></script>
+<script src="docgen.js?v=202612231105"></script>
+<script src="docx.js?v=202612231105" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
@@ -829,7 +829,7 @@ body.v-src #search-box { display: none; }
       var items = by[c.k].slice().sort(function (x, y) { return (x.sev === "high" ? 0 : 1) - (y.sev === "high" ? 0 : 1); });
       var body = items.map(card).join("");
       if (!body) return "";
-      return '<section class="as-grp" data-acat-g="' + c.k + '"><div class="as-gh"><span class="as-no">' + idx + '</span><div><h3>' + esc(en ? c.en : c.ko) + ' <small>' + items.length + (en ? "" : "건") + "</small></h3>" + ((en ? c.den : c.dko) ? '<p>' + esc(en ? c.den : c.dko) + "</p>" : "") + '</div></div><div class="as-grid">' + body + "</div></section>";
+      return '<section class="as-grp" data-acat-g="' + c.k + '"><div class="as-gh"><div><h3>' + esc(en ? c.en : c.ko) + ' <small>' + items.length + (en ? "" : "건") + "</small></h3>" + ((en ? c.den : c.dko) ? '<p>' + esc(en ? c.den : c.dko) + "</p>" : "") + '</div></div><div class="as-grid">' + body + "</div></section>";
     }).join("");
     document.getElementById("assume-list").innerHTML = pills + groups;
   }
@@ -1927,11 +1927,11 @@ th.sel, td.sel { background: var(--accent-soft); }
 /* investment map */
 .so-rh { border-left: 0 !important; border: 1px solid color-mix(in srgb, var(--ar-c, var(--accent)) 26%, transparent) !important; border-radius: var(--r-card) !important; background: var(--ar-bg, var(--accent-soft)) !important; color: var(--ar-c, var(--ink)); padding: 14px 16px !important; }
 .so-rh small { color: color-mix(in srgb, var(--ar-c, var(--ink)) 70%, #fff) !important; font-weight: 600; }
-.ar-infra { --ar-c: #d2600f; --ar-bg: #fdf1e7; }
-.ar-product { --ar-c: #a8791a; --ar-bg: #fbf4e3; }
-.ar-bank { --ar-c: #2f8a55; --ar-bg: #eaf5ee; }
-.ar-ai { --ar-c: #2f66f6; --ar-bg: #edf2ff; }
-.ar-etc { --ar-c: #6b6b74; --ar-bg: #f1f1f3; }
+.ar-infra { --ar-c: #b04a08; --ar-bg: #fdf0e6; }
+.ar-product { --ar-c: #9a6206; --ar-bg: #fcf5e3; }
+.ar-bank { --ar-c: #5a7536; --ar-bg: #f1f4ea; }
+.ar-ai { --ar-c: #3a6888; --ar-bg: #ebf2f7; }
+.ar-etc { --ar-c: #736a62; --ar-bg: #f4f2ef; }
 .so-cells { gap: 10px !important; }
 .so-cell { border: 1px solid var(--line) !important; background: var(--sheet) !important; box-shadow: var(--sh-1); padding: 12px 14px !important; }
 .so-cell.gap { border: 1.5px dashed #dadae0 !important; background: #fafafb !important; box-shadow: none; }

@@ -42,6 +42,57 @@
 
   var pending = false;
   document.addEventListener("focusout", function () { if (pending) setTimeout(function () { var a = document.activeElement; if (!(a && box && box.contains(a) && a.tagName !== "BUTTON")) { pending = false; render(); } }, 0); });
+  /* ---------- 포트폴리오 소식 (중요 5점·참고 4점만, 관리자·일반 모두) ---------- */
+  var news = [], newsOk = false, newsAt = 0, newsAll = false, nSeen = {};
+  try { nSeen = JSON.parse(localStorage.getItem("pod-news-seen") || "{}") || {}; } catch (e) { nSeen = {}; }
+  function newsSeenSave() { try { var cut = Date.now() - 40 * 86400e3, o = {}; Object.keys(nSeen).forEach(function (k) { if (nSeen[k] > cut) o[k] = nSeen[k]; }); nSeen = o; localStorage.setItem("pod-news-seen", JSON.stringify(o)); } catch (e) {} }
+  function newsOf(id) { return news.filter(function (n) { return n.co === id; }); }
+  function newsUnseen(id) { var m = 0; newsOf(id).forEach(function (n) { if (!nSeen[n.id] && n.score > m) m = n.score; }); return m; }
+  function nwLabel(sc) { return sc >= 5 ? "중요" : "참고"; }
+  function nwWhen(iso) {
+    var t = Date.parse(iso); if (!t) return "";
+    var kd = function (x) { return new Date(x + 9 * 3600e3).toISOString().slice(0, 10); }, today = kd(Date.now()), d = kd(t);
+    if (d === today) return "오늘 " + new Date(t + 9 * 3600e3).toISOString().slice(11, 16);
+    var days = Math.round((Date.parse(today) - Date.parse(d)) / 86400e3);
+    return days === 1 ? "어제" : days < 7 ? days + "일 전" : (+d.slice(5, 7)) + "월 " + (+d.slice(8, 10)) + "일";
+  }
+  function newsHead() { return { "X-Team-Key": apiKey, "X-Admin-Key": adminKey, "Content-Type": "application/json" }; }
+  function loadNews(force) {
+    if (!apiMode || !roleReady()) return;
+    if (!force && Date.now() - newsAt < 5 * 60e3) return;
+    newsAt = Date.now();
+    fetch(API + "/news", { headers: newsHead() }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      news = j.items || []; newsOk = true; render(); if (document.querySelector("[data-pfv]")) pfvRender();
+    }).catch(function () { newsOk = false; });
+  }
+  function newsCardHtml() {
+    if (!newsOk) return "";
+    var wk = Date.now() - 7 * 86400e3, items = newsAll ? news : news.filter(function (n) { return Date.parse(n.at) >= wk; });
+    var shown = newsAll ? items : items.slice(0, 5);
+    return '<section class="nws" aria-label="주요 소식"><div class="nws-h"><h4>주요 소식</h4><span class="m">' + (newsAll ? "최근 30일" : "최근 7일") + ' · 중요·참고 소식만</span><span class="sp"></span>' +
+      (isAdmin ? '<button class="so-mini" data-nws-run title="지금 보유 기업 몇 곳의 뉴스를 새로 확인합니다">지금 수집</button>' : "") +
+      (news.length > shown.length || newsAll ? '<button class="nws-more" data-nws-all>' + (newsAll ? "접기" : "전체 보기 ›") + "</button>" : "") + "</div>" +
+      (shown.length ? shown.map(function (n) {
+        return '<button class="nws-r' + (nSeen[n.id] ? "" : " unseen") + '" data-nws-open="' + esc(n.co) + '" data-nws-id="' + esc(n.id) + '"><span class="nwb s' + n.score + '">' + nwLabel(n.score) + "</span><b>" + esc((rows[n.co] || {}).name || n.coName) + '</b><span class="nws-t">' + esc(n.title) + '</span><span class="nws-d">' + esc(nwWhen(n.at)) + "</span></button>";
+      }).join("") : '<p class="nws-empty">' + (newsAll ? "최근 30일" : "최근 7일") + "간 중요·참고 소식이 없습니다.</p>") + "</section>";
+  }
+  function newsTabHtml(id) {
+    var list = newsOf(id);
+    if (!newsOk) return '<p class="m">소식을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>';
+    if (!list.length) return '<p class="m">최근 30일간 중요·참고 소식이 없습니다. 1·2등급 언론사 기사 중 중요도 4~5점만 보여 드립니다.</p>';
+    return list.map(function (n) {
+      var oth = n.others || [];
+      return '<article class="nwi s' + n.score + '"><div class="nwi-top"><span class="nwb s' + n.score + '">' + nwLabel(n.score) + " · " + n.score + "점</span>" + (n.cat ? "<span>" + esc(n.cat) + "</span>" : "") + '<span class="sp"></span>' + (nSeen[n.id] ? "" : '<span class="nwi-new">NEW</span>') + "</div>" +
+        "<h5>" + esc(n.title) + "</h5>" + (n.summary ? "<p><b>AI 요약</b> " + esc(n.summary) + "</p>" : "") +
+        '<div class="nwi-ft"><span>' + esc(n.source || "") + " · " + esc(nwWhen(n.at)) + (oth.length ? " · 외 " + oth.length + "곳 보도" : "") + '</span><span class="sp"></span>' + link(n.url, "원문 보기 ↗") + "</div>" +
+        (oth.length ? '<ul class="nwi-oth">' + oth.map(function (o) { return "<li>" + link(o.url, o.source || "기사") + "</li>"; }).join("") + "</ul>" : "") +
+        (isAdmin ? '<div class="nwi-adm"><span class="so-sc go">관리자</span><span>점수가 맞지 않으면</span><button class="so-mini" data-nws-adj="' + esc(n.id) + '" data-d="-1">중요도 낮춤</button><button class="so-mini" data-nws-adj="' + esc(n.id) + '" data-d="1"' + (n.score >= 5 ? " disabled" : "") + ">높임</button></div>" : "") + "</article>";
+    }).join("");
+  }
+  function newsMarkSeen(id) {
+    var ch = false; newsOf(id).forEach(function (n) { if (!nSeen[n.id]) { nSeen[n.id] = Date.now(); ch = true; } });
+    if (ch) { newsSeenSave(); setTimeout(render, 0); }
+  }
   var box, db = null, rows = {}, state = "init", apiMode = false, filter = { country: "", q: "" }, mapOpen = true;
 
   function esc(s) { return String(s == null ? "" : s).replace(/<\/?cite\b[^>]*>/gi, "").replace(/&lt;\/?cite\b.*?&gt;/gi, "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -57,7 +108,7 @@
     ".so-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.so-cell{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:74px}.so-cell.gap{border:1.5px dashed #c2410c;background:color-mix(in srgb,#c2410c 5%,var(--sheet))}",
     ".pfv{max-width:780px;position:relative}.pfv .pfv-h{padding-right:40px}.pfv .so-x2[data-pfv-close]{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:9px;background:var(--paper);display:flex;align-items:center;justify-content:center;line-height:1}" +
     ".so-rh{border-left:4px solid var(--ar-c,var(--accent));background:var(--ar-bg,var(--accent-soft))!important}" +
-    ".ar-infra{--ar-c:#c8530a;--ar-bg:#fdeee3}.ar-product{--ar-c:#b7791f;--ar-bg:#fcf3df}.ar-bank{--ar-c:#2f7d6d;--ar-bg:#e7f3ef}.ar-ai{--ar-c:#3b6fb6;--ar-bg:#e9f0fa}.ar-etc{--ar-c:#8a94a6;--ar-bg:#f0f2f5}" +
+    ".ar-infra{--ar-c:#b04a08;--ar-bg:#fdf0e6}.ar-product{--ar-c:#9a6206;--ar-bg:#fcf5e3}.ar-bank{--ar-c:#5a7536;--ar-bg:#f1f4ea}.ar-ai{--ar-c:#3a6888;--ar-bg:#ebf2f7}.ar-etc{--ar-c:#736a62;--ar-bg:#f4f2ef}" +
     ".pfv-inv th{text-align:center!important;vertical-align:middle!important}" +
     ".pfv-acct-b{font:inherit;font-size:inherit;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);text-align:left;display:inline-flex;flex-direction:column;gap:2px}.pfv-acct-b:hover{color:var(--accent)}.pfv-acct-t{font-size:var(--fs-xs);color:var(--accent);border-bottom:1px dashed var(--accent);align-self:flex-start;line-height:1.3}.pfv-acct-b.on .pfv-acct-t{font-weight:700}" +
     ".pfv-acct-row td{background:#f6f8fb;font-size:var(--fs-sm);line-height:1.6;color:var(--ink)}.pfv-inv-tip{margin:6px 0 4px}.pfv-inv-notes{margin:6px 0 10px;padding-left:18px;font-size:var(--fs-sm);color:var(--muted);line-height:1.6}" +
@@ -69,6 +120,13 @@
     ".pfv-sum{margin:6px 0 12px;font-size:var(--fs-md);color:var(--muted)}.pfv .m{color:var(--muted);font-size:var(--fs-sm)}.so-pen{border:0;background:none;cursor:pointer;color:var(--muted);font-size:var(--fs-md);padding:0 4px;border-radius:5px}.so-pen:hover{background:var(--accent-soft);color:var(--accent)}",
     ".rl{max-width:560px;margin:8px 0 4px}.rl-t{font-weight:700;font-size:var(--fs-lg);margin:0 0 12px;letter-spacing:-.02em}.rl-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.rl-b{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:92px;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.05)}.rl-b b{font-size:20px;letter-spacing:-.02em}.rl-b span{font-size:var(--fs-sm);color:var(--muted)}.rl-b.on{border-color:#111114;box-shadow:0 0 0 3px rgba(17,17,20,.08)}.rl-in{display:flex;flex-direction:column;gap:10px;margin-bottom:10px;max-width:420px}.rl-in .so-btn{width:100%;justify-content:center}.rl-in input{flex:1;min-width:0;width:100%;min-height:48px;padding:0 14px;box-sizing:border-box}.rl-in .so-btn{min-height:48px;padding:0 22px;font-size:var(--fs-base)}.rl-err{color:#b3261e;font-weight:600;margin:4px 0 8px}@media (max-width:760px){.rl{max-width:none}.rl-in{flex-direction:column;gap:10px}.rl-in input,.rl-in .so-btn{width:100%;min-height:52px}.rl-in .so-btn{justify-content:center;font-size:16px}.rl-pick{gap:8px}.rl-b{min-height:84px;padding:14px}}",
     "body.so-viewer .so-bar,body.so-viewer .so-add,body.so-viewer .pft,body.so-viewer .so-legend span:nth-child(2),body.so-viewer .ctl-edit,body.so-viewer [data-nm-reset],body.so-viewer .nw-ct,body.so-viewer .nw-log,body.so-viewer [data-co-del],body.so-viewer [data-co-deal],body.so-viewer [data-nw-del]{display:none!important}.pfv-pub{margin-top:12px}",
+    ".nws{background:var(--sheet,#fff);border:1px solid var(--line);border-radius:16px;padding:14px 16px 6px;margin:0 0 14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05)}.nws-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.nws-h h4{margin:0;font-size:var(--fs-md);font-weight:700}.nws-h .m{font-size:var(--fs-xs);color:var(--muted)}.nws-h .sp{flex:1}.nws-more{font:inherit;font-size:var(--fs-sm);font-weight:600;color:#2f66f6;background:none;border:0;cursor:pointer;padding:6px 0}",
+    ".nws-r{display:grid;grid-template-columns:auto minmax(90px,150px) 1fr auto;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:var(--fs-sm);color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;cursor:pointer}.nws-r:first-of-type{border-top:0}.nws-r:hover .nws-t{text-decoration:underline}.nws-r b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nws-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nws-d{font-size:var(--fs-xs);color:var(--muted);white-space:nowrap}.nws-r.unseen .nws-t{font-weight:600}.nws-r.unseen .nws-d::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#d92d20;margin-right:6px;vertical-align:1px}.nws-empty{font-size:var(--fs-sm);color:var(--muted);padding:8px 0 10px;margin:0}",
+    ".nwb{display:inline-block;font-size:var(--fs-xs);font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap;border:1px solid}.nwb.s5{color:#b42318;background:#fdecea;border-color:#f7c6c0}.nwb.s4{color:#c2540c;background:#fff3e8;border-color:#f6d2b4}",
+    ".so-chip.pf.has-nw{position:relative;overflow:visible}.so-chip.has-nw .nm{display:block;overflow:hidden;text-overflow:ellipsis}.nw-dot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #fff}.nw-dot.s5{background:#d92d20}.nw-dot.s4{background:#f08a2c}.pfv-tabs .nw-tdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d92d20;margin-left:5px;vertical-align:2px}",
+    ".nwi{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}.nwi.s5{border-color:#f7c6c0;background:#fffafa}.nwi-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-xs);color:var(--muted)}.nwi-top .sp{flex:1}.nwi-new{font-weight:700;color:#d92d20}.nwi h5{margin:8px 0 6px;font-size:var(--fs-md);font-weight:700;line-height:1.45}.nwi p{margin:0;font-size:var(--fs-sm);line-height:1.6;color:var(--ink)}.nwi p b{font-weight:600}.nwi-ft{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:var(--fs-xs);color:var(--muted)}.nwi-ft .sp{flex:1}.nwi-ft a{font-weight:600}.nwi-oth{margin:8px 0 0;padding:0;list-style:none;font-size:var(--fs-xs)}.nwi-oth li{margin-top:3px}.nwi-adm{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:var(--fs-xs);color:var(--muted)}",
+    "@media (max-width:760px){.nws{padding:12px 12px 4px}.nws-r{grid-template-columns:auto 1fr;grid-template-areas:'b c' 'b t' 'b d';row-gap:2px;align-items:start}.nws-r .nwb{grid-area:b;margin-top:2px}.nws-r b{grid-area:c}.nws-r .nws-t{grid-area:t;white-space:normal}.nws-r .nws-d{grid-area:d}}",
+    "body.so-viewer .nwi-adm,body.so-viewer [data-nws-run]{display:none!important}",
     ".pfv-ed{display:flex;gap:6px;margin:6px 0 12px}.pfv-ed input{flex:1}.pfv-tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:14px}.pfv-tabs button{font:inherit;font-size:var(--fs-md);border:0;background:none;padding:6px 0;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}.pfv-tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}",
     ".pc-wrap{margin:4px 0 12px}.pc-h{display:block;font-weight:700;font-size:var(--fs-md);margin-bottom:6px}.pc-tb th,.pc-tb td{background:none!important;border:0!important}.pc-tb{width:100%;border-collapse:collapse;margin-bottom:6px}.pc-tb th{font-size:var(--fs-xs);font-weight:600;text-align:left;padding:2px 4px;color:var(--muted,#667085)}.pc-tb td{padding:2px 3px}.pc-tb td:last-child{width:26px}.pc-tb input{width:100%;box-sizing:border-box;font-size:var(--fs-sm);padding:6px 7px;margin:0}.pc-tb th:nth-child(1){width:18%}.pc-tb th:nth-child(2){width:18%}.pc-tb th:nth-child(3){width:24%}" +
     ".pfv-inv{margin-bottom:14px}.pfv-inv table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}.pfv-inv th,.pfv-inv td{padding:6px 8px;border-top:1px solid var(--line);text-align:left}.pfv-inv th{background:var(--accent-soft);font-weight:600;border-top:0}.pfv-inv .num{text-align:right;white-space:nowrap}.pfv-inv .m{margin:6px 0 0}.pfv-note{margin:0 0 14px}",
@@ -175,6 +233,7 @@
     h += '<div class="so-bar"><span class="sp"></span>' +
       (tab === "map" ? '<button class="so-btn ghost" data-xl-save title="보유 기업의 기본 정보·투자 내역·히스토리와 후보 기업을 엑셀로 저장">다운로드</button>' + (apiMode ? '<label class="so-btn ghost xl-load" style="cursor:pointer" title="claude.ai에서 내려받은 엑셀(기본정보·컨택포인트·히스토리)을 이 사이트에 합칩니다">엑셀 불러오기<input type="file" accept=".xlsx" data-xl-load hidden></label>' : "") + '' + (nmEdit ? '<button class="so-btn ghost" data-nm-reset title="분야 명칭을 처음 이름으로 되돌립니다">명칭 기본값으로</button>' : "") + '<button class="so-btn solid" data-so-new="pf">+ 보유 기업</button>' : "") + '<button class="so-btn" data-so-new="deal">+ 후보 기업</button></div>';
     if (tab === "map") {
+      h += newsCardHtml();
       h += '<div class="so-legend"><span><i style="background:var(--accent)"></i>보유 기업</span><span><i style="border:1px solid var(--accent)"></i>발굴 후보</span><span><i style="border:1.5px dashed #c2410c"></i>빈칸 = 보유사 없음</span></div><div class="so-map">';
       AREAS.forEach(function (a) {
         var cnt = 0;
@@ -184,7 +243,7 @@
           if (!nmEdit && a.id === "etc" && s[0] === "other" && !p.length && !d.length) return "";
           var gap = a.id !== "etc" && !p.length;
           return '<div class="so-cell' + (gap ? " gap" : "") + '"><h5>' + (nmEdit ? '<input class="so-nm" data-nm="' + s[0] + '" value="' + esc(s[1]) + '" placeholder="' + esc(s[2]) + '">' : esc(s[1])) + "" + "</h5>" +
-            p.map(function (x) { return '<span class="so-chip pf" data-so-open="' + esc(x._id) + '" title="' + esc(x.memo || "") + '">' + esc(x.name) + "</span>"; }).join("") +
+            p.map(function (x) { var nu = newsUnseen(x._id); return '<span class="so-chip pf' + (nu ? " has-nw" : "") + '" data-so-open="' + esc(x._id) + '" title="' + esc(x.memo || "") + '">' + (nu ? '<span class="nm">' + esc(x.name) + "</span>" : esc(x.name)) + (nu ? '<i class="nw-dot s' + nu + '" aria-label="새 ' + nwLabel(nu) + ' 소식"></i>' : "") + "</span>"; }).join("") +
             d.map(function (x) { return '<span class="so-chip deal" data-so-open="' + esc(x._id) + '" title="' + esc(STN[x.status] || "") + '">' + esc(x.name) + " · " + esc(STN[x.status] || "") + "</span>"; }).join("") +
             '<div><button class="so-add" data-so-new="deal" data-so-area="' + s[0] + '">+ 후보</button></div></div>';
         }).join("");
@@ -719,7 +778,7 @@
         var o = {}; (j.items || []).forEach(function (x) { o[x.id] = { kind: "pf", name: x.name, area: x.area, country: x.country }; });
         if (j.areas) o[NM_ID] = j.areas;
         rows = o; apiErr = ""; db = null; isAdmin = false; state = "ok";
-        document.body.classList.add("so-viewer"); render();
+        document.body.classList.add("so-viewer"); render(); loadNews(true);
         apiFetch("/lookups").then(function (l) { apiIdx = l.items || []; render(); }).catch(function () {});
       }).catch(function (e) { apiErr = e.message === "auth" ? "일반 비밀번호가 맞지 않습니다. 다시 입력해 주세요." : "조회 서버에 연결하지 못했습니다: " + e.message + " (Cloudflare에 새 worker.js를 배포했는지 확인하세요.)"; role = ""; roleSel = "viewer"; apiKey = ""; state = "init"; try { localStorage.removeItem("pod-role"); localStorage.removeItem("pod-team-key"); } catch (x) {} render(); });
       render(); return;
@@ -727,7 +786,7 @@
     document.body.classList.remove("so-viewer");
     if (!roleReady()) { render(); return; }
     Promise.all([apiFetch("/lookups"), apiFetch("/docs").catch(function (e) { if (e.message === "auth") throw e; throw new Error("조회 서버가 예전 버전입니다. Cloudflare에 새 worker.js를 붙여넣고 배포하세요."); })]).then(function (r) {
-      apiIdx = r[0].items || []; rows = r[1].docs || {}; apiErr = ""; state = "ok"; db = apiDb; isAdmin = true; adminCheck(); render(); var teB = document.getElementById("toggle-edit"); if (teB) teB.hidden = false;
+      apiIdx = r[0].items || []; rows = r[1].docs || {}; apiErr = ""; state = "ok"; db = apiDb; isAdmin = true; adminCheck(); render(); loadNews(true); var teB = document.getElementById("toggle-edit"); if (teB) teB.hidden = false;
     }).catch(function (e) { if (e.message !== "auth") { apiErr = "조회 서버에 연결하지 못했습니다: " + e.message; } state = "init"; render(); });
     render();
   }
@@ -739,7 +798,9 @@
       "delete": function () { return apiFetch("/doc?id=" + encodeURIComponent(id), { method: "DELETE" }); } };
   } }; } };
   function apiRefresh() {
-    if (!apiMode || !roleReady() || state !== "ok" || document.hidden || document.querySelector(".so-back")) return;
+    if (!apiMode || !roleReady() || state !== "ok" || document.hidden) return;
+    loadNews();
+    if (document.querySelector(".so-back")) return;
     if (role === "viewer") { apiFetch("/lookups").then(function (l) { apiIdx = l.items || []; render(); }).catch(function () {}); return; }
     var a = document.activeElement; if (a && box && box.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
     Promise.all([apiFetch("/lookups"), apiFetch("/docs")]).then(function (r) { apiIdx = r[0].items || []; rows = r[1].docs || {}; render(); }).catch(function () {});
@@ -911,10 +972,10 @@
   /* 잠금 기록: 엑셀로 올린 히스토리는 올린 사람만 수정·삭제 (다른 사람 화면에서는 버튼이 없음) */
   function canTouch(n) { return !n.lock || (apiMode ? isAdmin : !!(me && n.by === me)); }
   var pfvId = null, pfvTab = "hist", pfvEdit = null;
-  function pfView(id) {
+  function pfView(id, tab0) {
     pfvAcctOpen = -1;
     var r = rows[id]; if (!r) return;
-    pfvId = id; pfvTab = "info"; pfvEdit = null;
+    pfvId = id; pfvTab = tab0 || (newsUnseen(id) ? "news" : "info"); pfvEdit = null;
     var back = document.createElement("div"); back.className = "so-back"; back.setAttribute("data-pfv", "1");
     document.body.appendChild(back); pfvRender();
     back.addEventListener("click", pfvClick);
@@ -926,15 +987,20 @@
     var area = SUB[r.area] ? SUB[r.area].name : "", notes = (r.notes || []).slice().sort(function (a, b) { return String(b.date || "0").localeCompare(String(a.date || "0")); });
     if (viewer()) {
       back.innerHTML = '<div class="so-form pfv" role="dialog" aria-modal="true" aria-label="' + esc(r.name) + '"><div class="pfv-h"><h3>' + esc(r.name) + '</h3><span class="so-sc go">보유 기업</span><span class="sp"></span><button class="so-x2" data-pfv-close aria-label="닫기">×</button></div>' +
-        priceHtml(r.name) + '<dl class="co-facts pfv-pub"><div><dt>회사명</dt><dd>' + esc(r.name) + '</dd></div><div><dt>분야</dt><dd>' + esc(area || "—") + '</dd></div><div><dt>국가</dt><dd>' + esc(r.country || "—") + "</dd></div></dl></div>";
+        priceHtml(r.name) + '<dl class="co-facts pfv-pub"><div><dt>회사명</dt><dd>' + esc(r.name) + '</dd></div><div><dt>분야</dt><dd>' + esc(area || "—") + '</dd></div><div><dt>국가</dt><dd>' + esc(r.country || "—") + "</dd></div></dl>" +
+        (newsOk ? '<div class="co-sec"><h5>소식' + (newsUnseen(pfvId) ? '<span class="nw-tdot" aria-label="안 읽은 소식 있음"></span>' : "") + "</h5>" + newsTabHtml(pfvId) + "</div>" : "") + "</div>";
+      newsMarkSeen(pfvId);
       return;
     }
-    var tabs = [["info", "기본 정보"], ["hist", "투자 내역"], ["notes", "히스토리" + (notes.length ? " " + notes.length : "")]];
+    var tabs = [["info", "기본 정보"]].concat(newsOk ? [["news", "소식"]] : [], [["hist", "투자 내역"], ["notes", "히스토리" + (notes.length ? " " + notes.length : "")]]);
+    if (pfvTab === "news" && !newsOk) pfvTab = "info";
+    var nUn = newsUnseen(pfvId);
     var h = '<div class="so-form pfv" role="dialog" aria-modal="true" aria-label="' + esc(r.name) + '"><div class="pfv-h"><h3>' + esc(r.name) + '</h3><span class="so-sc go">보유 기업</span>' + ([r.country, area].filter(Boolean).length ? '<span class="so-sc">' + esc([r.country, area].filter(Boolean).join(" · ")) + "</span>" : "") + '<span class="sp"></span><button class="so-mini" data-pfv-co>기업 정보 조회</button><button class="so-x2" data-pfv-close aria-label="닫기">×</button></div>';
     h += pfvEdit === "summary" ? '<div class="pfv-ed"><input data-pfv-sum value="' + esc(r.summary || "") + '" placeholder="한 줄 요약"><button class="so-mini pri" data-pfv-sum-save>저장</button><button class="so-mini" data-pfv-cancel>취소</button></div>'
       : (r.summary ? '<p class="pfv-sum">' + esc(r.summary) + ' <button class="so-pen" data-pfv-sum-edit aria-label="요약 수정">✎</button></p>' : "");
-    h += '<div class="pfv-tabs">' + tabs.map(function (t) { return '<button data-pfv-tab="' + t[0] + '" class="' + (pfvTab === t[0] ? "on" : "") + '">' + esc(t[1]) + "</button>"; }).join("") + "</div>";
-    if (pfvTab === "info") {
+    h += '<div class="pfv-tabs">' + tabs.map(function (t) { return '<button data-pfv-tab="' + t[0] + '" class="' + (pfvTab === t[0] ? "on" : "") + '">' + esc(t[1]) + (t[0] === "news" && nUn && pfvTab !== "news" ? '<span class="nw-tdot" aria-label="안 읽은 소식 있음"></span>' : "") + "</button>"; }).join("") + "</div>";
+    if (pfvTab === "news") { h += newsTabHtml(pfvId); newsMarkSeen(pfvId); }
+    else if (pfvTab === "info") {
       var areaOpts = '<option value="">선택</option>' + AREAS.map(function (a) { return '<optgroup label="' + esc(a.name) + '">' + a.subs.map(function (x) { return '<option value="' + x[0] + '"' + (r.area === x[0] ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join("") + "</optgroup>"; }).join("");
       h += priceHtml(r.name) + '<label>회사명<input data-pfi="name" value="' + esc(r.name) + '"></label><label>분야<select data-pfi="area">' + areaOpts + '</select></label><label>국가<select data-pfi="country"><option value="">선택</option>' + COUNTRIES.map(function (c) { return "<option" + (r.country === c ? " selected" : "") + ">" + c + "</option>"; }).join("") + '</select></label><div class="pc-wrap"><span class="pc-h">컨택포인트</span><table class="pc-tb"><thead><tr><th>이름</th><th>직책</th><th>연락처</th><th>이메일</th><th></th></tr></thead><tbody>' + (function () { var cs = pcList(r).slice(); while (cs.length < 3) cs.push(null); return cs.map(pcRow).join(""); })() + '</tbody></table><button class="so-mini" data-pc-add>+ 줄 추가</button></div><label>메모<textarea data-pfi="memo">' + esc(r.memo || "") + '</textarea></label><div class="acts"><span>' + ((r.notes || []).length ? '<button class="so-btn ghost del off" data-pfv-del title="히스토리가 있어 삭제할 수 없습니다">삭제 불가 · 히스토리 ' + r.notes.length + '건</button>' : '<button class="so-btn ghost del" data-pfv-del>삭제</button>') + '</span><span><button class="so-btn" data-pfv-info-save>저장</button></span></div>';
     } else if (pfvTab === "hist") {
@@ -959,6 +1025,14 @@
   function pfvClick(e) {
     var back = e.currentTarget, r = rows[pfvId], t;
     if (e.target === back || e.target.closest("[data-pfv-close]")) { back.remove(); pfvAcctOpen = -1; return; }
+    if ((t = e.target.closest("[data-nws-adj]"))) {
+      if (t.disabled) return; t.disabled = true;
+      fetch(API + "/news/adjust", { method: "POST", headers: newsHead(), body: JSON.stringify({ id: t.getAttribute("data-nws-adj"), delta: +t.getAttribute("data-d") }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
+        .then(function (j) { var was = news.length; news = j.items || []; flash(news.length < was ? "중요도를 낮춰 목록에서 뺐습니다 (3점)" : "중요도를 바꿨습니다"); pfvRender(); render(); })
+        .catch(function (er) { t.disabled = false; flash("바꾸지 못했습니다: " + er.message); });
+      return;
+    }
     if ((t = e.target.closest("[data-pfv-acct]"))) { var ai = +t.getAttribute("data-pfv-acct"); pfvAcctOpen = pfvAcctOpen === ai ? -1 : ai; pfvRender(); return; }
     if (!r) return;
     if ((t = e.target.closest("[data-pfv-tab]"))) { pfvTab = t.getAttribute("data-pfv-tab"); pfvEdit = null; pfvRender(); return; }
@@ -1477,6 +1551,20 @@
       var sid = t.getAttribute("data-so-s2d"), x = rows[sid]; if (!x) return;
       write(null, { kind: "deal", name: x.company || x.title, status: "interest", area: x.area || "", country: x.country || "", stage: x.stage || "", link: x.fit || "", source: "시그널 · " + (x.title || x.company || "") + (x.date ? " (" + x.date + ")" : ""), memo: [x.summary, x.url].filter(Boolean).join("\n") });
       var o2 = stripLocal(x); o2.status = "promoted"; write(sid, o2); flash("후보로 올렸습니다"); return;
+    }
+    if (e.target.closest("[data-nws-all]")) { newsAll = !newsAll; render(); return; }
+    if ((t = e.target.closest("[data-nws-run]"))) {
+      if (t.disabled) return; t.disabled = true; t.textContent = "수집 중…";
+      fetch(API + "/news/run", { method: "POST", headers: newsHead() }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
+        .then(function (j) { news = j.items || []; newsOk = true; flash("확인한 회사: " + (j.checked || []).join(", ") + " · 새 소식 " + (j.added || 0) + "건, 같은 소식 합침 " + (j.merged || 0) + "건"); render(); })
+        .catch(function (er) { flash("수집하지 못했습니다: " + er.message); render(); });
+      return;
+    }
+    if ((t = e.target.closest("[data-nws-open]"))) {
+      var nco = t.getAttribute("data-nws-open");
+      if (rows[nco] && rows[nco].kind === "pf") pfView(nco, "news");
+      else { var nn = news.filter(function (x) { return x.id === t.getAttribute("data-nws-id"); })[0]; if (nn) { nSeen[nn.id] = Date.now(); newsSeenSave(); render(); if (/^https:\/\//.test(nn.url)) window.open(nn.url, "_blank", "noopener"); } }
+      return;
     }
     if ((t = e.target.closest("[data-so-new]"))) { form(t.getAttribute("data-so-new"), null, t.getAttribute("data-so-area") ? { area: t.getAttribute("data-so-area") } : null); return; }
     if ((t = e.target.closest("[data-so-open]"))) { var oid = t.getAttribute("data-so-open"); if (rows[oid] && rows[oid].kind === "pf") pfView(oid); else form(null, oid); }
