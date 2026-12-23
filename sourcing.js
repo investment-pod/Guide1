@@ -191,6 +191,7 @@
     ".so-memo{display:grid;gap:4px;font-size:var(--fs-sm);font-weight:600;margin-top:8px}.so-memo textarea,.so-netadd input,.so-netadd select{font:inherit;font-size:var(--fs-md);font-weight:400;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--bg,#fff);color:var(--ink);box-sizing:border-box}.so-memo textarea{min-height:64px;width:100%}",
     ".so-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.so-small{font-size:var(--fs-xs);color:var(--muted);margin:8px 0 0;line-height:1.55}",
     ".so-netadd{display:grid;grid-template-columns:120px 1fr 1.4fr auto;gap:6px;margin:8px 0 12px}.so-relg h5{margin:10px 0 4px;font-size:var(--fs-sm)}.so-nrow{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px dashed var(--line);padding:6px 0;font-size:var(--fs-sm)}",
+    ".so-foot{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}.so-foot .so-sc{display:inline-flex;align-items:center;padding:0 16px;font-size:inherit;font-weight:600;vertical-align:0}.so-foot-t{flex:1 1 100%;color:var(--muted)}",
     ".so-mini{font:inherit;font-size:var(--fs-xs);border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);border-radius:6px;padding:2px 8px;cursor:pointer;text-decoration:none;white-space:nowrap}.so-mini.pri{border-color:var(--accent);color:var(--accent)}",
     ".so-hub{background:var(--accent-soft);border-radius:8px;padding:8px 10px;margin-bottom:12px;font-size:var(--fs-sm)}.so-hub .so-chip{cursor:default;margin-top:4px}",
     ".so-sigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.so-sig{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:var(--fs-md)}.so-sigh b{display:block;font-size:var(--fs-base)}.so-sigh .m{font-size:var(--fs-xs)}.so-sig p{margin:6px 0 0;line-height:1.55}.so-fit{color:var(--accent)}",
@@ -223,8 +224,8 @@
     h += '<div class="so-tabs">' + TABS.map(function (t) { return '<button data-so-tab="' + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + "</button>"; }).join("") + "</div>";
     var teBtn = document.getElementById("toggle-edit"), ep = teBtn && !teBtn.hidden ? '<button class="so-mini so-ep" data-edit-proxy aria-pressed="' + (teBtn.getAttribute("aria-pressed") === "true") + '">' + esc(teBtn.textContent || "편집") + "</button> " : "";
     var foot = apiMode ? (role === "viewer"
-        ? '<p class="so-small" style="margin-top:16px"><span class="so-sc">일반 보기</span> 제한된 정보만 보입니다 (투자 내역·히스토리·연락처·팀 기록은 관리자 전용). <button class="so-mini" data-role-switch>관리자로 로그인</button></p>'
-        : '<p class="so-small" style="margin-top:16px">' + ep + '<span class="so-sc go">관리자</span> <button class="so-mini" data-role-switch>로그아웃</button></p>')
+        ? '<p class="so-small so-foot" style="margin-top:16px"><span class="so-sc">일반</span><button class="so-mini" data-role-switch>관리자로 로그인</button><span class="so-foot-t">제한된 정보만 보입니다 (투자 내역·히스토리·연락처·팀 기록은 관리자 전용).</span></p>'
+        : '<p class="so-small so-foot" style="margin-top:16px">' + ep + '<span class="so-sc go">관리자</span><button class="so-mini" data-role-switch>로그아웃</button></p>')
       : ep ? '<p class="so-small so-epf" style="margin-top:16px">' + ep + "</p>" : "";
     if (topNote) h = '<div class="so-note" style="margin-bottom:10px">' + esc(topNote) + ' <button class="so-mini" data-topnote-x>닫기</button></div>' + h;
     if (tab === "co" || tab === "nw") { LK = tab; box.innerHTML = h + renderCo() + foot; return; }
