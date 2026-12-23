@@ -602,30 +602,30 @@ body.v-src #search-box { display: none; }
 </div>
 
 
-<script src="data-a.js?v=202612231645"></script>
-<script src="data-b.js?v=202612231645"></script>
-<script src="data-c.js?v=202612231645"></script>
-<script src="data-d.js?v=202612231645"></script>
-<script src="data-e.js?v=202612231645"></script>
-<script src="data-f.js?v=202612231645"></script>
-<script src="data-g.js?v=202612231645"></script>
-<script src="data-h.js?v=202612231645"></script>
-<script src="data-i.js?v=202612231645"></script>
-<script src="data-j.js?v=202612231645"></script>
-<script src="data-k.js?v=202612231645"></script>
-<script src="data-l.js?v=202612231645"></script>
-<script src="data-m.js?v=202612231645"></script>
-<script src="data-n.js?v=202612231645"></script>
-<script src="data-cb.js?v=202612231645"></script>
-<script src="data-gloss.js?v=202612231645"></script>
-<script src="jszip.min.js?v=202612231645" defer></script>
-<script src="rec-xlsx.js?v=202612231645" defer></script>
-<script src="calc-help.js?v=202612231645" defer></script>
-<script src="calc.js?v=202612231645" defer></script>
-<script src="nw-sample.js?v=202612231645" defer></script>
-<script src="sourcing.js?v=202612231645" defer></script>
-<script src="templates.js?v=202612231645" defer></script>
-<script>window.SITE_VER="202612231645";</script>
+<script src="data-a.js?v=202612231650"></script>
+<script src="data-b.js?v=202612231650"></script>
+<script src="data-c.js?v=202612231650"></script>
+<script src="data-d.js?v=202612231650"></script>
+<script src="data-e.js?v=202612231650"></script>
+<script src="data-f.js?v=202612231650"></script>
+<script src="data-g.js?v=202612231650"></script>
+<script src="data-h.js?v=202612231650"></script>
+<script src="data-i.js?v=202612231650"></script>
+<script src="data-j.js?v=202612231650"></script>
+<script src="data-k.js?v=202612231650"></script>
+<script src="data-l.js?v=202612231650"></script>
+<script src="data-m.js?v=202612231650"></script>
+<script src="data-n.js?v=202612231650"></script>
+<script src="data-cb.js?v=202612231650"></script>
+<script src="data-gloss.js?v=202612231650"></script>
+<script src="jszip.min.js?v=202612231650" defer></script>
+<script src="rec-xlsx.js?v=202612231650" defer></script>
+<script src="calc-help.js?v=202612231650" defer></script>
+<script src="calc.js?v=202612231650" defer></script>
+<script src="nw-sample.js?v=202612231650" defer></script>
+<script src="sourcing.js?v=202612231650" defer></script>
+<script src="templates.js?v=202612231650" defer></script>
+<script>window.SITE_VER="202612231650";</script>
 <script>
 /* 새 버전 자동 반영: GitHub 사이트에서 version.txt가 바뀌면 새 주소로 다시 열어 예전 화면(캐시)을 건너뜀 */
 (function () {
@@ -640,12 +640,12 @@ body.v-src #search-box { display: none; }
   chk(); document.addEventListener("visibilitychange", function () { if (!document.hidden) chk(); });
 })();
 </script>
-<script src="snapshot.js?v=202612231645"></script>
-<script src="config.js?v=202612231645"></script>
-<script src="tpl-data.js?v=202612231645"></script>
-<script src="tpl-cb.js?v=202612231645"></script>
-<script src="docgen.js?v=202612231645"></script>
-<script src="docx.js?v=202612231645" defer></script>
+<script src="snapshot.js?v=202612231650"></script>
+<script src="config.js?v=202612231650"></script>
+<script src="tpl-data.js?v=202612231650"></script>
+<script src="tpl-cb.js?v=202612231650"></script>
+<script src="docgen.js?v=202612231650"></script>
+<script src="docx.js?v=202612231650" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
@@ -1835,6 +1835,7 @@ body.v-src #search-box { display: none; }
   });
   new MutationObserver(function (muts) {
     muts.forEach(function (mu) {
+      mu.addedNodes.forEach(function (n) { if (n.nodeType === 1 && (n.classList.contains("so-back") || n.classList.contains("cx-back"))) setTimeout(function () { n.classList.add("dm-shown"); }, 260); });
       mu.addedNodes.forEach(function (n) { if (n.nodeType === 1 && n.classList.contains("so-back")) { saveY(); history.pushState({ modal: 1, base: history.state }, "", location.hash || "#"); } });
       mu.removedNodes.forEach(function (n) { if (n.nodeType === 1 && n.classList.contains("so-back") && !popClosing && history.state && history.state.modal) { ignorePop = true; history.back(); } });
     });
@@ -2130,6 +2131,46 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .cx-rec button, .rec-bar button, .rec-imp, .rec-act button, .cx-foot button { border-radius: 999px !important; border: 1px solid var(--line) !important; background: var(--sheet) !important; color: var(--ink) !important; box-shadow: var(--sh-btn); }
 /* 5) 단계 번호·작은 강조: 파랑 대신 진한 색 */
 .pr-no { color: var(--ink) !important; }
+/* 7) 누름 동작 통일 (A안): 기본 네모 없애고 회색 알약·옅은 배경으로 */
+* { -webkit-tap-highlight-color: transparent; }
+:focus:not(:focus-visible) { outline: none !important; }
+button, a, [role="button"], label { -webkit-touch-callout: none; }
+/* 하단 메뉴: 선택 = 아이콘 뒤 옅은 회색 알약, 누르는 동안 = 조금 진한 알약 + 살짝 작아짐 */
+.tabbar button { gap: 2px !important; }
+.tabbar button svg { box-sizing: content-box; width: 23px !important; height: 23px !important; padding: 4px 15px; border-radius: 999px; transition: background-color .15s ease, transform .12s ease; }
+.tabbar button.on { color: var(--ink) !important; font-weight: 700 !important; }
+.tabbar button.on svg { background: #ededf0; }
+.tabbar button:active svg { background: #e2e2e6; transform: scale(.92); }
+.tabbar button:focus-visible { outline: none; } .tabbar button:focus-visible svg { outline: 2px solid var(--ink); outline-offset: 1px; }
+/* 알약·일반 버튼: 누르는 동안 살짝 작아지고 조금 어두워짐 */
+.so-btn, .so-mini, .so-sc[data-so-open], .so-chip, .dl button, .own, .cx-rec button, .rec-bar button, .rec-act button, .cx-foot button, .cx-rec .cx-helpall,
+.so-bar button, .rl-in button, [data-role-pick], [data-role-go], .pu-seg button, .pfv-meta .so-mini, .nwa, .so-add, .as-pills button, .nws-more, .fab-search {
+  transition: transform .12s ease, filter .12s ease, background-color .15s ease;
+}
+.so-btn:active, .so-mini:active, .so-chip:active, .dl button:active, .own:active, .cx-rec button:active, .rec-bar button:active, .rec-act button:active, .cx-foot button:active,
+.so-bar button:active, .rl-in button:active, [data-role-pick]:active, [data-role-go]:active, .pu-seg button:active, .nwa:active, .so-add:active, .as-pills button:active, .fab-search:active {
+  transform: scale(.97); filter: brightness(.94);
+}
+.fab-search:active { transform: scale(.94); }
+/* 목록 줄·카드·메뉴 항목: 누르는 동안 옅은 회색 바탕 */
+.nws-r, .gsheet-list a, #secnav a, .pfv-tabs button, .tbl-wrap tr, .so-cell, .nwi-oth a, .co-item, .so-li { transition: background-color .15s ease; }
+.nws-r:active, .gsheet-list a:active, #secnav a:active, .pfv-tabs button:not(.on):active { background-color: #f1f1f3 !important; }
+.nws-r { border-radius: 10px; }
+/* 아이콘 버튼(×, 종, 새로고침): 누르는 동안 옅은 동그라미 */
+.so-x2, .nws-rf, .cx-x, .gl-x, [data-sheet-close] { transition: background-color .15s ease, transform .12s ease; }
+.so-x2:active, .nws-rf:active, .cx-x:active, .gl-x:active, [data-sheet-close]:active { background-color: #e6e6ea !important; transform: scale(.94); }
+/* 누를 수 없는 버튼: 반투명 */
+button[disabled], button:disabled { opacity: .5 !important; cursor: default; transform: none !important; filter: none !important; }
+/* 팝업: 아래에서 올라오기 */
+@keyframes dmSheetUp { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes dmFade { from { opacity: 0; } to { opacity: 1; } }
+.so-back, .cx-back { animation: dmFade .18s ease; }
+.so-back:not(.dm-shown) > :first-child, .cx-back:not(.dm-shown) > :first-child { animation: dmSheetUp .22s cubic-bezier(.2,.8,.2,1); }
+.so-back.dm-shown, .cx-back.dm-shown { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .so-back, .cx-back, .so-back > :first-child, .cx-back > :first-child { animation: none !important; }
+  .tabbar button:active svg, .so-btn:active, .so-mini:active, .so-chip:active, .fab-search:active, .so-x2:active, .nws-rf:active, .cx-x:active, [data-role-go]:active { transform: none !important; }
+}
 /* 6) 앱(휴대폰) 글자 크기 조금 키우기: 상단 이름 · 투자 맵(주요 소식·분류) */
 @media (max-width: 760px) {
   .brand-row h1#t-title { font-size: 16.5px !important; }
