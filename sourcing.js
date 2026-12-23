@@ -59,7 +59,7 @@
   function newsHead() { return { "X-Team-Key": apiKey, "X-Admin-Key": adminKey, "Content-Type": "application/json" }; }
   function loadNews(force) {
     if (!apiMode || !roleReady()) return;
-    if (!force && Date.now() - newsAt < 5 * 60e3) return;
+    if (!force && Date.now() - newsAt < 2 * 60e3) return;
     newsAt = Date.now();
     fetch(API + "/news", { headers: newsHead() }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
       news = j.items || []; newsOk = true; newsErr = ""; newsRun0 = j.lastRun || null; render(); if (document.querySelector("[data-pfv]")) pfvRender();
@@ -71,15 +71,17 @@
       if (!newsErr) return "";
       return isAdmin ? '<section class="nws" aria-label="주요 소식"><div class="nws-h"><h4>주요 소식</h4></div><p class="nws-empty"><b style="color:#b42318">소식 서버에 연결하지 못했습니다 (' + esc(newsErr) + ').</b> Cloudflare에 새 worker.js를 붙여넣고 배포했는지 확인해 주세요. 배포 후 이 화면을 새로고침하면 됩니다.</p></section>' : "";
     }
-    var wk = Date.now() - 7 * 86400e3, items = newsAll ? news : news.filter(function (n) { return Date.parse(n.at) >= wk; });
-    var shown = newsAll ? items : items.slice(0, 5);
-    return '<section class="nws" aria-label="주요 소식"><div class="nws-h"><h4>주요 소식</h4><span class="m">' + (newsAll ? "최근 30일" : "최근 7일") + ' · 중요·참고 소식만</span><span class="sp"></span>' +
-      (isAdmin ? '<button class="so-mini" data-nws-run title="지금 보유 기업 몇 곳의 뉴스를 새로 확인합니다">지금 수집</button>' : "") +
-      (news.length > shown.length || newsAll ? '<button class="nws-more" data-nws-all>' + (newsAll ? "접기" : "전체 보기 ›") + "</button>" : "") + "</div>" +
-      (!newsRun0 && !news.length ? '<p class="nws-empty">아직 뉴스를 한 번도 수집하지 않았습니다. ' + (isAdmin ? "오른쪽 위 '지금 수집'을 4~5번 눌러 주세요 (한 번에 4개 회사씩 확인합니다)." : "관리자가 수집을 시작하면 보입니다.") + "</p>" : "") +
+    var wk = Date.now() - 7 * 86400e3, items = news.filter(function (n) { return Date.parse(n.at) >= wk; });
+    var shown = newsAll ? items : items.slice(0, 3);
+    return '<section class="nws" aria-label="주요 소식"><div class="nws-h"><h4>주요 소식</h4><span class="m">최근 7일</span><span class="sp"></span>' +
+      (items.length > 3 ? '<button class="nws-more" data-nws-all aria-expanded="' + newsAll + '">' + (newsAll ? "접기" : "더보기 (" + (items.length - 3) + "건)") + "</button>" : "") +
+      (isAdmin ? '<button class="nws-rf" data-nws-run aria-label="지금 뉴스 새로 수집" title="지금 뉴스 새로 수집"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>' : "") +
+"</div>" +
+      (!newsRun0 && !news.length ? '<p class="nws-empty">아직 뉴스를 한 번도 수집하지 않았습니다. ' + (isAdmin ? "오른쪽 위 새로고침(↻) 버튼을 4~5번 눌러 주세요 (한 번에 4개 회사씩 확인합니다)." : "관리자가 수집을 시작하면 보입니다.") + "</p>" : "") +
       (shown.length ? shown.map(function (n) {
         return '<button class="nws-r' + (nSeen[n.id] ? "" : " unseen") + '" data-nws-open="' + esc(n.co) + '" data-nws-id="' + esc(n.id) + '"><span class="nwb s' + n.score + '">' + nwLabel(n.score) + "</span><b>" + esc((rows[n.co] || {}).name || n.coName) + '</b><span class="nws-t">' + esc(n.title) + '</span><span class="nws-d">' + esc(nwWhen(n.at)) + "</span></button>";
-      }).join("") : '<p class="nws-empty">' + (newsAll ? "최근 30일" : "최근 7일") + "간 중요·참고 소식이 없습니다.</p>") + "</section>";
+      }).join("") : (newsRun0 || news.length ? '<p class="nws-empty">최근 7일간 중요·참고 소식이 없습니다.</p>' : "")) +
+"</section>";
   }
   function newsTabHtml(id) {
     var list = newsOf(id);
@@ -125,7 +127,7 @@
     ".pfv-sum{margin:6px 0 12px;font-size:var(--fs-md);color:var(--muted)}.pfv .m{color:var(--muted);font-size:var(--fs-sm)}.so-pen{border:0;background:none;cursor:pointer;color:var(--muted);font-size:var(--fs-md);padding:0 4px;border-radius:5px}.so-pen:hover{background:var(--accent-soft);color:var(--accent)}",
     ".rl{max-width:560px;margin:8px 0 4px}.rl-t{font-weight:700;font-size:var(--fs-lg);margin:0 0 12px;letter-spacing:-.02em}.rl-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.rl-b{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:92px;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.05)}.rl-b b{font-size:20px;letter-spacing:-.02em}.rl-b span{font-size:var(--fs-sm);color:var(--muted)}.rl-b.on{border-color:#111114;box-shadow:0 0 0 3px rgba(17,17,20,.08)}.rl-in{display:flex;flex-direction:column;gap:10px;margin-bottom:10px;max-width:420px}.rl-in .so-btn{width:100%;justify-content:center}.rl-in input{flex:1;min-width:0;width:100%;min-height:48px;padding:0 14px;box-sizing:border-box}.rl-in .so-btn{min-height:48px;padding:0 22px;font-size:var(--fs-base)}.rl-err{color:#b3261e;font-weight:600;margin:4px 0 8px}@media (max-width:760px){.rl{max-width:none}.rl-in{flex-direction:column;gap:10px}.rl-in input,.rl-in .so-btn{width:100%;min-height:52px}.rl-in .so-btn{justify-content:center;font-size:16px}.rl-pick{gap:8px}.rl-b{min-height:84px;padding:14px}}",
     "body.so-viewer .so-bar,body.so-viewer .so-add,body.so-viewer .pft,body.so-viewer .so-legend span:nth-child(2),body.so-viewer .ctl-edit,body.so-viewer [data-nm-reset],body.so-viewer .nw-ct,body.so-viewer .nw-log,body.so-viewer [data-co-del],body.so-viewer [data-co-deal],body.so-viewer [data-nw-del]{display:none!important}.pfv-pub{margin-top:12px}",
-    ".nws{background:var(--sheet,#fff);border:1px solid var(--line);border-radius:16px;padding:14px 16px 6px;margin:0 0 14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05)}.nws-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.nws-h h4{margin:0;font-size:var(--fs-md);font-weight:700}.nws-h .m{font-size:var(--fs-xs);color:var(--muted)}.nws-h .sp{flex:1}.nws-more{font:inherit;font-size:var(--fs-sm);font-weight:600;color:#2f66f6;background:none;border:0;cursor:pointer;padding:6px 0}",
+    ".nws{background:var(--sheet,#fff);border:1px solid var(--line);border-radius:16px;padding:14px 16px 6px;margin:0 0 14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05)}.nws-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.nws-h h4{margin:0;font-size:var(--fs-md);font-weight:700}.nws-h .m{font-size:var(--fs-xs);color:var(--muted)}.nws-h .sp{flex:1}.nws-rf{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;background:var(--sheet,#fff);color:var(--ink);cursor:pointer;padding:0}.nws-rf:hover{border-color:var(--ink)}.nws-rf.busy svg{animation:nwspin .9s linear infinite}@keyframes nwspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.nws-rf.busy svg{animation:none}}.nws-more{font:inherit;font-size:var(--fs-sm);font-weight:600;color:#2f66f6;background:none;border:0;cursor:pointer;padding:6px 0}",
     ".nws-r{display:grid;grid-template-columns:auto minmax(90px,150px) 1fr auto;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:var(--fs-sm);color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;cursor:pointer}.nws-r:first-of-type{border-top:0}.nws-r:hover .nws-t{text-decoration:underline}.nws-r b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nws-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nws-d{font-size:var(--fs-xs);color:var(--muted);white-space:nowrap}.nws-r.unseen .nws-t{font-weight:600}.nws-r.unseen .nws-d::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#d92d20;margin-right:6px;vertical-align:1px}.nws-empty{font-size:var(--fs-sm);color:var(--muted);padding:8px 0 10px;margin:0}",
     ".nwb{display:inline-block;font-size:var(--fs-xs);font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap;border:1px solid}.nwb.s5{color:#b42318;background:#fdecea;border-color:#f7c6c0}.nwb.s4{color:#c2540c;background:#fff3e8;border-color:#f6d2b4}",
     ".so-chip.pf.has-nw{position:relative;overflow:visible}.so-chip.has-nw .nm{display:block;overflow:hidden;text-overflow:ellipsis}.nw-dot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #fff}.nw-dot.s5{background:#d92d20}.nw-dot.s4{background:#f08a2c}.pfv-tabs .nw-tdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d92d20;margin-left:5px;vertical-align:2px}",
@@ -408,8 +410,8 @@
     var isApi = apiMode;
     var T = LKT[LK];
     var cos = (isApi ? apiList().filter(function (c) { return (c.kind || "co") === LK; }) : list(LK)).sort(function (a, b) { return String(b.requestedAt || "").localeCompare(String(a.requestedAt || "")); });
-    var h = '<div class="co-ask"><input data-co-name placeholder="' + T.ph + '"><input data-co-hint placeholder="' + T.hint + '"><button class="so-btn" data-co-req>조회 요청</button></div>' +
-      (isApi ? '<p class="so-small">조회 요청을 누르면 ' + T.intro + '를 보여줍니다(보통 30초~1분).' + (apiErr ? ' <b style="color:#b3261e">' + esc(apiErr) + "</b>" : "") + "</p>" :
+    var h = '<div class="co-ask nw-ask"><input data-co-name placeholder="' + T.ph + '"><input data-co-hint placeholder="' + T.hint + '"><button class="so-btn" data-co-req>조회</button></div>' +
+      (isApi ? '<p class="so-small">‘조회’를 누르면 ' + T.intro + '를 보여줍니다(보통 30초~1분).' + (apiErr ? ' <b style="color:#b3261e">' + esc(apiErr) + "</b>" : "") + "</p>" :
       '<p class="so-small">' + T.intro + '가 표시됩니다.</p>');
     var SMP = window.GUIDE && GUIDE.nwSample;
     if (LK === "nw" && !isApi && SMP && !cos.some(function (c) { return pkey(c.name) === pkey(SMP.name); }))
@@ -1558,7 +1560,7 @@
     }
     if (e.target.closest("[data-nws-all]")) { newsAll = !newsAll; render(); return; }
     if ((t = e.target.closest("[data-nws-run]"))) {
-      if (t.disabled) return; t.disabled = true; t.textContent = "수집 중…";
+      if (t.disabled) return; t.disabled = true; t.classList.add("busy"); t.setAttribute("aria-label", "수집 중");
       fetch(API + "/news/run", { method: "POST", headers: newsHead() }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
         .then(function (j) { news = j.items || []; newsOk = true; newsErr = ""; newsRun0 = j.lastRun || newsRun0; flash("확인한 회사: " + (j.checked || []).join(", ") + " · 새 소식 " + (j.added || 0) + "건, 같은 소식 합침 " + (j.merged || 0) + "건"); render(); })
         .catch(function (er) { flash("수집하지 못했습니다: " + er.message); render(); });
