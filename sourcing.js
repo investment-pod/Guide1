@@ -62,7 +62,7 @@
     if (!force && Date.now() - newsAt < 2 * 60e3) return;
     newsAt = Date.now();
     fetch(API + "/news", { headers: newsHead() }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
-      news = j.items || []; newsOk = true; newsErr = ""; newsRun0 = j.lastRun || null; render(); if (document.querySelector("[data-pfv]")) pfvRender();
+      news = j.items || []; newsOk = true; newsErr = ""; newsRun0 = j.lastRun || null; render(); if (document.querySelector("[data-pfv]")) pfvRender(); pushOpenPending();
     }).catch(function (e) { newsOk = false; newsErr = String(e && e.message || e); render(); });
   }
   function newsCardHtml() {
@@ -75,13 +75,98 @@
     var shown = newsAll ? items : items.slice(0, 3);
     return '<section class="nws" aria-label="주요 소식"><div class="nws-h"><h4>주요 소식</h4><span class="m">최근 7일</span><span class="sp"></span>' +
       (items.length > 3 ? '<button class="nws-more" data-nws-all aria-expanded="' + newsAll + '">' + (newsAll ? "접기" : "더보기 (" + (items.length - 3) + "건)") + "</button>" : "") +
+      (isAdmin && apiMode ? '<button class="nws-rf ' + (pushOn() ? "on" : "off") + '" data-push-open aria-label="소식 알림 설정" title="소식 알림 설정"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>' + (pushOn() ? '<i class="bd"></i>' : "") + "</button>" : "") +
       (isAdmin ? '<button class="nws-rf" data-nws-run aria-label="지금 뉴스 새로 수집" title="지금 뉴스 새로 수집"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>' : "") +
 "</div>" +
+      (pushAskShow() ? '<div class="nws-ask"><span>중요 소식이 생기면 이 휴대폰으로 알림을 받으시겠어요?</span><button class="so-mini pri" data-push-on="both">알림 켜기</button><button class="so-mini" data-push-later>나중에</button></div>' : "") +
       (!newsRun0 && !news.length ? '<p class="nws-empty">아직 뉴스를 한 번도 수집하지 않았습니다. ' + (isAdmin ? "오른쪽 위 새로고침(↻) 버튼을 4~5번 눌러 주세요 (한 번에 4개 회사씩 확인합니다)." : "관리자가 수집을 시작하면 보입니다.") + "</p>" : "") +
       (shown.length ? shown.map(function (n) {
         return '<button class="nws-r' + (nSeen[n.id] ? "" : " unseen") + '" data-nws-open="' + esc(n.co) + '" data-nws-id="' + esc(n.id) + '"><span class="nwb s' + n.score + '">' + nwLabel(n.score) + "</span><b>" + esc((rows[n.co] || {}).name || n.coName) + '</b><span class="nws-t">' + esc(n.title) + '</span><span class="nws-d">' + esc(nwWhen(n.at)) + "</span></button>";
       }).join("") : (newsRun0 || news.length ? '<p class="nws-empty">최근 7일간 중요·참고 소식이 없습니다.</p>' : "")) +
 "</section>";
+  }
+  /* ---------- 휴대폰 알림 (2단계, 관리자 기기만) ---------- */
+  var pushSt = {}; try { pushSt = JSON.parse(localStorage.getItem("pod-push") || "{}") || {}; } catch (e) { pushSt = {}; }
+  function pushSave() { try { localStorage.setItem("pod-push", JSON.stringify(pushSt)); } catch (e) {} }
+  function pushOk() { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+  function pushIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+  function pushOn() { return !!(pushSt.ep && pushSt.mode && pushSt.mode !== "off" && pushOk() && Notification.permission === "granted"); }
+  function pushAskShow() { return apiMode && isAdmin && pushOk() && Notification.permission === "default" && !pushOn() && !pushSt.later; }
+  function b64ToBytes(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var r = atob(s), o = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) o[i] = r.charCodeAt(i); return o; }
+  function pushApi(path, body) {
+    return fetch(API + path, { method: body ? "POST" : "GET", headers: newsHead(), body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("오류 " + r.status)); return j; }); });
+  }
+  function pushReg() { return navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; }); }
+  function pushEnable(mode) {
+    if (!pushOk()) { flash(pushIOS() ? "아이폰은 Safari에서 '홈 화면에 추가'로 설치한 딜메이트 앱에서만 알림을 켤 수 있습니다 (iOS 16.4 이상)." : "이 브라우저는 알림을 지원하지 않습니다. 크롬이나 홈 화면 앱에서 열어 주세요."); return Promise.resolve(false); }
+    return Notification.requestPermission().then(function (perm) {
+      if (perm !== "granted") { flash("알림이 차단되어 있습니다. 휴대폰 설정 → 앱(또는 브라우저) → 알림에서 딜메이트 알림을 허용해 주세요."); return false; }
+      return Promise.all([pushReg(), pushApi("/push/key")]).then(function (r) {
+        var reg = r[0], key = r[1].key;
+        return reg.pushManager.getSubscription().then(function (old) {
+          if (old && pushSt.key && pushSt.key !== key) return old.unsubscribe().then(function () { return null; });
+          return old;
+        }).then(function (old) { return old || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key) }); })
+          .then(function (sub) {
+            var js = sub.toJSON();
+            return pushApi("/push/subscribe", { sub: js, mode: mode, ua: navigator.userAgent }).then(function () {
+              pushSt = { ep: js.endpoint, mode: mode, key: key }; pushSave(); flash(mode === "digest" ? "알림을 켰습니다 · 아침 요약만 받습니다" : "알림을 켰습니다 · 중요 소식은 바로, 참고 소식은 아침 8:30에 받습니다"); return true;
+            });
+          });
+      });
+    }).catch(function (e) { flash("알림을 켜지 못했습니다: " + e.message); return false; });
+  }
+  function pushDisable(quiet) {
+    var ep = pushSt.ep; pushSt = { mode: "off", later: true }; pushSave();
+    var p1 = ep ? pushApi("/push/unsubscribe", { endpoint: ep }).catch(function () {}) : Promise.resolve();
+    var p2 = pushOk() ? navigator.serviceWorker.getRegistration().then(function (reg) { return reg && reg.pushManager.getSubscription(); }).then(function (s) { return s && s.unsubscribe(); }).catch(function () {}) : Promise.resolve();
+    return Promise.all([p1, p2]).then(function () { if (!quiet) flash("이 기기의 알림을 껐습니다"); });
+  }
+  function pushSheet() {
+    var old = document.querySelector("[data-push-sheet]"); if (old) old.remove();
+    var back = document.createElement("div"); back.className = "so-back"; back.setAttribute("data-push-sheet", "1");
+    var cur = pushOn() ? pushSt.mode : "off", perm = pushOk() ? Notification.permission : "unsupported";
+    var st = !pushOk() ? (pushIOS() ? "이 화면에서는 알림을 켤 수 없습니다. 아이폰은 Safari에서 공유 → '홈 화면에 추가'로 설치한 딜메이트 앱에서 켜 주세요 (iOS 16.4 이상)." : "이 브라우저는 알림을 지원하지 않습니다. 크롬 또는 홈 화면 앱에서 열어 주세요.")
+      : perm === "denied" ? "알림이 차단되어 있습니다. 휴대폰 설정 → 앱(또는 브라우저) → 알림에서 허용한 뒤 다시 켜 주세요."
+      : pushOn() ? "<b>이 기기에서 알림을 받고 있습니다.</b>" : "이 기기는 알림이 꺼져 있습니다.";
+    var opt = function (v, t) { return '<button type="button" role="radio" aria-checked="' + (cur === v) + '" data-push-mode="' + v + '">' + t + "</button>"; };
+    back.innerHTML = '<div class="so-form" role="dialog" aria-modal="true" aria-label="소식 알림 설정"><div class="pfv-h"><h3>소식 알림 설정</h3><span class="sp"></span><button class="so-x2" data-push-close aria-label="닫기">×</button></div>' +
+      '<p class="pu-st">' + st + '</p><div class="pu-seg" role="radiogroup" aria-label="알림 방식">' + opt("both", "즉시+요약") + opt("digest", "아침 요약만") + opt("off", "끄기") + "</div>" +
+      '<ul class="pu-rules"><li>중요(5점): 아침 8시~밤 10시에는 바로 알림</li><li>참고(4점): 매일 아침 8:30에 한 번 모아서 알림</li><li>회사별 하루 1번, 하루 최대 3번까지만 보냅니다</li><li>밤 10시~아침 8시 소식은 다음 날 아침 요약에 모읍니다</li><li>관리자로 로그인한 기기만 받습니다 (로그아웃하면 꺼짐)</li></ul>' +
+      '<div class="acts"><span></span><span>' + (pushOn() ? '<button class="so-btn ghost" data-push-test>테스트 알림 보내기</button>' : "") + '<button class="so-btn" data-push-close>닫기</button></span></div></div>';
+    document.body.appendChild(back);
+    back.addEventListener("click", function (e) {
+      var t;
+      if (e.target === back || e.target.closest("[data-push-close]")) { back.remove(); return; }
+      if ((t = e.target.closest("[data-push-mode]"))) {
+        var m = t.getAttribute("data-push-mode"); if (m === cur) return;
+        back.querySelectorAll("[data-push-mode]").forEach(function (b) { b.disabled = true; });
+        (m === "off" ? pushDisable() : pushEnable(m)).then(function () { render(); if (document.body.contains(back)) pushSheet(); });
+        return;
+      }
+      if ((t = e.target.closest("[data-push-test]"))) {
+        t.disabled = true; pushApi("/push/test", { endpoint: pushSt.ep }).then(function () { flash("테스트 알림을 보냈습니다. 몇 초 안에 도착합니다."); t.disabled = false; })
+          .catch(function (er) { flash(er.message); t.disabled = false; if (/만료/.test(er.message)) { pushSt = {}; pushSave(); render(); } });
+      }
+    });
+    back.addEventListener("keydown", function (e) { if (e.key === "Escape") back.remove(); });
+  }
+  /* 알림을 누르면 해당 기업 팝업의 '소식' 탭 열기 */
+  var pushOpenCo = null;
+  try { pushOpenCo = new URLSearchParams(location.search).get("news"); } catch (e) {}
+  function pushOpenPending() {
+    if (!pushOpenCo || state !== "ok") return;
+    var co = pushOpenCo; pushOpenCo = null;
+    try { var u = new URL(location.href); u.searchParams.delete("news"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+    if (rows[co] && rows[co].kind === "pf") { if (tab !== "map") switchTab("map"); setTimeout(function () { pfView(co, "news"); }, 50); }
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.addEventListener("message", function (e) {
+      var d = e.data || {}; if (d.type !== "open-news") return;
+      try { pushOpenCo = new URL(d.url).searchParams.get("news"); } catch (x) { pushOpenCo = null; }
+      loadNews(true); pushOpenPending();
+    });
   }
   function newsTabHtml(id) {
     var list = newsOf(id);
@@ -127,12 +212,14 @@
     ".pfv-sum{margin:6px 0 12px;font-size:var(--fs-md);color:var(--muted)}.pfv .m{color:var(--muted);font-size:var(--fs-sm)}.so-pen{border:0;background:none;cursor:pointer;color:var(--muted);font-size:var(--fs-md);padding:0 4px;border-radius:5px}.so-pen:hover{background:var(--accent-soft);color:var(--accent)}",
     ".rl{max-width:560px;margin:8px 0 4px}.rl-t{font-weight:700;font-size:var(--fs-lg);margin:0 0 12px;letter-spacing:-.02em}.rl-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.rl-b{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:92px;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.05)}.rl-b b{font-size:20px;letter-spacing:-.02em}.rl-b span{font-size:var(--fs-sm);color:var(--muted)}.rl-b.on{border-color:#111114;box-shadow:0 0 0 3px rgba(17,17,20,.08)}.rl-in{display:flex;flex-direction:column;gap:10px;margin-bottom:10px;max-width:420px}.rl-in .so-btn{width:100%;justify-content:center}.rl-in input{flex:1;min-width:0;width:100%;min-height:48px;padding:0 14px;box-sizing:border-box}.rl-in .so-btn{min-height:48px;padding:0 22px;font-size:var(--fs-base)}.rl-err{color:#b3261e;font-weight:600;margin:4px 0 8px}@media (max-width:760px){.rl{max-width:none}.rl-in{flex-direction:column;gap:10px}.rl-in input,.rl-in .so-btn{width:100%;min-height:52px}.rl-in .so-btn{justify-content:center;font-size:16px}.rl-pick{gap:8px}.rl-b{min-height:84px;padding:14px}}",
     "body.so-viewer .so-bar,body.so-viewer .so-add,body.so-viewer .pft,body.so-viewer .so-legend span:nth-child(2),body.so-viewer .ctl-edit,body.so-viewer [data-nm-reset],body.so-viewer .nw-ct,body.so-viewer .nw-log,body.so-viewer [data-co-del],body.so-viewer [data-co-deal],body.so-viewer [data-nw-del]{display:none!important}.pfv-pub{margin-top:12px}",
-    ".nws{background:var(--sheet,#fff);border:1px solid var(--line);border-radius:16px;padding:14px 16px 6px;margin:0 0 14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05)}.nws-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.nws-h h4{margin:0;font-size:var(--fs-md);font-weight:700}.nws-h .m{font-size:var(--fs-xs);color:var(--muted)}.nws-h .sp{flex:1}.nws-rf{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;background:var(--sheet,#fff);color:var(--ink);cursor:pointer;padding:0}.nws-rf:hover{border-color:var(--ink)}.nws-rf.busy svg{animation:nwspin .9s linear infinite}@keyframes nwspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.nws-rf.busy svg{animation:none}}.nws-more{font:inherit;font-size:var(--fs-sm);font-weight:600;color:#2f66f6;background:none;border:0;cursor:pointer;padding:6px 0}",
-    ".nws-r{display:grid;grid-template-columns:auto minmax(90px,150px) 1fr auto;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:var(--fs-sm);color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;cursor:pointer}.nws-r:first-of-type{border-top:0}.nws-r:hover .nws-t{text-decoration:underline}.nws-r b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nws-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nws-d{font-size:var(--fs-xs);color:var(--muted);white-space:nowrap}.nws-r.unseen .nws-t{font-weight:600}.nws-r.unseen .nws-d::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#d92d20;margin-right:6px;vertical-align:1px}.nws-empty{font-size:var(--fs-sm);color:var(--muted);padding:8px 0 10px;margin:0}",
+    ".nws{background:var(--sheet,#fff);border:1px solid var(--line);border-radius:16px;padding:14px 16px 6px;margin:0 0 14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05)}.nws-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.nws-h h4{margin:0;font-size:var(--fs-md);font-weight:700}.nws-h .m{font-size:var(--fs-xs);color:var(--muted)}.nws-h .sp{flex:1}.nws-rf{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:0!important;border-radius:8px;background:transparent!important;box-shadow:none!important;color:var(--ink);cursor:pointer;padding:0}.nws-rf:hover{background:var(--accent-soft)!important}.nws-rf.off{color:var(--muted)}.nws-rf.on{color:var(--ink)}.nws-rf .bd{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#ea6a12;box-shadow:0 0 0 2px var(--sheet,#fff)}.nws-rf{position:relative}",
+    ".nws-ask{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff7ef;border:1px solid #f6d2b4;border-radius:12px;padding:10px 12px;margin:6px 0 8px;font-size:var(--fs-sm)}.nws-ask span{flex:1 1 180px}",
+    ".pu-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--accent-soft,#f4f4f5);border-radius:12px;padding:4px;margin:6px 0 10px}.pu-seg button{font:inherit;font-size:var(--fs-sm);height:40px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}.pu-seg button[aria-checked=true]{background:var(--sheet,#fff);font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.12)}.pu-st{font-size:var(--fs-sm);margin:4px 0 10px}.pu-st b{font-weight:700}.pu-rules{margin:8px 0 12px;padding-left:18px;font-size:var(--fs-sm);color:var(--muted);line-height:1.7}.nws-rf.busy svg{animation:nwspin .9s linear infinite}@keyframes nwspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.nws-rf.busy svg{animation:none}}.nws-more{font:inherit;font-size:var(--fs-sm);font-weight:600;color:#2f66f6;background:none;border:0;cursor:pointer;padding:6px 0}",
+    ".nws-r>*{min-width:0}.nws-r{display:grid;grid-template-columns:auto minmax(90px,150px) minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:var(--fs-sm);color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;cursor:pointer}.nws-r:first-of-type{border-top:0}.nws-r:hover .nws-t{text-decoration:underline}.nws-r b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nws-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nws-d{font-size:var(--fs-xs);color:var(--muted);white-space:nowrap}.nws-r.unseen .nws-t{font-weight:600}.nws-r.unseen .nws-d::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#d92d20;margin-right:6px;vertical-align:1px}.nws-empty{font-size:var(--fs-sm);color:var(--muted);padding:8px 0 10px;margin:0}",
     ".nwb{display:inline-block;font-size:var(--fs-xs);font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap;border:1px solid}.nwb.s5{color:#b42318;background:#fdecea;border-color:#f7c6c0}.nwb.s4{color:#c2540c;background:#fff3e8;border-color:#f6d2b4}",
     ".so-chip.pf.has-nw{position:relative;overflow:visible}.so-chip.has-nw .nm{display:block;overflow:hidden;text-overflow:ellipsis}.nw-dot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #fff}.nw-dot.s5{background:#d92d20}.nw-dot.s4{background:#f08a2c}.pfv-tabs .nw-tdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d92d20;margin-left:5px;vertical-align:2px}",
     ".nwi{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}.nwi.s5{border-color:#f7c6c0;background:#fffafa}.nwi-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-xs);color:var(--muted)}.nwi-top .sp{flex:1}.nwi-new{font-weight:700;color:#d92d20}.nwi h5{margin:8px 0 6px;font-size:var(--fs-md);font-weight:700;line-height:1.45}.nwi p{margin:0;font-size:var(--fs-sm);line-height:1.6;color:var(--ink)}.nwi p b{font-weight:600}.nwi-ft{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:var(--fs-xs);color:var(--muted)}.nwi-ft .sp{flex:1}.nwi-ft a{font-weight:600}.nwi-oth{margin:8px 0 0;padding:0;list-style:none;font-size:var(--fs-xs)}.nwi-oth li{margin-top:3px}.nwi-adm{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:var(--fs-xs);color:var(--muted)}",
-    "@media (max-width:760px){.nws{padding:12px 12px 4px}.nws-r{grid-template-columns:auto 1fr;grid-template-areas:'b c' 'b t' 'b d';row-gap:2px;align-items:start}.nws-r .nwb{grid-area:b;margin-top:2px}.nws-r b{grid-area:c}.nws-r .nws-t{grid-area:t;white-space:normal}.nws-r .nws-d{grid-area:d}}",
+    "@media (max-width:760px){.nws{padding:12px 12px 4px}.nws-r{grid-template-columns:auto minmax(0,1fr);grid-template-areas:'b c' 'b t' 'b d';row-gap:2px;align-items:start}.nws-r .nwb{grid-area:b;margin-top:2px}.nws-r b{grid-area:c}.nws-r .nws-t{grid-area:t;white-space:normal}.nws-r .nws-d{grid-area:d}}",
     "body.so-viewer .nwi-adm,body.so-viewer [data-nws-run]{display:none!important}",
     ".pfv-ed{display:flex;gap:6px;margin:6px 0 12px}.pfv-ed input{flex:1}.pfv-tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:14px}.pfv-tabs button{font:inherit;font-size:var(--fs-md);border:0;background:none;padding:6px 0;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}.pfv-tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}",
     ".pc-wrap{margin:4px 0 12px}.pc-h{display:block;font-weight:700;font-size:var(--fs-md);margin-bottom:6px}.pc-tb th,.pc-tb td{background:none!important;border:0!important}.pc-tb{width:100%;border-collapse:collapse;margin-bottom:6px}.pc-tb th{font-size:var(--fs-xs);font-weight:600;text-align:left;padding:2px 4px;color:var(--muted,#667085)}.pc-tb td{padding:2px 3px}.pc-tb td:last-child{width:26px}.pc-tb input{width:100%;box-sizing:border-box;font-size:var(--fs-sm);padding:6px 7px;margin:0}.pc-tb th:nth-child(1){width:18%}.pc-tb th:nth-child(2){width:18%}.pc-tb th:nth-child(3){width:24%}" +
@@ -196,7 +283,7 @@
     ".so-hub{background:var(--accent-soft);border-radius:8px;padding:8px 10px;margin-bottom:12px;font-size:var(--fs-sm)}.so-hub .so-chip{cursor:default;margin-top:4px}",
     ".so-sigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.so-sig{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:var(--fs-md)}.so-sigh b{display:block;font-size:var(--fs-base)}.so-sigh .m{font-size:var(--fs-xs)}.so-sig p{margin:6px 0 0;line-height:1.55}.so-fit{color:var(--accent)}",
     ".so-paste{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important}.so-paste textarea{min-height:110px}",
-    ".so-flash{position:fixed;left:50%;bottom:calc(28px + var(--tabbar-h, 0px));transform:translateX(-50%);background:var(--ink);color:var(--bg,#fff);padding:8px 16px;border-radius:99px;font-size:var(--fs-sm);z-index:300}",
+    ".so-flash{position:fixed;left:50%;bottom:calc(28px + var(--tabbar-h, 0px));transform:translateX(-50%);max-width:calc(100vw - 32px);box-sizing:border-box;width:max-content;text-align:center;white-space:normal;background:var(--ink);color:var(--bg,#fff);padding:8px 16px;border-radius:99px;font-size:var(--fs-sm);z-index:300}",
     "@media (max-width:860px){.so-two{grid-template-columns:minmax(0,1fr)}.so-list{height:auto;max-height:none;min-height:0;position:static;grid-auto-flow:column;grid-auto-columns:200px;overflow-x:auto}.so-netadd{grid-template-columns:1fr 1fr}.so-crit{grid-template-columns:minmax(0,1fr)}}",
     "@media (max-width:700px){.so-row{grid-template-columns:minmax(0,1fr)}.so-form label{grid-template-columns:minmax(0,1fr);gap:3px}.so-board{grid-template-columns:repeat(7,78vw)}}"
   ].join("\n");
@@ -1487,6 +1574,7 @@
       apiErr = ""; state = "init"; apiLoad(); return;
     }
     if (e.target.closest("[data-role-switch]")) {
+      if (pushSt.ep) pushDisable(true);
       adminKey = ""; apiKey = ""; role = ""; roleSel = "admin"; isAdmin = false; rows = {}; apiIdx = []; state = "init"; db = null;
       try { localStorage.removeItem("pod-role"); localStorage.removeItem("pod-admin-key"); localStorage.removeItem("pod-team-key"); } catch (x) {}
       document.body.classList.remove("so-viewer"); var teX = document.getElementById("toggle-edit"); if (teX) { if (teX.getAttribute("aria-pressed") === "true") teX.click(); teX.hidden = true; }
@@ -1560,6 +1648,9 @@
       var o2 = stripLocal(x); o2.status = "promoted"; write(sid, o2); flash("후보로 올렸습니다"); return;
     }
     if (e.target.closest("[data-nws-all]")) { newsAll = !newsAll; render(); return; }
+    if (e.target.closest("[data-push-open]")) { pushSheet(); return; }
+    if ((t = e.target.closest("[data-push-on]"))) { pushEnable(t.getAttribute("data-push-on")).then(function () { render(); }); return; }
+    if (e.target.closest("[data-push-later]")) { pushSt.later = true; pushSave(); render(); flash("나중에 투자 맵 주요 소식의 종 모양 버튼에서 켤 수 있습니다"); return; }
     if ((t = e.target.closest("[data-nws-run]"))) {
       if (t.disabled) return; t.disabled = true; t.classList.add("busy"); t.setAttribute("aria-label", "수집 중");
       fetch(API + "/news/run", { method: "POST", headers: newsHead() }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })

@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="apple-touch-icon" href="icon-180.png?v=6">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6">
@@ -446,9 +446,14 @@ body.v-src #search-box { display: none; }
   .bar-in { position: relative; }
   .brand { padding-right: 70px; }
   body:not(.show-search) #search-box { display: none; }
-  html { overflow-x: hidden; overscroll-behavior: none; }
-  body { overflow-x: clip; overscroll-behavior: none; }
-  .tabbar, .fab-search { transform: translateZ(0); will-change: transform; }
+  /* 화면 흔들림 방지 (갤럭시·아이폰 공통): 페이지는 위아래로만 움직이고, 좌우 밀림·확대·두 번 탭 확대를 막음 */
+  html { overflow-x: hidden; overscroll-behavior: none; touch-action: pan-y; width: 100%; }
+  body { overflow-x: clip; overscroll-behavior: none; touch-action: pan-y; width: 100%; max-width: 100vw; position: relative; }
+  .tbl-wrap, .as-pills, .pfv-inv, .pfv-tabs, .so-board, .so-list, .cx-tblw, .secnav-in, .pft { touch-action: pan-x pan-y; }
+  .so-back, .gsheet, .cx-back { touch-action: pan-y; }
+  .so-back .pfv-inv, .so-back .pfv-tabs, .cx-back .cx-tblw, .gsheet .as-pills { touch-action: pan-x pan-y; }
+  #main, main, .sheet, section, article { min-width: 0; max-width: 100%; }
+  img, svg, video, canvas, table { max-width: 100%; }
   .so-back, .gsheet { overscroll-behavior: contain; overflow-x: hidden; }
   .fab-search { display: flex; align-items: center; justify-content: center; position: fixed; right: 16px; bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom)); width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(200,83,10,.35); z-index: 41; cursor: pointer; }
   body.sheet-open .fab-search, body.show-search .fab-search { display: none; }
@@ -592,31 +597,31 @@ body.v-src #search-box { display: none; }
   </main>
 </div>
 
-<script src="logo.js?v=202612231140"></script>
-<script src="data-a.js?v=202612231140"></script>
-<script src="data-b.js?v=202612231140"></script>
-<script src="data-c.js?v=202612231140"></script>
-<script src="data-d.js?v=202612231140"></script>
-<script src="data-e.js?v=202612231140"></script>
-<script src="data-f.js?v=202612231140"></script>
-<script src="data-g.js?v=202612231140"></script>
-<script src="data-h.js?v=202612231140"></script>
-<script src="data-i.js?v=202612231140"></script>
-<script src="data-j.js?v=202612231140"></script>
-<script src="data-k.js?v=202612231140"></script>
-<script src="data-l.js?v=202612231140"></script>
-<script src="data-m.js?v=202612231140"></script>
-<script src="data-n.js?v=202612231140"></script>
-<script src="data-cb.js?v=202612231140"></script>
-<script src="data-gloss.js?v=202612231140"></script>
-<script src="jszip.min.js?v=202612231140" defer></script>
-<script src="rec-xlsx.js?v=202612231140" defer></script>
-<script src="calc-help.js?v=202612231140" defer></script>
-<script src="calc.js?v=202612231140" defer></script>
-<script src="nw-sample.js?v=202612231140" defer></script>
-<script src="sourcing.js?v=202612231140" defer></script>
-<script src="templates.js?v=202612231140" defer></script>
-<script>window.SITE_VER="202612231140";</script>
+<script src="logo.js?v=202612231215"></script>
+<script src="data-a.js?v=202612231215"></script>
+<script src="data-b.js?v=202612231215"></script>
+<script src="data-c.js?v=202612231215"></script>
+<script src="data-d.js?v=202612231215"></script>
+<script src="data-e.js?v=202612231215"></script>
+<script src="data-f.js?v=202612231215"></script>
+<script src="data-g.js?v=202612231215"></script>
+<script src="data-h.js?v=202612231215"></script>
+<script src="data-i.js?v=202612231215"></script>
+<script src="data-j.js?v=202612231215"></script>
+<script src="data-k.js?v=202612231215"></script>
+<script src="data-l.js?v=202612231215"></script>
+<script src="data-m.js?v=202612231215"></script>
+<script src="data-n.js?v=202612231215"></script>
+<script src="data-cb.js?v=202612231215"></script>
+<script src="data-gloss.js?v=202612231215"></script>
+<script src="jszip.min.js?v=202612231215" defer></script>
+<script src="rec-xlsx.js?v=202612231215" defer></script>
+<script src="calc-help.js?v=202612231215" defer></script>
+<script src="calc.js?v=202612231215" defer></script>
+<script src="nw-sample.js?v=202612231215" defer></script>
+<script src="sourcing.js?v=202612231215" defer></script>
+<script src="templates.js?v=202612231215" defer></script>
+<script>window.SITE_VER="202612231215";</script>
 <script>
 /* 새 버전 자동 반영: GitHub 사이트에서 version.txt가 바뀌면 새 주소로 다시 열어 예전 화면(캐시)을 건너뜀 */
 (function () {
@@ -631,12 +636,12 @@ body.v-src #search-box { display: none; }
   chk(); document.addEventListener("visibilitychange", function () { if (!document.hidden) chk(); });
 })();
 </script>
-<script src="snapshot.js?v=202612231140"></script>
-<script src="config.js?v=202612231140"></script>
-<script src="tpl-data.js?v=202612231140"></script>
-<script src="tpl-cb.js?v=202612231140"></script>
-<script src="docgen.js?v=202612231140"></script>
-<script src="docx.js?v=202612231140" defer></script>
+<script src="snapshot.js?v=202612231215"></script>
+<script src="config.js?v=202612231215"></script>
+<script src="tpl-data.js?v=202612231215"></script>
+<script src="tpl-cb.js?v=202612231215"></script>
+<script src="docgen.js?v=202612231215"></script>
+<script src="docx.js?v=202612231215" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
