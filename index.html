@@ -107,6 +107,8 @@ mark.cur { outline: 2px solid var(--accent); background: color-mix(in srgb, var(
 .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .logo { display: inline-flex; align-items: center; justify-content: center; height: 34px; min-width: 34px; margin-right: 22px; padding-right: 22px; border-right: 1px solid var(--line); border-radius: 0; text-decoration: none; border-radius: 6px; flex: none; }
 .logo img { height: 32px; width: auto; display: block; }
+.logo[hidden] { display: none !important; }
+.brand-app { cursor: pointer; }
 .logo .lg-dark { display: none; }
 :root[data-theme="dark"] .logo .lg-light { display: none; }
 :root[data-theme="dark"] .logo .lg-dark { display: block; }
@@ -528,7 +530,7 @@ body.v-src #search-box { display: none; }
 <body>
 <header class="bar">
   <div class="bar-in">
-    <div class="brand"><a href="#sourcing" class="logo" id="logo" title="투자 맵 첫 화면으로" aria-label="투자 맵 첫 화면으로"></a><div class="brand-txt"><div class="brand-row"><span class="brand-app" aria-hidden="true">딜메이트</span><h1 id="t-title" class="to-top" title="맨 위로 이동"></h1></div><p id="t-sub" class="brand-sub"></p></div></div>
+    <div class="brand"><a href="#sourcing" class="logo" id="logo" title="투자 맵 첫 화면으로" aria-label="투자 맵 첫 화면으로"></a><div class="brand-txt"><div class="brand-row"><span class="brand-app" aria-hidden="true">딜메이트</span><div class="brand-col"><h1 id="t-title" class="to-top" title="맨 위로 이동"></h1><p id="t-sub" class="brand-sub"></p></div></div></div></div>
     <div class="controls" style="display:none"><button type="button" class="ghost" id="toggle-compact" hidden></button></div>
     <div class="search" id="search-box"><div class="search-row"><input id="q" type="search" autocomplete="off" aria-label="검색" aria-controls="sr-panel"><span class="sr-nav" id="sr-nav" hidden><span id="sr-count"></span><button type="button" id="sr-prev" aria-label="이전 결과">▲</button><button type="button" id="sr-next" aria-label="다음 결과">▼</button></span></div>
       <div class="sr-panel" id="sr-panel" role="listbox" hidden></div></div>
@@ -595,35 +597,35 @@ body.v-src #search-box { display: none; }
       <div class="box-in" id="refs-list"></div>
     </section>
     <nav class="sec-pager" id="sec-pager" aria-label="이전·다음 항목"></nav>
-    <footer><p id="t-asof" style="margin:0 0 6px;font-weight:600"></p><p id="t-disc" style="margin:0"></p><p id="t-dbnote" style="margin:6px 0 0"></p></footer>
+    <footer><p id="t-asof" hidden style="display:none"></p><p id="t-disc" style="margin:0"></p><p id="t-dbnote" style="margin:6px 0 0"></p></footer>
   </main>
 </div>
 
-<script src="logo.js?v=202612231420"></script>
-<script src="data-a.js?v=202612231420"></script>
-<script src="data-b.js?v=202612231420"></script>
-<script src="data-c.js?v=202612231420"></script>
-<script src="data-d.js?v=202612231420"></script>
-<script src="data-e.js?v=202612231420"></script>
-<script src="data-f.js?v=202612231420"></script>
-<script src="data-g.js?v=202612231420"></script>
-<script src="data-h.js?v=202612231420"></script>
-<script src="data-i.js?v=202612231420"></script>
-<script src="data-j.js?v=202612231420"></script>
-<script src="data-k.js?v=202612231420"></script>
-<script src="data-l.js?v=202612231420"></script>
-<script src="data-m.js?v=202612231420"></script>
-<script src="data-n.js?v=202612231420"></script>
-<script src="data-cb.js?v=202612231420"></script>
-<script src="data-gloss.js?v=202612231420"></script>
-<script src="jszip.min.js?v=202612231420" defer></script>
-<script src="rec-xlsx.js?v=202612231420" defer></script>
-<script src="calc-help.js?v=202612231420" defer></script>
-<script src="calc.js?v=202612231420" defer></script>
-<script src="nw-sample.js?v=202612231420" defer></script>
-<script src="sourcing.js?v=202612231420" defer></script>
-<script src="templates.js?v=202612231420" defer></script>
-<script>window.SITE_VER="202612231420";</script>
+
+<script src="data-a.js?v=202612231605"></script>
+<script src="data-b.js?v=202612231605"></script>
+<script src="data-c.js?v=202612231605"></script>
+<script src="data-d.js?v=202612231605"></script>
+<script src="data-e.js?v=202612231605"></script>
+<script src="data-f.js?v=202612231605"></script>
+<script src="data-g.js?v=202612231605"></script>
+<script src="data-h.js?v=202612231605"></script>
+<script src="data-i.js?v=202612231605"></script>
+<script src="data-j.js?v=202612231605"></script>
+<script src="data-k.js?v=202612231605"></script>
+<script src="data-l.js?v=202612231605"></script>
+<script src="data-m.js?v=202612231605"></script>
+<script src="data-n.js?v=202612231605"></script>
+<script src="data-cb.js?v=202612231605"></script>
+<script src="data-gloss.js?v=202612231605"></script>
+<script src="jszip.min.js?v=202612231605" defer></script>
+<script src="rec-xlsx.js?v=202612231605" defer></script>
+<script src="calc-help.js?v=202612231605" defer></script>
+<script src="calc.js?v=202612231605" defer></script>
+<script src="nw-sample.js?v=202612231605" defer></script>
+<script src="sourcing.js?v=202612231605" defer></script>
+<script src="templates.js?v=202612231605" defer></script>
+<script>window.SITE_VER="202612231605";</script>
 <script>
 /* 새 버전 자동 반영: GitHub 사이트에서 version.txt가 바뀌면 새 주소로 다시 열어 예전 화면(캐시)을 건너뜀 */
 (function () {
@@ -638,12 +640,12 @@ body.v-src #search-box { display: none; }
   chk(); document.addEventListener("visibilitychange", function () { if (!document.hidden) chk(); });
 })();
 </script>
-<script src="snapshot.js?v=202612231420"></script>
-<script src="config.js?v=202612231420"></script>
-<script src="tpl-data.js?v=202612231420"></script>
-<script src="tpl-cb.js?v=202612231420"></script>
-<script src="docgen.js?v=202612231420"></script>
-<script src="docx.js?v=202612231420" defer></script>
+<script src="snapshot.js?v=202612231605"></script>
+<script src="config.js?v=202612231605"></script>
+<script src="tpl-data.js?v=202612231605"></script>
+<script src="tpl-cb.js?v=202612231605"></script>
+<script src="docgen.js?v=202612231605"></script>
+<script src="docx.js?v=202612231605" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
@@ -791,7 +793,7 @@ body.v-src #search-box { display: none; }
     document.getElementById("editbar").hidden = !state.editing;
     document.body.classList.toggle("editing", state.editing);
     var logo = document.getElementById("logo");
-    if (window.GUIDE_LOGO) logo.innerHTML = '<img class="lg-light" src="' + window.GUIDE_LOGO + '" alt="Hanwha">' + (window.GUIDE_LOGO_DARK ? '<img class="lg-dark" src="' + window.GUIDE_LOGO_DARK + '" alt="Hanwha">' : ""); else logo.hidden = true;
+    logo.hidden = true;
     document.getElementById("legend").innerHTML =
       '<span><span class="pill R">' + esc(U("lvlR")) + '</span><span class="pill C">' + esc(U("lvlC")) + '</span><span class="pill O">' + esc(U("lvlO")) + "</span></span><span>" + esc(U("legend")) + "</span>" + (state.editing ? "<span>· " + esc(V("levelHint")) + "</span>" : "");
   }
@@ -1479,7 +1481,9 @@ body.v-src #search-box { display: none; }
     }
     setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 5600);
   }
-  document.getElementById("logo").addEventListener("click", function (e) { toTop(e); moneyBurst(e); if (GUIDE.setView) { GUIDE.setView("src"); if (GUIDE.soTab) GUIDE.soTab("map"); history.replaceState(null, "", "#sourcing"); } });
+  var brandApp = document.querySelector(".brand-app");
+  if (brandApp) { brandApp.setAttribute("title", "투자 맵 첫 화면으로"); brandApp.addEventListener("click", function (e) { document.getElementById("logo").click(); }); }
+  document.getElementById("logo").addEventListener("click", function (e) { toTop(e); if (GUIDE.setView) { GUIDE.setView("src"); if (GUIDE.soTab) GUIDE.soTab("map"); history.replaceState(null, "", "#sourcing"); } });
   document.getElementById("jur-cards").addEventListener("click", function (e) { var b = e.target.closest("[data-jurm]"); if (!b) return; var v = b.getAttribute("data-jurm"); if (v === "ALL") state.jurAll = !state.jurAll; else { state.jurM = v; state.jurAll = false; } renderJur(); });
   document.getElementById("t-title").addEventListener("click", function (e) { if (!state.editing) toTop(e); });
   document.addEventListener("click", function (e) {
@@ -1732,6 +1736,53 @@ body.v-src #search-box { display: none; }
     }
     inner.addEventListener("touchend", end); inner.addEventListener("touchcancel", end);
     sheet.addEventListener("click", function (e) { if (Date.now() < noClickUntil) { e.stopPropagation(); e.preventDefault(); } }, true);
+  })();
+  /* 모든 팝업(기업 정보·입력창·알림 설정·계산기 등): 손가락으로 아래로 끌어내려 닫기 (× 버튼도 그대로) */
+  (function () {
+    var st = null;
+    function scrolledUp(el, root) { for (var n = el; n && n !== root.parentNode; n = n.parentNode) { if (n.nodeType === 1 && n.scrollTop > 0) return true; } return false; }
+    function closeIt(back) {
+      var b = back.querySelector('[data-pfv-close], [data-push-close], [data-cx="close"], [data-help-close], [data-so-close], [aria-label="닫기"]');
+      if (b) { b.click(); if (!document.body.contains(back)) return; }
+      back.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      if (document.body.contains(back) && back.classList.contains("so-back")) back.remove();
+    }
+    document.addEventListener("touchstart", function (e) {
+      st = null;
+      if (e.touches.length !== 1) return;
+      var back = e.target.closest && e.target.closest(".so-back, .cx-back"); if (!back) return;
+      var card = back.firstElementChild; if (!card || !card.contains(e.target)) return;
+      if (e.target.closest("input, textarea, select, [contenteditable], .pfv-inv, .cx-tblw, .pfv-tabs, .cx-tip")) return;
+      if (scrolledUp(e.target, back)) return;
+      st = { back: back, card: card, y0: e.touches[0].clientY, x0: e.touches[0].clientX, t0: Date.now(), dy: 0, drag: false };
+    }, { passive: true });
+    document.addEventListener("touchmove", function (e) {
+      if (!st) return;
+      var dy = e.touches[0].clientY - st.y0, dx = e.touches[0].clientX - st.x0;
+      if (!st.drag) {
+        if (dy < -4 || Math.abs(dx) > Math.abs(dy) + 4) { st = null; return; }
+        if (dy > 10) st.drag = true; else return;
+      }
+      e.preventDefault();
+      st.dy = Math.max(0, dy);
+      st.card.style.transition = "none"; st.card.style.transform = "translateY(" + st.dy + "px)";
+      st.back.style.opacity = String(Math.max(0.35, 1 - st.dy / 500));
+    }, { passive: false });
+    function end() {
+      if (!st) return; var s0 = st; st = null; if (!s0.drag) return;
+      var v = s0.dy / Math.max(1, Date.now() - s0.t0);
+      s0.card.style.transition = "transform .2s ease"; s0.back.style.transition = "opacity .2s ease";
+      if (s0.dy > 100 || (s0.dy > 45 && v > 0.6)) {
+        s0.card.style.transform = "translateY(110%)"; s0.back.style.opacity = "0";
+        setTimeout(function () { closeIt(s0.back); }, 180);
+      } else {
+        s0.card.style.transform = ""; s0.back.style.opacity = "";
+        setTimeout(function () { s0.card.style.transition = ""; s0.back.style.transition = ""; }, 220);
+      }
+      var stop = function (ev) { ev.stopPropagation(); ev.preventDefault(); document.removeEventListener("click", stop, true); };
+      document.addEventListener("click", stop, true); setTimeout(function () { document.removeEventListener("click", stop, true); }, 400);
+    }
+    document.addEventListener("touchend", end); document.addEventListener("touchcancel", end);
   })();
   document.getElementById("fab-search").addEventListener("click", function () {
     closeSheet(); if (curView() === "src") { setView("guide"); showSec(curSec); }
@@ -2032,14 +2083,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 
 /* 앱 이름: 딜메이트 + 전략 투자 가이드 */
-.brand-row { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
-.brand-app { font-family: var(--font-display); font-weight: 800; font-size: 21px; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
-.brand-app::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: var(--own, #ea6a12); margin-left: 3px; vertical-align: 0.5em; }
-.brand-row h1#t-title { font-weight: 500 !important; color: var(--muted); font-size: 16px; padding-left: 10px; border-left: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-row { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.brand-app { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1.1; letter-spacing: -0.035em; color: var(--ink); white-space: nowrap; }
+.brand-app::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: var(--own, #ea6a12); margin-left: 3px; vertical-align: 0.55em; }
+.brand-col { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding-left: 16px; border-left: 1px solid var(--line); }
+.brand-row h1#t-title { font-weight: 600 !important; color: var(--ink); opacity: .78; font-size: 19px; line-height: 1.25; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand .brand-col .brand-sub { margin: 3px 0 0; font-size: 12.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 760px) {
-  .brand-row { flex-direction: column; align-items: flex-start; gap: 0; }
-  .brand-app { font-size: 17px; line-height: 1.2; }
-  .brand-row h1#t-title { font-size: 11.5px !important; padding-left: 0; border-left: 0; line-height: 1.3; }
+  .brand-row { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .brand-col { padding-left: 0; border-left: 0; }
+  .brand-app { font-size: 23px; line-height: 1.15; }
+  .brand-app::after { width: 6px; height: 6px; }
+  .brand-row h1#t-title { font-size: 14px !important; font-weight: 500 !important; line-height: 1.3; }
 }
 
 /* dark mode keeps its own palette */
@@ -2049,6 +2104,32 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   :root:not([data-theme="light"]) th, :root:not([data-theme="light"]) .pft-t th { background: #1b2430 !important; }
   :root:not([data-theme="light"]) .secnav { background: var(--sheet) !important; }
 }
+
+/* ===== UI 재정비 2차 (spline One Design System 기준 · 내용은 그대로) ===== */
+/* 1) 카드 왼쪽 색 띠 제거 → 부드러운 테두리 + 그림자 카드 */
+.card::before { display: none !important; }
+.card { border: 1px solid var(--line) !important; border-radius: var(--r-card) !important; box-shadow: var(--sh-2) !important; }
+.model { border-left: 0 !important; border: 1px solid var(--line) !important; border-radius: 12px !important; background: var(--model-bg) !important; }
+.so-rh { border-left-width: 1px !important; }
+/* 2) 안내 박스(Action·필수·Red flag): 옅은 색 + 같은 계열 얇은 테두리 */
+.as-grid .card .act, .card .act { background: #f3f6ff !important; border: 1px solid #dbe5ff !important; border-radius: 12px !important; padding: 9px 12px !important; color: var(--ink) !important; }
+.box { border-radius: 14px !important; border: 1px solid transparent; }
+.box.must { background: #f3f6ff !important; border-color: #dbe5ff !important; }
+.box.flag { background: #fff4f2 !important; border-color: #f7d4cf !important; }
+/* 3) 파란 테두리 버튼 → 흰 바탕 둥근 알약 버튼 (글자는 진한 색) */
+.dl button, .own, .cx-rec .cx-helpall, .nws-ask .so-mini.pri {
+  border: 1px solid var(--line) !important; border-style: solid !important; color: var(--ink) !important; background: var(--sheet) !important;
+  border-radius: 999px !important; box-shadow: var(--sh-btn); font-weight: 600;
+}
+.dl button:hover, .own:hover, .cx-rec .cx-helpall:hover { background: #f6f6f8 !important; border-color: #d9d9df !important; }
+.nws-ask .so-mini.pri { background: var(--ink) !important; color: #fff !important; border-color: var(--ink) !important; }
+.dl button svg { color: var(--muted); }
+/* 4) 가치평가 계산기 입력칸·버튼 둥글게 */
+.cx input, .cx select { border-radius: var(--r-ctl) !important; padding: 9px 12px !important; border: 1px solid var(--line) !important; background: var(--sheet) !important; box-shadow: var(--sh-1); }
+.cx input:focus { outline: 2px solid color-mix(in srgb, var(--ink) 35%, transparent) !important; outline-offset: 0 !important; }
+.cx-rec button, .rec-bar button, .rec-imp, .rec-act button, .cx-foot button { border-radius: 999px !important; border: 1px solid var(--line) !important; background: var(--sheet) !important; color: var(--ink) !important; box-shadow: var(--sh-btn); }
+/* 5) 단계 번호·작은 강조: 파랑 대신 진한 색 */
+.pr-no { color: var(--ink) !important; }
 </style>
 </body>
 </html>
