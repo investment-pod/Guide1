@@ -453,6 +453,8 @@ body.v-src #search-box { display: none; }
   .so-back, .gsheet, .cx-back { touch-action: pan-y; }
   .so-back .pfv-inv, .so-back .pfv-tabs, .cx-back .cx-tblw, .gsheet .as-pills { touch-action: pan-x pan-y; }
   #main, main, .sheet, section, article { min-width: 0; max-width: 100%; }
+  /* 모바일 앱: 다운로드 기능 숨김 (투자 맵 엑셀, 가치평가 기록 엑셀·백업 불러오기, 예시 계약서 .docx) — PC에서만 사용 */
+  [data-xl-save], [data-cx="export"], .rec-imp, .dl, #matrix-table th:last-child, #matrix-table td:last-child { display: none !important; }
   img, svg, video, canvas, table { max-width: 100%; }
   .so-back, .gsheet { overscroll-behavior: contain; overflow-x: hidden; }
   .fab-search { display: flex; align-items: center; justify-content: center; position: fixed; right: 16px; bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom)); width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(200,83,10,.35); z-index: 41; cursor: pointer; }
@@ -597,31 +599,31 @@ body.v-src #search-box { display: none; }
   </main>
 </div>
 
-<script src="logo.js?v=202612231215"></script>
-<script src="data-a.js?v=202612231215"></script>
-<script src="data-b.js?v=202612231215"></script>
-<script src="data-c.js?v=202612231215"></script>
-<script src="data-d.js?v=202612231215"></script>
-<script src="data-e.js?v=202612231215"></script>
-<script src="data-f.js?v=202612231215"></script>
-<script src="data-g.js?v=202612231215"></script>
-<script src="data-h.js?v=202612231215"></script>
-<script src="data-i.js?v=202612231215"></script>
-<script src="data-j.js?v=202612231215"></script>
-<script src="data-k.js?v=202612231215"></script>
-<script src="data-l.js?v=202612231215"></script>
-<script src="data-m.js?v=202612231215"></script>
-<script src="data-n.js?v=202612231215"></script>
-<script src="data-cb.js?v=202612231215"></script>
-<script src="data-gloss.js?v=202612231215"></script>
-<script src="jszip.min.js?v=202612231215" defer></script>
-<script src="rec-xlsx.js?v=202612231215" defer></script>
-<script src="calc-help.js?v=202612231215" defer></script>
-<script src="calc.js?v=202612231215" defer></script>
-<script src="nw-sample.js?v=202612231215" defer></script>
-<script src="sourcing.js?v=202612231215" defer></script>
-<script src="templates.js?v=202612231215" defer></script>
-<script>window.SITE_VER="202612231215";</script>
+<script src="logo.js?v=202612231420"></script>
+<script src="data-a.js?v=202612231420"></script>
+<script src="data-b.js?v=202612231420"></script>
+<script src="data-c.js?v=202612231420"></script>
+<script src="data-d.js?v=202612231420"></script>
+<script src="data-e.js?v=202612231420"></script>
+<script src="data-f.js?v=202612231420"></script>
+<script src="data-g.js?v=202612231420"></script>
+<script src="data-h.js?v=202612231420"></script>
+<script src="data-i.js?v=202612231420"></script>
+<script src="data-j.js?v=202612231420"></script>
+<script src="data-k.js?v=202612231420"></script>
+<script src="data-l.js?v=202612231420"></script>
+<script src="data-m.js?v=202612231420"></script>
+<script src="data-n.js?v=202612231420"></script>
+<script src="data-cb.js?v=202612231420"></script>
+<script src="data-gloss.js?v=202612231420"></script>
+<script src="jszip.min.js?v=202612231420" defer></script>
+<script src="rec-xlsx.js?v=202612231420" defer></script>
+<script src="calc-help.js?v=202612231420" defer></script>
+<script src="calc.js?v=202612231420" defer></script>
+<script src="nw-sample.js?v=202612231420" defer></script>
+<script src="sourcing.js?v=202612231420" defer></script>
+<script src="templates.js?v=202612231420" defer></script>
+<script>window.SITE_VER="202612231420";</script>
 <script>
 /* 새 버전 자동 반영: GitHub 사이트에서 version.txt가 바뀌면 새 주소로 다시 열어 예전 화면(캐시)을 건너뜀 */
 (function () {
@@ -636,12 +638,12 @@ body.v-src #search-box { display: none; }
   chk(); document.addEventListener("visibilitychange", function () { if (!document.hidden) chk(); });
 })();
 </script>
-<script src="snapshot.js?v=202612231215"></script>
-<script src="config.js?v=202612231215"></script>
-<script src="tpl-data.js?v=202612231215"></script>
-<script src="tpl-cb.js?v=202612231215"></script>
-<script src="docgen.js?v=202612231215"></script>
-<script src="docx.js?v=202612231215" defer></script>
+<script src="snapshot.js?v=202612231420"></script>
+<script src="config.js?v=202612231420"></script>
+<script src="tpl-data.js?v=202612231420"></script>
+<script src="tpl-cb.js?v=202612231420"></script>
+<script src="docgen.js?v=202612231420"></script>
+<script src="docx.js?v=202612231420" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
@@ -668,7 +670,7 @@ body.v-src #search-box { display: none; }
       addModel: "모델 문구를 입력하세요", ph: "내용을 입력하세요", newName: "새 조항", levelHint: "등급을 눌러 바꾸기",
       dbNote: "수정 내용은 이 페이지의 공유 저장소에 기록되며, 페이지 소유자와 편집자(Editor) 권한을 가진 사람만 고칠 수 있습니다.",
       grp: { doc: "계약서", common: "공통", kr: "한국", us: "미국", local: "현지법", common2: "공통" },
-      flow: "계약서", flowLead: "7개 문서가 딜 단계별로 언제 쓰이는지와 구속력 범위입니다. 버튼을 누르면 예시 계약서(.docx)를 내려받습니다. 파일은 누를 때마다 현재 페이지 내용으로 새로 만들어져, 조항명 수정과 부록 체크리스트(정의·Red flag·관할별 유의사항 등)에 편집 내용이 반영됩니다. 한글본은 한국법, 영문본은 해외 딜(싱가포르법 기본, 관할별 주석 포함) 기준입니다.",
+      flow: "계약서", flowLead: "7개 문서가 딜 단계별로 언제 쓰이는지와 구속력 범위입니다. PC에서 버튼을 누르면 예시 계약서(.docx)를 내려받습니다(모바일 앱에서는 내려받기 없음). 파일은 누를 때마다 현재 페이지 내용으로 새로 만들어져, 조항명 수정과 부록 체크리스트(정의·Red flag·관할별 유의사항 등)에 편집 내용이 반영됩니다. 한글본은 한국법, 영문본은 해외 딜(싱가포르법 기본, 관할별 주석 포함) 기준입니다.",
       colStage: "단계", colBind: "구속력", colWho2: "통상 초안 작성", colFile: "예시 양식", dlKo: "한글 .docx", dlEn: "English .docx", dlFail: "다운로드할 수 없습니다. 파일을 불러오지 못했거나 이 화면에서 다운로드가 막혀 있습니다.", dlDeclined: "다운로드를 취소했습니다.", jn: "관할별 유의사항" },
     en: { jurAll: "All", jur: "Jurisdiction comparison", jurLead: "Entity forms, standard documents and regulatory differences across the five markets. Clause-level notes by jurisdiction sit under each clause.",
       refs: "Statutes and sources", refsLead: "Footnote numbers in the text link here. Items marked commentary are law-firm or press explanations, not primary text.",
@@ -678,7 +680,7 @@ body.v-src #search-box { display: none; }
       addModel: "Add model language", ph: "Type here", newName: "New clause", levelHint: "Click the level to change it",
       dbNote: "Edits are stored with this page; only the owner and people with Editor access can change them.",
       grp: { doc: "Contracts", common: "Common", kr: "Korea", us: "United States", local: "Local law", common2: "Common" },
-      flow: "Document flow and sample forms", flowLead: "When each of the seven documents is used and how much of it binds. Buttons download a sample (.docx): the Korean version follows Korean law; the English version is for cross-border deals (Singapore law by default, with notes per jurisdiction).",
+      flow: "Document flow and sample forms", flowLead: "When each of the seven documents is used and how much of it binds. On a computer, buttons download a sample (.docx) (not available in the mobile app): the Korean version follows Korean law; the English version is for cross-border deals (Singapore law by default, with notes per jurisdiction).",
       colStage: "Stage", colBind: "Binding", colWho2: "Usually drafted by", colFile: "Sample form", dlKo: "Korean .docx", dlEn: "English .docx", dlFail: "Download unavailable: the file did not load or downloads are blocked in this view.", dlDeclined: "Download cancelled.", jn: "Jurisdiction notes" }
   };
 
