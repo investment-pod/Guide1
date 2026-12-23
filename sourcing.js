@@ -43,7 +43,7 @@
   var pending = false;
   document.addEventListener("focusout", function () { if (pending) setTimeout(function () { var a = document.activeElement; if (!(a && box && box.contains(a) && a.tagName !== "BUTTON")) { pending = false; render(); } }, 0); });
   /* ---------- 포트폴리오 소식 (중요 5점·참고 4점만, 관리자·일반 모두) ---------- */
-  var news = [], newsOk = false, newsAt = 0, newsAll = false, nSeen = {};
+  var news = [], newsOk = false, newsErr = "", newsRun0 = null, newsAt = 0, newsAll = false, nSeen = {};
   try { nSeen = JSON.parse(localStorage.getItem("pod-news-seen") || "{}") || {}; } catch (e) { nSeen = {}; }
   function newsSeenSave() { try { var cut = Date.now() - 40 * 86400e3, o = {}; Object.keys(nSeen).forEach(function (k) { if (nSeen[k] > cut) o[k] = nSeen[k]; }); nSeen = o; localStorage.setItem("pod-news-seen", JSON.stringify(o)); } catch (e) {} }
   function newsOf(id) { return news.filter(function (n) { return n.co === id; }); }
@@ -62,23 +62,28 @@
     if (!force && Date.now() - newsAt < 5 * 60e3) return;
     newsAt = Date.now();
     fetch(API + "/news", { headers: newsHead() }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
-      news = j.items || []; newsOk = true; render(); if (document.querySelector("[data-pfv]")) pfvRender();
-    }).catch(function () { newsOk = false; });
+      news = j.items || []; newsOk = true; newsErr = ""; newsRun0 = j.lastRun || null; render(); if (document.querySelector("[data-pfv]")) pfvRender();
+    }).catch(function (e) { newsOk = false; newsErr = String(e && e.message || e); render(); });
   }
   function newsCardHtml() {
-    if (!newsOk) return "";
+    if (!newsOk) {
+      if (!apiMode) return '<section class="nws" aria-label="주요 소식"><div class="nws-h"><h4>주요 소식</h4></div><p class="nws-empty">포트폴리오 소식은 Cloudflare 서버와 연결된 팀 사이트(GitHub 웹·홈 화면 앱)에서만 보입니다. 이 claude.ai 화면은 서버와 연결되지 않습니다.</p></section>';
+      if (!newsErr) return "";
+      return isAdmin ? '<section class="nws" aria-label="주요 소식"><div class="nws-h"><h4>주요 소식</h4></div><p class="nws-empty"><b style="color:#b42318">소식 서버에 연결하지 못했습니다 (' + esc(newsErr) + ').</b> Cloudflare에 새 worker.js를 붙여넣고 배포했는지 확인해 주세요. 배포 후 이 화면을 새로고침하면 됩니다.</p></section>' : "";
+    }
     var wk = Date.now() - 7 * 86400e3, items = newsAll ? news : news.filter(function (n) { return Date.parse(n.at) >= wk; });
     var shown = newsAll ? items : items.slice(0, 5);
     return '<section class="nws" aria-label="주요 소식"><div class="nws-h"><h4>주요 소식</h4><span class="m">' + (newsAll ? "최근 30일" : "최근 7일") + ' · 중요·참고 소식만</span><span class="sp"></span>' +
       (isAdmin ? '<button class="so-mini" data-nws-run title="지금 보유 기업 몇 곳의 뉴스를 새로 확인합니다">지금 수집</button>' : "") +
       (news.length > shown.length || newsAll ? '<button class="nws-more" data-nws-all>' + (newsAll ? "접기" : "전체 보기 ›") + "</button>" : "") + "</div>" +
+      (!newsRun0 && !news.length ? '<p class="nws-empty">아직 뉴스를 한 번도 수집하지 않았습니다. ' + (isAdmin ? "오른쪽 위 '지금 수집'을 4~5번 눌러 주세요 (한 번에 4개 회사씩 확인합니다)." : "관리자가 수집을 시작하면 보입니다.") + "</p>" : "") +
       (shown.length ? shown.map(function (n) {
         return '<button class="nws-r' + (nSeen[n.id] ? "" : " unseen") + '" data-nws-open="' + esc(n.co) + '" data-nws-id="' + esc(n.id) + '"><span class="nwb s' + n.score + '">' + nwLabel(n.score) + "</span><b>" + esc((rows[n.co] || {}).name || n.coName) + '</b><span class="nws-t">' + esc(n.title) + '</span><span class="nws-d">' + esc(nwWhen(n.at)) + "</span></button>";
       }).join("") : '<p class="nws-empty">' + (newsAll ? "최근 30일" : "최근 7일") + "간 중요·참고 소식이 없습니다.</p>") + "</section>";
   }
   function newsTabHtml(id) {
     var list = newsOf(id);
-    if (!newsOk) return '<p class="m">소식을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>';
+    if (!newsOk) return '<p class="m">' + (!apiMode ? "소식은 Cloudflare 서버와 연결된 팀 사이트(GitHub 웹·홈 화면 앱)에서만 보입니다." : "소식 서버에 연결하지 못했습니다. Cloudflare에 새 worker.js를 배포했는지 확인해 주세요.") + "</p>";
     if (!list.length) return '<p class="m">최근 30일간 중요·참고 소식이 없습니다. 1·2등급 언론사 기사 중 중요도 4~5점만 보여 드립니다.</p>';
     return list.map(function (n) {
       var oth = n.others || [];
@@ -234,7 +239,7 @@
       (tab === "map" ? '<button class="so-btn ghost" data-xl-save title="보유 기업의 기본 정보·투자 내역·히스토리와 후보 기업을 엑셀로 저장">다운로드</button>' + (apiMode ? '<label class="so-btn ghost xl-load" style="cursor:pointer" title="claude.ai에서 내려받은 엑셀(기본정보·컨택포인트·히스토리)을 이 사이트에 합칩니다">엑셀 불러오기<input type="file" accept=".xlsx" data-xl-load hidden></label>' : "") + '' + (nmEdit ? '<button class="so-btn ghost" data-nm-reset title="분야 명칭을 처음 이름으로 되돌립니다">명칭 기본값으로</button>' : "") + '<button class="so-btn solid" data-so-new="pf">+ 보유 기업</button>' : "") + '<button class="so-btn" data-so-new="deal">+ 후보 기업</button></div>';
     if (tab === "map") {
       h += newsCardHtml();
-      h += '<div class="so-legend"><span><i style="background:var(--accent)"></i>보유 기업</span><span><i style="border:1px solid var(--accent)"></i>발굴 후보</span><span><i style="border:1.5px dashed #c2410c"></i>빈칸 = 보유사 없음</span></div><div class="so-map">';
+      h += '<div class="so-map">';
       AREAS.forEach(function (a) {
         var cnt = 0;
         var cells = a.subs.map(function (s) {
@@ -988,12 +993,11 @@
     if (viewer()) {
       back.innerHTML = '<div class="so-form pfv" role="dialog" aria-modal="true" aria-label="' + esc(r.name) + '"><div class="pfv-h"><h3>' + esc(r.name) + '</h3><span class="so-sc go">보유 기업</span><span class="sp"></span><button class="so-x2" data-pfv-close aria-label="닫기">×</button></div>' +
         priceHtml(r.name) + '<dl class="co-facts pfv-pub"><div><dt>회사명</dt><dd>' + esc(r.name) + '</dd></div><div><dt>분야</dt><dd>' + esc(area || "—") + '</dd></div><div><dt>국가</dt><dd>' + esc(r.country || "—") + "</dd></div></dl>" +
-        (newsOk ? '<div class="co-sec"><h5>소식' + (newsUnseen(pfvId) ? '<span class="nw-tdot" aria-label="안 읽은 소식 있음"></span>' : "") + "</h5>" + newsTabHtml(pfvId) + "</div>" : "") + "</div>";
+        (true ? '<div class="co-sec"><h5>소식' + (newsUnseen(pfvId) ? '<span class="nw-tdot" aria-label="안 읽은 소식 있음"></span>' : "") + "</h5>" + newsTabHtml(pfvId) + "</div>" : "") + "</div>";
       newsMarkSeen(pfvId);
       return;
     }
-    var tabs = [["info", "기본 정보"]].concat(newsOk ? [["news", "소식"]] : [], [["hist", "투자 내역"], ["notes", "히스토리" + (notes.length ? " " + notes.length : "")]]);
-    if (pfvTab === "news" && !newsOk) pfvTab = "info";
+    var tabs = [["info", "기본 정보"]].concat([["news", "소식"]], [["hist", "투자 내역"], ["notes", "히스토리" + (notes.length ? " " + notes.length : "")]]);
     var nUn = newsUnseen(pfvId);
     var h = '<div class="so-form pfv" role="dialog" aria-modal="true" aria-label="' + esc(r.name) + '"><div class="pfv-h"><h3>' + esc(r.name) + '</h3><span class="so-sc go">보유 기업</span>' + ([r.country, area].filter(Boolean).length ? '<span class="so-sc">' + esc([r.country, area].filter(Boolean).join(" · ")) + "</span>" : "") + '<span class="sp"></span><button class="so-mini" data-pfv-co>기업 정보 조회</button><button class="so-x2" data-pfv-close aria-label="닫기">×</button></div>';
     h += pfvEdit === "summary" ? '<div class="pfv-ed"><input data-pfv-sum value="' + esc(r.summary || "") + '" placeholder="한 줄 요약"><button class="so-mini pri" data-pfv-sum-save>저장</button><button class="so-mini" data-pfv-cancel>취소</button></div>'
@@ -1556,7 +1560,7 @@
     if ((t = e.target.closest("[data-nws-run]"))) {
       if (t.disabled) return; t.disabled = true; t.textContent = "수집 중…";
       fetch(API + "/news/run", { method: "POST", headers: newsHead() }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
-        .then(function (j) { news = j.items || []; newsOk = true; flash("확인한 회사: " + (j.checked || []).join(", ") + " · 새 소식 " + (j.added || 0) + "건, 같은 소식 합침 " + (j.merged || 0) + "건"); render(); })
+        .then(function (j) { news = j.items || []; newsOk = true; newsErr = ""; newsRun0 = j.lastRun || newsRun0; flash("확인한 회사: " + (j.checked || []).join(", ") + " · 새 소식 " + (j.added || 0) + "건, 같은 소식 합침 " + (j.merged || 0) + "건"); render(); })
         .catch(function (er) { flash("수집하지 못했습니다: " + er.message); render(); });
       return;
     }
