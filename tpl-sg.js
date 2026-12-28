@@ -119,3 +119,40 @@ window.GUIDE = window.GUIDE || {};
     });
   });
 })();
+
+/* LOC – 투자확약서 sample (ko / en) */
+(function () {
+  var T = GUIDE.TPL;
+  T.ko.loc = {
+    title: "투자확약서 (Letter of Commitment)",
+    intro: ["수신: [●] 주식회사 대표이사 [●] 귀하", "발신: [●]증권 주식회사 [●]", "", "[●]증권 주식회사(이하 “당사”)는 [20[●]년 [●]월 [●]일 투자심의위원회 승인에 따라] 귀사(이하 “회사”)에 대한 투자를 아래 조건으로 확약합니다."],
+    articles: [
+      { h: "1. 확약 내용", p: ["가. 투자 형태: [보통주 / 전환우선주 / 상환전환우선주 / 전환사채 / 신주인수권부사채] 신주 인수", "나. 확약 금액: 최대 금 [●]원", "다. 투자 전 기업가치: 금 [●]원 (1주당 인수가액 금 [●]원)", "라. 주요 조건: 20[●]년 [●]월 [●]일 투자조건합의서(Term sheet)에 따름"] },
+      { h: "2. 확약의 조건", p: ["당사의 투자 실행은 다음 조건이 모두 충족되는 것을 조건으로 합니다.", "가. 당사와 회사 간 투자계약 및 주주간계약(이하 “본계약”) 체결", "나. 실사 결과 중대한 문제가 없을 것", "다. 본 확약서 발행일 이후 회사에 중대한 부정적 변동이 없을 것", "라. 관련 법령(금융산업의 구조개선에 관한 법률, 외국환거래법 등)에 따른 승인·신고 완료", "마. [본 라운드 총 [●]원 이상 모집 / 리드 투자자 확정]"] },
+      { h: "3. 구속력", p: ["당사는 제2조의 조건이 충족되면 본계약을 체결할 의무를 부담하며, 투자에 관한 구체적인 권리와 의무는 본계약에 따릅니다. 조건이 충족되지 않거나 유효기간이 지나면 본 확약서는 별도 통지 없이 효력을 잃습니다."] },
+      { h: "4. 유효기간", p: ["본 확약서는 발행일부터 20[●]년 [●]월 [●]일까지 유효합니다. 연장은 당사의 서면 동의로만 할 수 있습니다."] },
+      { h: "5. 사용 목적 및 제출처", p: ["회사는 본 확약서를 [정부 지원사업명 / 금융기관명 / 공동투자자] 제출 목적으로만 사용할 수 있으며, 그 밖의 공개, 보도, 홍보에 사용하려면 당사의 사전 서면 동의를 받아야 합니다."] },
+      { h: "6. 양도 금지", p: ["회사는 본 확약서상의 권리를 제3자에게 양도하거나 담보로 제공할 수 없습니다. 당사는 당사의 계열회사 또는 당사가 지정하는 자로 하여금 투자하게 할 수 있습니다."] },
+      { h: "7. 책임 제한", p: ["당사는 본 확약서와 관련하여 간접손해, 특별손해 및 일실이익에 대하여 책임지지 않으며, 당사의 책임은 [확약 금액의 [●]%]를 한도로 합니다."] },
+      { h: "8. 비밀유지 및 준거법", p: ["본 확약서의 내용은 제5조의 제출처 외에는 비밀로 유지합니다. 본 확약서는 대한민국 법에 따르며, 분쟁은 서울중앙지방법원을 제1심 관할법원으로 합니다."] }
+    ],
+    date: "20[●]년 [●]월 [●]일",
+    parties: [["발신", "[●]증권 주식회사", "[직위] [●]"], ["확인 (회사)", "[●] 주식회사", "대표이사 [●]"]]
+  };
+  T.en.loc = {
+    title: "Letter of Commitment",
+    intro: ["To: [Company Name] (the “Company”), Attn: [CEO]", "From: [Investor Name] Securities Co., Ltd. (the “Investor”)", "", "Following the approval of our investment committee on [date], the Investor commits to invest in the Company on the terms below."],
+    articles: [
+      { h: "1. Commitment", p: ["(a) Instrument: [ordinary shares / convertible preference shares / RCPS / convertible bonds / bonds with warrants].", "(b) Committed amount: up to [●].", "(c) Pre-money valuation: [●] (price per share [●]).", "(d) Other terms: as set out in the term sheet dated [date]."] },
+      { h: "2. Conditions", p: ["Funding is conditional on: (a) signing of the subscription agreement and shareholders’ agreement (the “Definitive Agreements”); (b) satisfactory due diligence; (c) no material adverse change since the date of this letter; (d) all required regulatory approvals and filings, including Korean foreign exchange filings; and (e) [a minimum round size of [●] / confirmation of the lead investor]."] },
+      { h: "3. Binding Effect", p: ["Once the conditions are met, the Investor is bound to enter into the Definitive Agreements, which will govern the investment. If the conditions are not met or this letter expires, it lapses without notice."] },
+      { h: "4. Validity", p: ["This letter is valid until [date]. Any extension must be in writing signed by the Investor."] },
+      { h: "5. Permitted Use", p: ["The Company may use this letter only for submission to [named programme, lender or co-investors]. Any other disclosure, press release or marketing use requires the Investor’s prior written consent."] },
+      { h: "6. No Assignment", p: ["The Company may not assign or charge its rights under this letter. The Investor may designate an affiliate to make the investment."] },
+      { h: "7. Limitation of Liability", p: ["The Investor is not liable for indirect, special or consequential loss or loss of profit, and its aggregate liability is capped at [[●]% of the committed amount]."] },
+      { h: "8. Confidentiality and Governing Law", p: ["This letter is confidential except to the permitted recipients. It is governed by the laws of [the Republic of Korea / Singapore], and disputes are subject to [the Seoul Central District Court / SIAC arbitration in Singapore]."] }
+    ],
+    date: "[date]",
+    parties: [["Investor", "[Investor Name] Securities Co., Ltd.", "Name: [●]  Title: [●]"], ["Acknowledged (Company)", "[Company Name]", "Name: [●]  Title: [●]"]]
+  };
+})();

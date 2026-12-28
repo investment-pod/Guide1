@@ -12,8 +12,8 @@ window.GUIDE = window.GUIDE || {};
   /* Term sheet */
   insertAfter("ts", "Redemption / Put", { l: "C", ko: "콜옵션", en: "Call Option",
     def: { ko: "창업자(또는 회사가 지정하는 자)가 투자자 주식 일부를 정해진 가격에 사올 수 있는 권리, 또는 투자자가 추가 지분을 사올 수 있는 권리.", en: "A right for founders (or a designee) to buy back part of the investor's shares at a set price, or for the investor to buy more." },
-    must: { ko: "텀시트에서 부여 여부·대상 비율·행사 기간·가격 산식(최저 수익률)을 미리 정합니다. 본계약에서 새로 요구되면 경제 조건이 바뀌므로 텀시트 단계에서 막아야 합니다.", en: "Fix whether it exists, the portion, window and price formula (minimum return) in the term sheet; introducing it later changes the economics." },
-    flag: { ko: "텀시트에 없던 창업자 콜옵션이 본계약 초안에 추가됨", en: "A founder call appears in the definitive draft without being in the term sheet" } });
+    must: { ko: "Term sheet에서 부여 여부·대상 비율·행사 기간·가격 산식(최저 수익률)을 미리 정합니다. 본계약에서 새로 요구되면 경제 조건이 바뀌므로 Term sheet 단계에서 막아야 합니다.", en: "Fix whether it exists, the portion, window and price formula (minimum return) in the term sheet; introducing it later changes the economics." },
+    flag: { ko: "Term sheet에 없던 창업자 콜옵션이 본계약 초안에 추가됨", en: "A founder call appears in the definitive draft without being in the term sheet" } });
 
   /* SSA */
   insertAfter("rcps", "Redemption Right", { l: "O", ko: "회사 상환권 (발행회사 콜)", en: "Company Redemption Right (Issuer Call)",

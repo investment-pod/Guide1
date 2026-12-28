@@ -56,7 +56,7 @@ GUIDE.contracts.push(
 },
 {
   id: "ts", deal: "common", code: "C-2",
-  title: { ko: "텀시트 / 투자의향서", en: "Term Sheet / LOI" },
+  title: { ko: "Term sheet / 투자의향서", en: "Term Sheet / LOI" },
   when: { ko: "실사 착수 전 주요 조건 합의", en: "Before full diligence" },
   parties: { ko: "투자자 – 회사 (창업자 서명 포함)", en: "Investor, company and founders" },
   law: { ko: "국내: 자체 양식 / 미국: NVCA Term Sheet", en: "KR: in-house form / US: NVCA term sheet" },
@@ -119,10 +119,10 @@ GUIDE.contracts.push(
       must: { ko: "미국은 회사가 리드 투자자 비용을 상한 내 부담하는 관행. 국내는 각자 부담이 일반적.", en: "US: company pays lead counsel up to a cap. KR: each party bears its own." },
       flag: { ko: "딜 무산 시에도 비용 전액 당사 부담", en: "We pay everything even if the company walks" } },
     { l: "R", ko: "구속력 범위", en: "Binding and Non-binding Provisions",
-      def: { ko: "텀시트 중 법적 구속력이 있는 조항의 구분.", en: "Which provisions bind." },
+      def: { ko: "Term sheet 중 법적 구속력이 있는 조항의 구분.", en: "Which provisions bind." },
       must: { ko: "독점협상·비밀유지·비용·준거법만 구속, 나머지는 비구속 명시.", en: "Only exclusivity, confidentiality, expenses, governing law bind." },
-      flag: { ko: "구분이 없어 텀시트 전체가 계약으로 다퉈짐", en: "No distinction, inviting claims the whole term sheet binds" },
-      model: { ko: "본 텀시트는 제[ ]조(독점협상), 제[ ]조(비밀유지), 제[ ]조(비용) 및 제[ ]조(준거법)를 제외하고 당사자들에게 법적 구속력이 없다.", en: "Except for the sections titled Exclusivity, Confidentiality, Expenses and Governing Law, this Term Sheet is not binding on the parties." } }
+      flag: { ko: "구분이 없어 Term sheet 전체가 계약으로 다퉈짐", en: "No distinction, inviting claims the whole term sheet binds" },
+      model: { ko: "본 Term sheet은 제[ ]조(독점협상), 제[ ]조(비밀유지), 제[ ]조(비용) 및 제[ ]조(준거법)를 제외하고 당사자들에게 법적 구속력이 없다.", en: "Except for the sections titled Exclusivity, Confidentiality, Expenses and Governing Law, this Term Sheet is not binding on the parties." } }
   ]
 },
 {

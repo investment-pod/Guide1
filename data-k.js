@@ -70,7 +70,7 @@ window.GUIDE = window.GUIDE || {};
   "k~ts~conditions-precedent": ["회사 측 선행조건(정관 변경, 기존 주주 동의)은 있는데 우리 측 조건(투자심의·규제 승인)이 빠진 경우", "선행조건 미충족 시 누가 비용을 부담하는지 정하지 않은 경우"],
   "k~ts~exclusivity-no-shop": ["독점 기간 중 회사가 다른 투자자 제안을 받으면 우리에게 알려야 할 의무가 없는 경우"],
   "k~ts~expenses": ["회사가 부담하기로 한 우리 비용을 투자금에서 공제하는지, 따로 지급하는지 불명확한 경우"],
-  "k~ts~binding-and-non-binding-provisions": ["텀시트 유효기간이 없어 몇 달 뒤 조건 그대로 투자를 요구받을 수 있는 경우"],
+  "k~ts~binding-and-non-binding-provisions": ["Term sheet 유효기간이 없어 몇 달 뒤 조건 그대로 투자를 요구받을 수 있는 경우"],
   // LOI
   "k~loi~proposed-investment": ["투자 형태를 ‘보통주’로 적어 이후 우선주 협상에서 불리한 출발점이 되는 경우"],
   "k~loi~due-diligence": ["회사가 실사 자료를 늦게 줘도 일정이 우리 탓으로 밀리는 구조"],

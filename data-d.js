@@ -128,7 +128,7 @@ GUIDE.jurTable = [
   { id: "forms", item: { ko: "표준 문서", en: "Standard forms" },
     KR: { ko: "자체 투자계약서, 조건부지분인수계약", en: "In-house investment agreement; K-SAFE" },
     US: { ko: "NVCA 모델 문서, YC SAFE", en: "NVCA model documents; YC SAFE" },
-    SG: { ko: "VIMA(SAL·SVCA): 텀시트, SSA, SHA, CARE, 모델 정관", en: "VIMA (SAL / SVCA): term sheet, SSA, SHA, CARE, model constitution" },
+    SG: { ko: "VIMA(SAL·SVCA): Term sheet, SSA, SHA, CARE, 모델 정관", en: "VIMA (SAL / SVCA): term sheet, SSA, SHA, CARE, model constitution" },
     AE: { ko: "영국식 SSA·SHA·Articles, 홀딩 단계 SAFE·노트", en: "English-style SSA, SHA, Articles; holdco SAFEs and notes" },
     TH: { ko: "현지 로펌 SSA·SHA·정관(AoA), 싱가포르 홀딩 시 VIMA", en: "Local-counsel SSA, SHA, AoA; VIMA if flipped to Singapore" } },
   { id: "pref", item: { ko: "우선주", en: "Preferred shares" },
@@ -185,7 +185,7 @@ GUIDE.jurTable = [
 GUIDE.matrixCols = ["KR", "US", "SG", "AE", "TH"];
 GUIDE.matrix = [
   { d: { ko: "비밀유지계약서", en: "NDA" }, v: ["●","●","●","●","●"] },
-  { d: { ko: "텀시트·투자의향서", en: "Term Sheet / LOI" }, v: ["●","●","●","●","●"] },
+  { d: { ko: "Term sheet·투자의향서", en: "Term Sheet / LOI" }, v: ["●","●","●","●","●"] },
   { d: { ko: "조건부지분인수계약 (국내 SAFE)", en: "K-SAFE" }, v: ["○","–","–","–","–"] },
   { d: { ko: "신주인수계약 (RCPS) + 주주간계약", en: "Subscription (RCPS) + shareholder rights" }, v: ["●","–","–","–","–"] },
   { d: { ko: "전환사채 인수계약", en: "Convertible bond" }, v: ["○","–","–","–","○"] },

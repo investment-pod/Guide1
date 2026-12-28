@@ -93,7 +93,7 @@ window.GUIDE = window.GUIDE || {};
   "k~ts~expenses": [
     ["US", "회사가 리드 투자자 법률비용을 상한 내에서 부담하는 관행이 있습니다.", "Company pays lead counsel up to a cap."],
     ["KR", "각자 부담이 일반적입니다.", "Each party bears its own."],
-    ["SG", "VIMA 텀시트는 비용 조항 선택지를 제시합니다.", "VIMA term sheet offers options."]],
+    ["SG", "VIMA Term sheet은 비용 조항 선택지를 제시합니다.", "VIMA term sheet offers options."]],
   "k~ts~binding-and-non-binding-provisions": [
     ["KR", "구속 조항을 번호로 특정하지 않으면 전체 구속력 분쟁이 생길 수 있습니다.", "Identify binding clauses by number to avoid disputes."],
     ["US", "뉴욕·델라웨어 판례는 ‘성실 협상 의무’를 인정하는 경우가 있어 문구를 명확히 합니다.", "Some US courts imply good-faith negotiation duties; draft clearly."]],
@@ -119,7 +119,7 @@ window.GUIDE = window.GUIDE || {};
     ["US", "구속력 없음 문구가 약하면 promissory estoppel 주장 여지가 있습니다.", "Weak wording invites promissory estoppel claims."],
     ["KR", "구속 조항을 번호로 특정합니다.", "Identify binding paragraphs by number."]],
   "k~loi~exclusivity": [
-    ["KR", "LOI 단계 독점은 짧게, 본격 독점은 텀시트에서 둡니다.", "Keep LOI exclusivity short; full exclusivity in the term sheet."],
+    ["KR", "LOI 단계 독점은 짧게, 본격 독점은 Term sheet에서 둡니다.", "Keep LOI exclusivity short; full exclusivity in the term sheet."],
     ["SG", "현지 경쟁 라운드가 있으면 회사가 거절하는 경우가 많습니다.", "Companies often refuse when competing rounds exist."]],
   "k~loi~confidentiality-costs-governing-law": [
     ["KR", "감독당국 공개 예외를 넣습니다.", "Add a regulator carve-out."],

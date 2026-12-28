@@ -9,7 +9,7 @@ GUIDE.ui = {
     search: "조항명, 용어 검색 (예: SHA, 진술, 보장)",
     toc: "목차",
     assumptions: "사전 확인 사항",
-    assumptionsLead: "증권사가 초기기업에 투자할 때 계약서 바깥에서 결론이 정해지는 사항입니다. 텀시트를 보내기 전에 확인하세요.",
+    assumptionsLead: "증권사가 초기기업에 투자할 때 계약서 바깥에서 결론이 정해지는 사항입니다. Term sheet을 보내기 전에 확인하세요.",
     matrix: "딜 유형별 필요 문서",
     matrixLead: "● 필수 · ○ 상황에 따라 필요 · – 해당 없음",
     clauses: "조항",
@@ -59,7 +59,7 @@ GUIDE.assumptions = [
   { sev: "high",
     t: { ko: "투자 주체(Vehicle)를 먼저 확정했는가", en: "Has the investing vehicle been fixed?" },
     d: { ko: "고유자금 직접투자, 신기술사업투자조합, PEF·벤처투자조합 중 무엇으로 들어가는지에 따라 계약 당사자, 적용 법률(자본시장법·여신전문금융업법·벤처투자법), 투자 가능한 증권, 이해관계인 책임 제한 적용 여부가 모두 달라집니다.", en: "Proprietary capital, a new-technology investment partnership, or a PEF/venture fund each changes the contracting party, governing regime (FSCMA, Specialized Credit Finance Business Act, Venture Investment Act), eligible securities, and whether limits on founder liability apply." },
-    a: { ko: "텀시트 전에 vehicle을 확정하고, 계약서상 투자자 명의·서명권자·송금 계좌를 일치시킬 것", en: "Fix the vehicle before the term sheet; align investor name, signatory and remitting account in every document." } },
+    a: { ko: "Term sheet 전에 vehicle을 확정하고, 계약서상 투자자 명의·서명권자·송금 계좌를 일치시킬 것", en: "Fix the vehicle before the term sheet; align investor name, signatory and remitting account in every document." } },
   { sev: "high",
     t: { ko: "금산법 제24조 지분 한도", en: "Financial Industry Structure Improvement Act, Art. 24" },
     d: { ko: "금융기관이 다른 회사 의결권 주식의 20% 이상을 소유하거나, 5% 이상을 소유하면서 동일계열 금융기관과 함께 사실상 지배하게 되는 경우 금융위원회 사전승인 대상입니다. 우선주 전환·리픽싱·후속 Pro-rata 행사 후 지분율까지 계산해야 합니다.", en: "A financial institution that will hold 20%+ of another company's voting shares, or 5%+ while effectively controlling it together with affiliated financial institutions, needs prior FSC approval. Model the stake after conversion, refixing and pro-rata follow-ons." },
@@ -116,7 +116,7 @@ GUIDE.assumptions = [
 
 GUIDE.matrix = [
   { d: { ko: "비밀유지계약서", en: "NDA" }, v: ["●","●","●","●","●"] },
-  { d: { ko: "텀시트·투자의향서", en: "Term Sheet / LOI" }, v: ["●","○","●","○","●"] },
+  { d: { ko: "Term sheet·투자의향서", en: "Term Sheet / LOI" }, v: ["●","○","●","○","●"] },
   { d: { ko: "조건부지분인수계약", en: "Conditional Equity Agreement (K-SAFE)" }, v: ["–","●","–","–","–"] },
   { d: { ko: "신주인수계약 (RCPS 조건)", en: "Subscription Agreement (RCPS terms)" }, v: ["●","–","–","–","–"] },
   { d: { ko: "투자계약 – 주주권리·확약", en: "Investment Agreement – Shareholder Rights" }, v: ["●","○","○","–","–"] },

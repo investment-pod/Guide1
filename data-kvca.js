@@ -40,7 +40,7 @@ window.GUIDE = window.GUIDE || {};
     title: t("SSA – 신주인수계약 (보통주)", "SSA – Share Subscription Agreement (Common Shares)"),
     when: t("우선주 없이 단순하게 들어가는 초기 투자, 다른 투자자와 같은 조건으로 참여하는 소액 지분 투자", "Simple early-stage rounds without preferred terms, or small stakes on the same terms as others"),
     parties: t("투자자 – 회사(발행회사) – 이해관계인(대표이사·최대주주)", "Investor, company (issuer) and interested persons (CEO, major shareholder)"),
-    law: t("한국: 상법 제416조~제418조(신주발행·제3자 배정) / KVCA 기준투자계약서(분리형·직접투자용)", "Korea: Commercial Act Arts. 416–418 (new shares, third-party allotment) / KVCA standard form (split, direct investment)"),
+    law: t("한국: 상법 제416조~제418조(신주발행·제3자 배정) / KVCA 기준투자계약서 참고", "Korea: Commercial Act Arts. 416–418 (new shares, third-party allotment) / KVCA standard form (reference)"),
     summary: t("보통주를 새로 받는 계약입니다. 우선배당·잔여재산 우선분배·리픽싱 같은 우선주 권리가 없어서, 하방 보호는 전부 주주간계약서(동의권, 주식매수청구권, 위약벌)로 확보해야 합니다. KVCA 분리형 양식이라 투자계약서와 주주간계약서를 함께 체결합니다.", "We subscribe for new common shares. There are no preferred rights (dividend or liquidation preference, refixing), so all downside protection comes from the shareholders' agreement (consents, put, penalties). The KVCA split form is signed together with the SHA."),
     clauses: [
       k("R", "발행 주식의 내용", "Issuance of Common Shares",
@@ -61,7 +61,7 @@ window.GUIDE = window.GUIDE || {};
     title: t("SSA – 신주인수계약 (CPS · 전환우선주)", "SSA – Share Subscription Agreement (CPS · Convertible Preferred)"),
     when: t("상환권 없이 우선배당·우선분배·전환가 조정만 필요한 투자, 회사가 회계상 부채 분류를 피하고 싶을 때", "When we need preferences and refixing but no redemption, or the company wants to avoid liability classification"),
     parties: t("투자자 – 회사(발행회사) – 이해관계인(대표이사·최대주주)", "Investor, company (issuer) and interested persons (CEO, major shareholder)"),
-    law: t("한국: 상법 제344조(종류주식), 제346조(전환주식), 제418조 / KVCA 기준투자계약서(분리형·직접투자용)", "Korea: Commercial Act Arts. 344 (class shares), 346 (convertible shares), 418 / KVCA standard form (split, direct investment)"),
+    law: t("한국: 상법 제344조(종류주식), 제346조(전환주식), 제418조 / KVCA 기준투자계약서 참고", "Korea: Commercial Act Arts. 344 (class shares), 346 (convertible shares), 418 / KVCA standard form (reference)"),
     summary: t("RCPS에서 상환권을 뺀 우선주입니다. 우선배당, 잔여재산 우선분배, 보통주 전환권과 전환가액 조정(리픽싱)은 그대로 있습니다. 상환이 없어 배당가능이익 제약이 없고 회사 재무제표에서 자본으로 잡히기 쉽지만, 원금 회수는 주주간계약서의 주식매수청구권에 기대야 합니다.", "Preferred shares like RCPS but without redemption. Dividend and liquidation preferences, conversion and refixing remain. With no redemption there is no distributable-profit limit and the shares are more likely to be equity on the company's books, but recovering principal relies on the put in the SHA."),
     clauses: [
       k("R", "발행 주식의 내용", "Issuance of Shares",
@@ -101,7 +101,7 @@ window.GUIDE = window.GUIDE || {};
     title: t("SSA – 신주인수계약 (BW · 신주인수권부사채)", "SSA – Bond with Warrant Subscription Agreement (BW)"),
     when: t("원금 회수 장치(만기 상환·풋)를 유지하면서 신주를 살 권리도 따로 갖고 싶을 때, 신주인수권만 분리해 넘길 가능성이 있을 때", "When we want principal protection plus a separate right to buy shares, possibly transferring the warrant on its own"),
     parties: t("투자자(사채권자) – 회사(발행회사) – 이해관계인(대표이사·최대주주)", "Investor (bondholder), company (issuer) and interested persons (CEO, major shareholder)"),
-    law: t("한국: 상법 제516조의2~제516조의11(신주인수권부사채), 자본시장법 제165조의10(상장사 사모 분리형 발행 제한) / KVCA 기준투자계약서(직접투자용)", "Korea: Commercial Act Arts. 516-2 to 516-11 (bonds with warrants), Capital Markets Act Art. 165-10 (no private detachable BW for listed issuers) / KVCA standard form (direct investment)"),
+    law: t("한국: 상법 제516조의2~제516조의11(신주인수권부사채), 자본시장법 제165조의10(상장사 사모 분리형 발행 제한) / KVCA 기준투자계약서 참고", "Korea: Commercial Act Arts. 516-2 to 516-11 (bonds with warrants), Capital Markets Act Art. 165-10 (no private detachable BW for listed issuers) / KVCA standard form (reference)"),
     summary: t("사채(빚)로 돈을 넣고, 별도로 정해진 가격에 신주를 살 수 있는 권리(신주인수권)를 받는 계약입니다. CB는 사채가 주식으로 바뀌지만, BW는 사채가 남은 채로 신주인수권을 행사하고 대금은 현금이나 사채로 대신 냅니다(대용납입). 이 양식은 분리형이라 신주인수권만 따로 양도할 수 있습니다. 주주간계약서 없이 투자금 용도·동의권·보고·기한이익 상실이 이 계약서 안에 들어 있습니다.", "We lend to the company and separately receive warrants to subscribe for new shares at a set price. Unlike a CB, the bond survives; the exercise price is paid in cash or by surrendering bonds. This detachable form lets the warrant be transferred alone. There is no separate SHA: use of proceeds, consents, reporting and acceleration are in this agreement."),
     clauses: [
       k("R", "사채의 발행 조건", "Terms of the Bonds",
@@ -208,4 +208,67 @@ window.GUIDE = window.GUIDE || {};
     SG("k~bw~repayment-and-put-option", "비거주자에게 주는 이자는 싱가포르 원천징수 대상이며, 한-싱 조세조약으로 줄일 수 있습니다.", "Interest to non-residents bears withholding tax, reducible under the Korea–Singapore treaty.");
     SG("k~bw~events-of-default-acceleration", "도산 사유는 IRDA 2018(청산·사법관리·채무조정 스킴) 기준으로 적습니다.", "Define insolvency events by reference to IRDA 2018 (winding-up, judicial management, schemes).");
   }
+})();
+
+/* LOC – 투자확약서 */
+(function () {
+  var G = window.GUIDE;
+  if (!G.contracts || G.contracts.some(function (c) { return c.id === "loc"; })) return;
+  function t(ko, en) { return { ko: ko, en: en }; }
+  function k(l, ko, en, def, must, flag) { return { l: l, ko: ko, en: en, def: t(def[0], def[1]), must: t(must[0], must[1]), flag: t(flag[0], flag[1]) }; }
+  var loc = {
+    id: "loc", deal: "common", code: "3-1",
+    title: t("투자확약서 (LOC)", "Letter of Commitment (LOC)"),
+    when: t("투자심의위원회 승인 후, 회사가 정부 지원사업·은행 대출·공동투자자 모집 등에 우리 투자 확정을 증빙해야 할 때", "After investment committee approval, when the company must evidence our commitment to a government programme, lender or co-investors"),
+    parties: t("투자자 발신, 회사 수신·확인 서명", "Issued by the investor, acknowledged by the company"),
+    law: t("본계약과 같은 준거법 / 공식 표준양식은 없음(사내 양식으로 운영)", "Same governing law as the main deal / no official standard form (use a house form)"),
+    summary: t("LOI가 ‘투자를 검토하고 있다’는 의향이라면, LOC는 ‘조건이 갖춰지면 이 금액을 투자하겠다’는 확약입니다. 회사는 이 서류로 지원사업 매칭, 대출, 다른 투자자 유치를 진행하므로 구속력이 생길 수 있습니다. 그래서 반드시 내부 승인(투심위·결재)을 마친 뒤 발행하고, 확약의 조건, 유효기간, 사용처를 좁게 적어야 합니다.", "Where an LOI signals interest, an LOC commits us to invest a stated amount if conditions are met. The company relies on it for matching grants, loans or other investors, so it can bind us. Issue it only after internal approval and keep the conditions, expiry and permitted use narrow."),
+    clauses: [
+      k("R", "내부 승인 후 발행", "Internal Approval before Issuance",
+        ["발행 전에 끝내야 할 사내 절차.", "Internal steps to finish before issuing."],
+        ["투자심의위원회 승인과 전결 규정상 결재를 마친 뒤, 권한 있는 임원 명의로 발행합니다. 발행 사실과 사본을 투자 기록(딜 히스토리)에 남깁니다.", "Issue only after IC approval and sign-off under the delegation of authority, signed by an authorised officer; record the issue and copy in the deal file."],
+        ["투심 전에 ‘형식적인 서류’라며 먼저 발행하는 경우입니다. 회사나 제3자가 이를 믿고 움직이면 우리가 투자를 거절할 때 신뢰이익 배상 문제가 생길 수 있습니다.", "Issued before IC approval as a formality"]),
+      k("R", "확약 대상과 금액", "Committed Investment",
+        ["투자 형태·금액·기업가치.", "Instrument, amount and valuation."],
+        ["증권 종류(보통주·CPS·RCPS·CB·BW), 확약 금액(상한), 투자 전 기업가치 또는 주당 가격, 다른 투자자와의 라운드 구성. 금액은 ‘최대 [●]원’처럼 상한으로 적습니다.", "Instrument, committed amount as a cap, pre-money valuation or price per share, and round composition. State the amount as ‘up to’."],
+        ["‘[●]원을 투자한다’로 확정 금액만 적은 경우입니다. 라운드 규모가 줄어도 우리 금액은 줄일 수 없습니다.", "Fixed amount with no cap or scaling"]),
+      k("R", "확약의 조건", "Conditions to the Commitment",
+        ["투자를 실행하기 위한 전제 조건.", "Conditions to funding."],
+        ["본계약(투자계약·주주간계약) 체결, 실사 결과 중대한 문제 없음, 중대한 부정적 변동 없음, 법령상 승인·신고(금산법·외국환거래법), Term sheet 조건 유지, [최소 라운드 규모 달성·리드 투자자 확정].", "Signing of the definitive agreements, satisfactory diligence, no material adverse change, regulatory approvals and filings, term sheet terms unchanged, [minimum round size or lead investor confirmed]."],
+        ["조건 없이 ‘투자를 확약한다’고만 쓴 경우입니다. 실사에서 문제가 나와도 빠져나올 근거가 없습니다.", "Unconditional commitment"]),
+      k("R", "구속력의 범위", "Binding Effect",
+        ["어디까지 법적으로 묶이는지.", "What is legally binding."],
+        ["조건 충족 시 본계약을 체결할 의무만 지고, 구체적 권리·의무는 본계약에 따른다고 적습니다. 조건 불충족이나 유효기간 경과 시 자동 실효.", "We are bound only to enter the definitive agreements once conditions are met; detailed rights follow those agreements. Lapses automatically if conditions fail or the letter expires."],
+        ["구속력 범위를 적지 않은 경우입니다. 확약서 자체로 투자금 지급 의무가 생긴다고 다퉈질 수 있습니다.", "Binding scope left open"]),
+      k("R", "유효기간", "Validity Period",
+        ["확약이 살아 있는 기간.", "How long the commitment lasts."],
+        ["발행일부터 [3~6]개월 또는 특정일까지. 그때까지 본계약을 체결하지 못하면 별도 통지 없이 효력을 잃습니다. 연장은 서면으로만.", "[3–6] months or a fixed date; lapses without notice if no definitive agreement is signed; extensions only in writing."],
+        ["유효기간이 없는 경우입니다. 1년 뒤 시장이 바뀐 뒤에도 같은 조건으로 투자하라는 요구를 받을 수 있습니다.", "No expiry"]),
+      k("R", "사용 목적·제출처 제한", "Permitted Use",
+        ["회사가 이 서류를 쓸 수 있는 곳.", "Where the company may use the letter."],
+        ["제출처를 [정부 지원사업명 / 금융기관명 / 공동투자자]로 한정하고, 그 외 공개·보도·홍보 사용은 우리의 사전 서면 동의를 받도록 합니다.", "Limit use to [named programme, lender or co-investors]; any other disclosure, press or marketing needs our prior written consent."],
+        ["사용처 제한이 없는 경우입니다. 회사가 보도자료나 다른 투자자 유치에 ‘한화투자증권 투자 확정’으로 쓸 수 있습니다.", "No restriction on use or publicity"]),
+      k("C", "양도 금지", "No Assignment",
+        ["확약상 지위를 넘길 수 없음.", "No transfer of the letter."],
+        ["회사는 확약서상 권리를 제3자에게 양도하거나 담보로 제공할 수 없습니다. 우리는 계열사나 우리가 지정하는 법인이 투자하도록 할 수 있게 둡니다.", "The company may not assign or pledge the letter; we may designate an affiliate to invest."],
+        ["회사가 확약서를 담보처럼 쓰는 경우입니다. 대출 기관이 우리에게 직접 이행을 요구할 수 있습니다.", "Letter used as security"]),
+      k("C", "책임 제한", "Limitation of Liability",
+        ["확약 위반 시 책임 범위.", "Liability if the commitment is not honoured."],
+        ["간접·특별손해와 일실이익은 배상하지 않고, 책임 한도는 [확약 금액의 [●]%]로 둡니다.", "Exclude indirect, special and lost-profit damages; cap liability at [[●]% of the committed amount]."],
+        ["책임 한도가 없는 경우입니다. 회사가 지원사업 탈락이나 대출 실패 손해까지 청구할 수 있습니다.", "Unlimited liability"]),
+      k("O", "비밀유지·준거법", "Confidentiality and Governing Law",
+        ["일반 조항.", "Boilerplate."],
+        ["확약서 내용은 제출처 외에는 비밀. 대한민국 법, 서울중앙지방법원 관할(해외 회사는 본계약 준거법·중재지와 맞춤).", "Confidential except to permitted recipients; Korean law and Seoul Central District Court (align with the main deal for overseas companies)."],
+        ["—", "—"])
+    ]
+  };
+  var at = G.contracts.map(function (c) { return c.id; }).indexOf("ts");
+  G.contracts.splice(at < 0 ? 2 : at + 1, 0, loc);
+  if (G.jurOf) G.jurOf.loc = ["ALL"]; if (G.groupOf) G.groupOf.loc = "doc";
+  if (G.flow) {
+    var fi = G.flow.map(function (f) { return f.id; }).indexOf("ts");
+    G.flow.splice(fi < 0 ? G.flow.length : fi + 1, 0, { id: "loc", stage: t("3. 투자 확약 (LOC)", "3. Commitment (LOC)"), bind: t("조건부 구속 (조건 충족 시 본계약 체결)", "Conditionally binding (sign definitives once conditions are met)"), who: t("투자자 (투심 승인 후)", "Investor (after IC approval)") });
+  }
+  if (G.files) G.files.loc = { ko: "ko-loc.docx", en: "en-loc.docx" };
+  if (G.fileNames) { G.fileNames["ko-loc.docx"] = "LOC_투자확약서_예시.docx"; G.fileNames["en-loc.docx"] = "LOC_Letter_of_Commitment_Sample.docx"; }
 })();
