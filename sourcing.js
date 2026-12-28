@@ -162,9 +162,15 @@
       var L = [], bad = function (t) { return '<li class="bad">' + t + "</li>"; }, good = function (t) { return '<li class="good">' + t + "</li>"; };
       L.push(perm === "granted" ? good("이 휴대폰: 알림 허용됨") : perm === "denied" ? bad("이 휴대폰: 알림이 차단됨 → 휴대폰 설정에서 딜메이트 알림 허용") : perm === "default" ? bad("이 휴대폰: 아직 알림을 켜지 않음 → 위에서 '즉시+요약' 선택") : bad("이 화면은 알림을 지원하지 않음 (아이폰은 홈 화면 앱에서)"));
       L.push(j.registered ? good("서버 등록: 됨 (" + (j.mode === "digest" ? "아침 요약만" : "즉시+요약") + ")") : bad("서버 등록: 안 됨 → 위에서 알림 방식을 다시 선택해 주세요"));
-      L.push((j.lastCron && Date.now() - Date.parse(j.lastCron) < 90 * 60e3) ? good("30분 자동 실행: 정상 (" + ago(j.lastCron) + ")") : bad("30분 자동 실행: " + (j.lastCron ? ago(j.lastCron) + " 이후 멈춤" : "기록 없음") + " → Cloudflare Cron 트리거 확인 (아침 요약은 이게 있어야 갑니다)"));
+      L.push((j.lastCron && Date.now() - Date.parse(j.lastCron) < 45 * 60e3) ? good("15분 자동 수집: 정상 (마지막 " + ago(j.lastCron) + ")") : bad("15분 자동 수집: " + (j.lastCron ? ago(j.lastCron) + " 이후 멈춤" : "기록 없음") + " → Cloudflare Cron 트리거 확인 (아침 요약은 이게 있어야 갑니다)"));
       L.push('<li>등록된 관리자 기기 ' + j.devices + "대 · 마지막 아침 요약 " + (j.digestDay || "아직 없음") + " · 대기 중인 소식 " + j.queue + "건</li>");
-      var log = (j.log || []).map(function (x) { return "<li" + (x.ok ? "" : ' class="bad"') + ">" + esc(ago(x.at)) + " · " + esc(x.kind) + " · " + esc(x.title) + (x.ok ? "" : " (실패 " + esc(x.status) + ")") + "</li>"; }).join("");
+      /* 같은 알림을 여러 기기에 보낸 기록은 한 줄로 묶음 */
+      var grp = [];
+      (j.log || []).forEach(function (x) {
+        var k = [x.kind, x.title, x.body, x.ok, x.status].join("|"), g = grp[grp.length - 1];
+        if (g && g.k === k && Math.abs(Date.parse(g.x.at) - Date.parse(x.at)) < 5 * 60e3) g.n++; else grp.push({ k: k, x: x, n: 1 });
+      });
+      var log = grp.map(function (g) { var x = g.x; return "<li" + (x.ok ? "" : ' class="bad"') + ">" + esc(ago(x.at)) + " · " + esc(x.kind) + " · " + esc(x.title) + (x.kind === "즉시" && x.body ? " — " + esc(x.body) : "") + (x.ok ? "" : " (실패 " + esc(x.status) + ")") + "</li>"; }).join("");
       box.innerHTML = "<b>알림 상태 점검</b><ul>" + L.join("") + "</ul>" + (log ? '<b class="sub">최근 보낸 알림</b><ul>' + log + "</ul>" : '<p class="m">아직 보낸 알림이 없습니다. 중요·참고 소식은 기사가 나온 지 하루 안에·아침 8시~밤 10시에 바로 가고, 밤사이 나온 소식은 아침 8시에 모아서 갑니다.</p>');
     }).catch(function (er) { box.innerHTML = '<b>알림 상태 점검</b><p class="m">서버에서 상태를 받지 못했습니다 (' + esc(er.message) + "). Cloudflare에 최신 worker.js가 배포됐는지 확인해 주세요.</p>"; });
   }
