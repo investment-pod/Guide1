@@ -134,8 +134,10 @@
     back.innerHTML = '<div class="so-form" role="dialog" aria-modal="true" aria-label="소식 알림 설정"><div class="pfv-h"><h3>소식 알림 설정</h3><span class="sp"></span><button class="so-x2" data-push-close aria-label="닫기">×</button></div>' +
       '<p class="pu-st">' + st + '</p><div class="pu-seg" role="radiogroup" aria-label="알림 방식">' + opt("both", "즉시+요약") + opt("digest", "아침 요약만") + opt("off", "끄기") + "</div>" +
       '<ul class="pu-rules"><li>중요(5점): 아침 8시~밤 10시에는 바로 알림</li><li>참고(4점): 매일 아침 8:00에 한 번 모아서 알림</li><li>회사별 하루 1번, 하루 최대 3번까지만 보냅니다</li><li>밤 10시~아침 8시 소식은 다음 날 아침 요약에 모읍니다</li><li>관리자로 로그인한 기기만 받습니다 (로그아웃하면 꺼짐)</li></ul>' +
+      '<div class="pu-diag" data-push-diag><b>알림 상태 점검</b><p class="m">확인 중…</p></div>' +
       '<div class="acts"><span></span><span>' + (pushOn() ? '<button class="so-btn ghost" data-push-test>테스트 알림 보내기</button>' : "") + '<button class="so-btn" data-push-close>닫기</button></span></div></div>';
     document.body.appendChild(back);
+    pushDiag(back);
     back.addEventListener("click", function (e) {
       var t;
       if (e.target === back || e.target.closest("[data-push-close]")) { back.remove(); return; }
@@ -151,6 +153,20 @@
       }
     });
     back.addEventListener("keydown", function (e) { if (e.key === "Escape") back.remove(); });
+  }
+  function ago(iso) { var t = Date.parse(iso); if (!t) return ""; var m = Math.round((Date.now() - t) / 60000); return m < 1 ? "방금" : m < 60 ? m + "분 전" : m < 1440 ? Math.round(m / 60) + "시간 전" : Math.round(m / 1440) + "일 전"; }
+  function pushDiag(back) {
+    var box = back.querySelector("[data-push-diag]"); if (!box) return;
+    var perm = pushOk() ? Notification.permission : "unsupported";
+    fetch(API + "/push/status?ep=" + encodeURIComponent(pushSt.ep || ""), { headers: newsHead() }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); }).then(function (j) {
+      var L = [], bad = function (t) { return '<li class="bad">' + t + "</li>"; }, good = function (t) { return '<li class="good">' + t + "</li>"; };
+      L.push(perm === "granted" ? good("이 휴대폰: 알림 허용됨") : perm === "denied" ? bad("이 휴대폰: 알림이 차단됨 → 휴대폰 설정에서 딜메이트 알림 허용") : perm === "default" ? bad("이 휴대폰: 아직 알림을 켜지 않음 → 위에서 '즉시+요약' 선택") : bad("이 화면은 알림을 지원하지 않음 (아이폰은 홈 화면 앱에서)"));
+      L.push(j.registered ? good("서버 등록: 됨 (" + (j.mode === "digest" ? "아침 요약만" : "즉시+요약") + ")") : bad("서버 등록: 안 됨 → 위에서 알림 방식을 다시 선택해 주세요"));
+      L.push((j.lastCron && Date.now() - Date.parse(j.lastCron) < 90 * 60e3) ? good("30분 자동 실행: 정상 (" + ago(j.lastCron) + ")") : bad("30분 자동 실행: " + (j.lastCron ? ago(j.lastCron) + " 이후 멈춤" : "기록 없음") + " → Cloudflare Cron 트리거 확인 (아침 요약은 이게 있어야 갑니다)"));
+      L.push('<li>등록된 관리자 기기 ' + j.devices + "대 · 마지막 아침 요약 " + (j.digestDay || "아직 없음") + " · 대기 중인 소식 " + j.queue + "건</li>");
+      var log = (j.log || []).map(function (x) { return "<li" + (x.ok ? "" : ' class="bad"') + ">" + esc(ago(x.at)) + " · " + esc(x.kind) + " · " + esc(x.title) + (x.ok ? "" : " (실패 " + esc(x.status) + ")") + "</li>"; }).join("");
+      box.innerHTML = "<b>알림 상태 점검</b><ul>" + L.join("") + "</ul>" + (log ? '<b class="sub">최근 보낸 알림</b><ul>' + log + "</ul>" : '<p class="m">아직 보낸 알림이 없습니다. 중요(5점)는 새 기사가 나온 지 하루 안에·아침 8시~밤 10시에만 바로 가고, 참고(4점)는 다음 날 아침 8시에 모아서 갑니다.</p>');
+    }).catch(function (er) { box.innerHTML = '<b>알림 상태 점검</b><p class="m">서버에서 상태를 받지 못했습니다 (' + esc(er.message) + "). Cloudflare에 최신 worker.js가 배포됐는지 확인해 주세요.</p>"; });
   }
   /* 알림을 누르면 해당 기업 팝업의 '소식' 탭 열기 */
   var pushOpenCo = null;
@@ -179,7 +195,7 @@
         (n.impact ? '<p class="nwi-imp t-' + esc(n.tone || "flat") + '"><b>' + ({ up: "▲ 우리에게", down: "▼ 우리에게" }[n.tone] || "● 우리에게") + "</b> " + esc(n.impact) + "</p>" : "") +
         '<div class="nwi-ft"><span>' + esc(n.source || "") + " · " + esc(nwWhen(n.at)) + (oth.length ? " · 외 " + oth.length + "곳 보도" : "") + '</span><span class="sp"></span>' + link(n.url, "원문 보기 ↗") + "</div>" +
         (oth.length ? '<ul class="nwi-oth">' + oth.map(function (o) { return "<li>" + link(o.url, o.source || "기사") + "</li>"; }).join("") + "</ul>" : "") +
-        (isAdmin ? '<div class="nwi-adm"><div class="nwa-l"><span class="so-sc go">관리자</span><span>점수가 맞지 않으면</span></div><div class="nwa-b"><button type="button" class="so-mini nwa" data-nws-adj="' + esc(n.id) + '" data-d="-1">' + (n.score >= 5 ? "참고(4점)로 낮춤" : "목록에서 빼기(3점)") + "</button>" + (n.score >= 5 ? '<span class="nwa-max">이미 최고 점수</span>' : '<button type="button" class="so-mini nwa" data-nws-adj="' + esc(n.id) + '" data-d="1">중요(5점)로 높임</button>') + "</div></div>" : "") + "</article>";
+        (isAdmin ? '<div class="nwi-adm"><div class="nwa-l"><span class="so-sc go">관리자</span><span>점수가 맞지 않으면</span></div><div class="nwa-b"><button type="button" class="so-mini nwa" data-nws-adj="' + esc(n.id) + '" data-d="-1">' + (n.score >= 5 ? "참고(4점)로 낮춤" : "목록에서 빼기(3점)") + "</button>" + (n.score >= 5 ? '<span class="nwa-max">이미 최고 점수</span>' : '<button type="button" class="so-mini nwa" data-nws-adj="' + esc(n.id) + '" data-d="1">중요(5점)로 높임</button>') + '<button type="button" class="so-mini nwa" data-nws-adj="' + esc(n.id) + '" data-d="drop">오래된 기사로 빼기</button>' + "</div></div>" : "") + "</article>";
     }).join("");
   }
   function newsMarkSeen(id) {
@@ -215,7 +231,7 @@
     "body.so-viewer .so-bar,body.so-viewer .so-add,body.so-viewer .pft,body.so-viewer .so-legend span:nth-child(2),body.so-viewer .ctl-edit,body.so-viewer [data-nm-reset],body.so-viewer .nw-ct,body.so-viewer .nw-log,body.so-viewer [data-co-del],body.so-viewer [data-co-deal],body.so-viewer [data-nw-del]{display:none!important}.pfv-pub{margin-top:12px}",
     ".nws{background:var(--sheet,#fff);border:1px solid var(--line);border-radius:16px;padding:14px 16px 6px;margin:0 0 14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05)}.nws-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.nws-h h4{margin:0;font-size:var(--fs-md);font-weight:700}.nws-h .m{font-size:var(--fs-xs);color:var(--muted)}.nws-h .sp{flex:1}.nws-rf{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:0!important;border-radius:8px;background:transparent!important;box-shadow:none!important;color:var(--ink);cursor:pointer;padding:0}.nws-rf:hover{background:var(--accent-soft)!important}.nws-rf.off{color:var(--muted)}.nws-rf.on{color:var(--ink)}.nws-rf .bd{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#ea6a12;box-shadow:0 0 0 2px var(--sheet,#fff)}.nws-rf{position:relative}",
     ".nws-ask{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff7ef;border:1px solid #f6d2b4;border-radius:12px;padding:10px 12px;margin:6px 0 8px;font-size:var(--fs-sm)}.nws-ask span{flex:1 1 180px}",
-    ".pu-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--accent-soft,#f4f4f5);border-radius:12px;padding:4px;margin:6px 0 10px}.pu-seg button{font:inherit;font-size:var(--fs-sm);height:40px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}.pu-seg button[aria-checked=true]{background:var(--sheet,#fff);font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.12)}.pu-st{font-size:var(--fs-sm);margin:4px 0 10px}.pu-st b{font-weight:700}.pu-rules{margin:8px 0 12px;padding-left:18px;font-size:var(--fs-sm);color:var(--muted);line-height:1.7}.nws-rf.busy svg{animation:nwspin .9s linear infinite}@keyframes nwspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.nws-rf.busy svg{animation:none}}.nws-more{font:inherit;font-size:var(--fs-sm);font-weight:600;color:#2f66f6;background:none;border:0;cursor:pointer;padding:6px 0}",
+    ".pu-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--accent-soft,#f4f4f5);border-radius:12px;padding:4px;margin:6px 0 10px}.pu-seg button{font:inherit;font-size:var(--fs-sm);height:40px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}.pu-seg button[aria-checked=true]{background:var(--sheet,#fff);font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.12)}.pu-st{font-size:var(--fs-sm);margin:4px 0 10px}.pu-st b{font-weight:700}.pu-diag{margin:4px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fafafb;font-size:var(--fs-sm)}.pu-diag ul{margin:6px 0 4px;padding-left:18px;line-height:1.7}.pu-diag li.good{color:#1f7a45}.pu-diag li.bad{color:#b42318}.pu-diag .sub{display:block;margin-top:6px}.pu-diag .m{margin:6px 0 0;color:var(--muted)}.pu-rules{margin:8px 0 12px;padding-left:18px;font-size:var(--fs-sm);color:var(--muted);line-height:1.7}.nws-rf.busy svg{animation:nwspin .9s linear infinite}@keyframes nwspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.nws-rf.busy svg{animation:none}}.nws-more{font:inherit;font-size:var(--fs-sm);font-weight:600;color:#2f66f6;background:none;border:0;cursor:pointer;padding:6px 0}",
     ".nws-r>*{min-width:0}.nws-r{display:grid;grid-template-columns:auto minmax(90px,150px) minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:var(--fs-sm);color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;cursor:pointer}.nws-r:first-of-type{border-top:0}.nws-r:hover .nws-t{text-decoration:underline}.nws-r b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nws-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nws-d{font-size:var(--fs-xs);color:var(--muted);white-space:nowrap}.nws-r.unseen .nws-t{font-weight:600}.nws-r.unseen .nws-d::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#d92d20;margin-right:6px;vertical-align:1px}.nws-empty{font-size:var(--fs-sm);color:var(--muted);padding:8px 0 10px;margin:0}",
     ".nwb{display:inline-block;font-size:var(--fs-xs);font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap;border:1px solid}.nwb.s5{color:#b42318;background:#fdecea;border-color:#f7c6c0}.nwb.s4{color:#c2540c;background:#fff3e8;border-color:#f6d2b4}",
     ".so-chip.pf.has-nw{position:relative;overflow:visible}.so-chip.has-nw .nm{display:block;overflow:hidden;text-overflow:ellipsis}.nw-dot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #fff}.nw-dot.s5{background:#d92d20}.nw-dot.s4{background:#f08a2c}.pfv-tabs .nw-tdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d92d20;margin-left:5px;vertical-align:2px}",
@@ -824,6 +840,9 @@
   try { apiKey = localStorage.getItem("pod-team-key") || ""; } catch (e) {}
   /* 관리자(본인) 비밀번호: 잠금 기록·담당자·회계 반영 표·명칭은 관리자만 고침 */
   var adminKey = "", isAdmin = false, adminAsk = false;
+  /* 다른 화면(재무제표 가치평가 등)에서 로그인 상태를 확인할 때 씀 — 비밀번호 값은 서버 호출에만 쓰고 화면에 보이지 않음 */
+  window.DM_AUTH = function () { return { api: API, apiMode: apiMode, admin: isAdmin, key: adminKey }; };
+  window.DM_FLASH = function (m) { flash(m); };
   try { adminKey = localStorage.getItem("pod-admin-key") || ""; } catch (e) {}
   function adminCheck() {
     if (!apiMode || !adminKey) { isAdmin = false; return; }
@@ -1122,9 +1141,9 @@
     if (e.target === back || e.target.closest("[data-pfv-close]")) { back.remove(); pfvAcctOpen = -1; return; }
     if ((t = e.target.closest("[data-nws-adj]"))) {
       if (t.disabled) return; t.disabled = true; t.textContent = "바꾸는 중…";
-      fetch(API + "/news/adjust", { method: "POST", headers: newsHead(), body: JSON.stringify({ id: t.getAttribute("data-nws-adj"), delta: +t.getAttribute("data-d") }) })
+      fetch(API + "/news/adjust", { method: "POST", headers: newsHead(), body: JSON.stringify(t.getAttribute("data-d") === "drop" ? { id: t.getAttribute("data-nws-adj"), drop: true } : { id: t.getAttribute("data-nws-adj"), delta: +t.getAttribute("data-d") }) })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
-        .then(function (j) { var was = news.length; news = j.items || []; flash(news.length < was ? "목록에서 뺐습니다 (3점)" : (+t.getAttribute("data-d") > 0 ? "중요(5점)로 높였습니다" : "참고(4점)로 낮췄습니다")); pfvRender(); render(); })
+        .then(function (j) { var was = news.length; news = j.items || []; flash(t.getAttribute("data-d") === "drop" ? "오래된 기사로 빼서 다시 보이지 않습니다" : news.length < was ? "목록에서 뺐습니다 (3점)" : (+t.getAttribute("data-d") > 0 ? "중요(5점)로 높였습니다" : "참고(4점)로 낮췄습니다")); pfvRender(); render(); })
         .catch(function (er) { t.disabled = false; pfvRender(); flash("바꾸지 못했습니다: " + er.message + (/401|비밀번호/.test(er.message) ? " · 다시 로그인해 주세요" : "")); });
       return;
     }

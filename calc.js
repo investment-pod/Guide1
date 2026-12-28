@@ -343,7 +343,7 @@
   function recLoad() { try { var x = JSON.parse(localStorage.getItem(RKEY) || "[]"); return Array.isArray(x) ? x : []; } catch (e) { return []; } }
   function recSave(list) { try { localStorage.setItem(RKEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
   function snapshot() { return JSON.parse(JSON.stringify({ unit: S.unit, years: S.years, rev: S.rev, arr: S.arr, ebitda: S.ebitda, fcf: S.fcf, netCash: S.netCash, shares: S.shares, m: S.m, res: S.res || {} })); }
-  var MNAME = { recent: "최근 라운드", arr: "ARR·매출 배수", vc: "VC Method", dcf: "DCF 간이", dcfx: "DCF 상세", score: "Scorecard", comps: "유사거래" };
+  var MNAME = { ai: "재무제표 평가 범위", recent: "최근 라운드", arr: "ARR·매출 배수", vc: "VC Method", dcf: "DCF 간이", dcfx: "DCF 상세", score: "Scorecard", comps: "유사거래", nav: "순자산(하한선)" };
   var saveTimer = null, savedAt = "";
   function autosave() {
     clearTimeout(saveTimer);
@@ -667,5 +667,13 @@
     var b = e.target.closest && e.target.closest("[data-calc]");
     if (b) { e.preventDefault(); open(b.getAttribute("data-calc")); }
   });
-  window.PodCalc = { open: open, methods: METHODS };
+  /* 재무제표 가치평가 결과를 계산기·내 평가 기록에 넣기 */
+  function fillFrom(company, data, results) {
+    S = Object.assign(JSON.parse(JSON.stringify(DEF)), JSON.parse(JSON.stringify(data || {})));
+    S.company = company || ""; S.recId = null; S.res = Object.assign({}, results || {});
+    var list = recLoad(), rec = { id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), company: S.company, updatedAt: new Date().toISOString(), data: snapshot(), results: JSON.parse(JSON.stringify(S.res)) };
+    S.recId = rec.id; list.unshift(rec); save();
+    return recSave(list);
+  }
+  window.PodCalc = { open: open, methods: METHODS, fill: fillFrom };
 })();
