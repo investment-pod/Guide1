@@ -2,7 +2,7 @@
    so edits on the page flow into the downloaded file. Requires window.docx (docx@9.5.1 IIFE). */
 window.GUIDE = window.GUIDE || {};
 (function () {
-  var TPL_ID = { nda: "nda", ts: "ts", loi: "loi", rcps: "ssa", cb: "cb", sha: "sha", "spa-kr": "spa" };
+  var TPL_ID = { nda: "nda", ts: "ts", loi: "loi", rcps: "ssa", cb: "cb", sha: "sha", "spa-kr": "spa", common: "common", cps: "cps", bw: "bw" };
   /* Korean article prefix -> page clause slug (headings follow the page's current clause names) */
   var ART = {
     nda: { "제2조": "definition-of-confidential-information", "제3조": "exclusions", "제4조": "permitted-purpose", "제5조": "representatives", "제6조": "compelled-and-regulatory-disclosure", "제8조": "return-or-destruction", "제9조": "no-obligation-no-agency", "제10조": "non-solicitation", "제12조": "term" },

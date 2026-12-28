@@ -602,31 +602,32 @@ body.v-src #search-box { display: none; }
 </div>
 
 
-<script src="data-a.js?v=202612281015"></script>
-<script src="data-b.js?v=202612281015"></script>
-<script src="data-c.js?v=202612281015"></script>
-<script src="data-d.js?v=202612281015"></script>
-<script src="data-e.js?v=202612281015"></script>
-<script src="data-f.js?v=202612281015"></script>
-<script src="data-g.js?v=202612281015"></script>
-<script src="data-h.js?v=202612281015"></script>
-<script src="data-i.js?v=202612281015"></script>
-<script src="data-j.js?v=202612281015"></script>
-<script src="data-k.js?v=202612281015"></script>
-<script src="data-l.js?v=202612281015"></script>
-<script src="data-m.js?v=202612281015"></script>
-<script src="data-n.js?v=202612281015"></script>
-<script src="data-cb.js?v=202612281015"></script>
-<script src="data-gloss.js?v=202612281015"></script>
-<script src="jszip.min.js?v=202612281015" defer></script>
-<script src="rec-xlsx.js?v=202612281015" defer></script>
-<script src="calc-help.js?v=202612281015" defer></script>
-<script src="calc.js?v=202612281015" defer></script>
-<script src="val-ai.js?v=202612281015" defer></script>
-<script src="nw-sample.js?v=202612281015" defer></script>
-<script src="sourcing.js?v=202612281015" defer></script>
-<script src="templates.js?v=202612281015" defer></script>
-<script>window.SITE_VER="202612281015";</script>
+<script src="data-a.js?v=202612281205"></script>
+<script src="data-b.js?v=202612281205"></script>
+<script src="data-c.js?v=202612281205"></script>
+<script src="data-d.js?v=202612281205"></script>
+<script src="data-e.js?v=202612281205"></script>
+<script src="data-f.js?v=202612281205"></script>
+<script src="data-g.js?v=202612281205"></script>
+<script src="data-h.js?v=202612281205"></script>
+<script src="data-i.js?v=202612281205"></script>
+<script src="data-j.js?v=202612281205"></script>
+<script src="data-k.js?v=202612281205"></script>
+<script src="data-l.js?v=202612281205"></script>
+<script src="data-m.js?v=202612281205"></script>
+<script src="data-n.js?v=202612281205"></script>
+<script src="data-cb.js?v=202612281205"></script>
+<script src="data-kvca.js?v=202612281205"></script>
+<script src="data-gloss.js?v=202612281205"></script>
+<script src="jszip.min.js?v=202612281205" defer></script>
+<script src="rec-xlsx.js?v=202612281205" defer></script>
+<script src="calc-help.js?v=202612281205" defer></script>
+<script src="calc.js?v=202612281205" defer></script>
+<script src="val-ai.js?v=202612281205" defer></script>
+<script src="nw-sample.js?v=202612281205" defer></script>
+<script src="sourcing.js?v=202612281205" defer></script>
+<script src="templates.js?v=202612281205" defer></script>
+<script>window.SITE_VER="202612281205";</script>
 <script>
 /* 새 버전 자동 반영: GitHub 사이트에서 version.txt가 바뀌면 새 주소로 다시 열어 예전 화면(캐시)을 건너뜀 */
 (function () {
@@ -651,12 +652,13 @@ body.v-src #search-box { display: none; }
   chk(); document.addEventListener("visibilitychange", function () { if (!document.hidden) chk(); });
 })();
 </script>
-<script src="snapshot.js?v=202612281015"></script>
-<script src="config.js?v=202612281015"></script>
-<script src="tpl-data.js?v=202612281015"></script>
-<script src="tpl-cb.js?v=202612281015"></script>
-<script src="docgen.js?v=202612281015"></script>
-<script src="docx.js?v=202612281015" defer></script>
+<script src="snapshot.js?v=202612281205"></script>
+<script src="config.js?v=202612281205"></script>
+<script src="tpl-data.js?v=202612281205"></script>
+<script src="tpl-cb.js?v=202612281205"></script>
+<script src="tpl-sg.js?v=202612281205"></script>
+<script src="docgen.js?v=202612281205"></script>
+<script src="docx.js?v=202612281205" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
@@ -1067,12 +1069,16 @@ body.v-src #search-box { display: none; }
 
   /* ---------- Flow + downloads ---------- */
   var DL_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 12.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var FORM_EN = { "투자계약서": "Investment agreement", "주주간계약서": "Shareholders' agreement", "보통주용": "Common", "전환우선주용": "CPS", "RCPS용": "RCPS" };
+  function hasDl(cid) { return !!(G.files[cid] || (G.forms && G.forms[cid])); }
   function dlButtons(cid) {
-    var f = G.files[cid]; if (!f) return "";
-    var order = state.lang === "ko" ? ["ko", "en"] : ["en", "ko"];
-    return '<span class="dl">' + order.map(function (l) {
-      return '<button type="button" data-dl="' + f[l] + '">' + DL_ICON + esc(V(l === "ko" ? "dlKo" : "dlEn")) + "</button>";
-    }).join("") + '<span class="dl-msg" role="status"></span></span>';
+    var f = G.files[cid] || {}, fm = G.forms && G.forms[cid];
+    if (!hasDl(cid)) return "";
+    var btn = function (file, label) { return '<button type="button" data-dl="' + file + '">' + DL_ICON + esc(label) + "</button>"; };
+    var ko = fm ? fm.map(function (x) { return btn(x[0], state.lang === "ko" ? x[1] + " · 한글" : (FORM_EN[x[1]] || x[1]) + " · Korean"); }) : (f.ko ? [btn(f.ko, V("dlKo"))] : []);
+    var en = f.en ? [btn(f.en, V("dlEn"))] : [];
+    var all = state.lang === "ko" ? ko.concat(en) : en.concat(ko);
+    return '<span class="dl">' + all.join("") + '<span class="dl-msg" role="status"></span></span>';
   }
   function renderMatrix() {
     var lang = state.lang;
@@ -1270,7 +1276,7 @@ body.v-src #search-box { display: none; }
       var otherT = lang === "ko" ? c.title.en : c.title.ko;
       if (otherT !== L(c.title)) h += '<div class="c-title" style="margin-top:-6px"><span class="alt">' + esc(otherT) + "</span></div>";
       h += ed("c~" + c.id + "~summary~" + lang, L(c.summary), "p", "c-sum");
-      h += '<dl class="facts"><div><dt>' + esc(U("when")) + "</dt><dd>" + ed("c~" + c.id + "~when~" + lang, L(c.when)) + "</dd></div><div><dt>" + esc(U("parties")) + "</dt><dd>" + ed("c~" + c.id + "~parties~" + lang, L(c.parties)) + "</dd></div><div><dt>" + esc(U("law")) + "</dt><dd>" + ed("c~" + c.id + "~law~" + lang, L(c.law)) + fns(G.refsOf["c~" + c.id]) + "</dd></div></dl>" + (G.files[c.id] ? '<div><span class="count" style="margin-right:8px">' + esc(V("colFile")) + "</span>" + dlButtons(c.id) + "</div>" : "") + "</div>";
+      h += '<dl class="facts"><div><dt>' + esc(U("when")) + "</dt><dd>" + ed("c~" + c.id + "~when~" + lang, L(c.when)) + "</dd></div><div><dt>" + esc(U("parties")) + "</dt><dd>" + ed("c~" + c.id + "~parties~" + lang, L(c.parties)) + "</dd></div><div><dt>" + esc(U("law")) + "</dt><dd>" + ed("c~" + c.id + "~law~" + lang, L(c.law)) + fns(G.refsOf["c~" + c.id]) + "</dd></div></dl>" + (hasDl(c.id) ? '<div><span class="count" style="margin-right:8px">' + esc(V("colFile")) + "</span>" + dlButtons(c.id) + "</div>" : "") + "</div>";
       h += cl.map(function (k) { return clauseRow(c, k, {}); }).join("");
       h += ad.map(function (x) { return clauseRow(c, x.d, { addedId: x.id }); }).join("");
       if (db) h += '<div class="add-row"><button type="button" data-act="add-clause" data-cid="' + c.id + '">' + esc(V("addClause")) + "</button></div>";
@@ -1281,7 +1287,7 @@ body.v-src #search-box { display: none; }
     box.classList.toggle("compact", state.compact && !state.editing);
     var em = document.getElementById("empty");
     em.hidden = any; em.textContent = U("noResult");
-    var SHORT = { nda: "NDA", ts: "텀시트", loi: "LOI", rcps: "SSA-RCPS", cb: "SSA-CB", sha: "SHA", "spa-kr": "SPA" };
+    var SHORT = { nda: "NDA", ts: "텀시트", loi: "LOI", common: "SSA-보통주", cps: "SSA-CPS", rcps: "SSA-RCPS", cb: "SSA-CB", bw: "SSA-BW", sha: "SHA", "spa-kr": "SPA" };
     var GROUPS = [
       { g: "딜소싱", items: [["sourcing", "투자 맵", "map"], ["sourcing", "기업 발굴", "co"], ["sourcing", "네트워크", "nw"]] },
       { g: "가이드", items: [["valuation", TV("valuation", "가치평가")], ["assumptions", TV("assume", U("assumptions"))], ["jurisdictions", TV("jur", V("jur"))], ["process", TV("process", "투자 프로세스")], ["closing", TV("closing", U("closing"))]] },
@@ -1383,7 +1389,9 @@ body.v-src #search-box { display: none; }
     var msg = btn.parentNode.querySelector(".dl-msg");
     if (msg) msg.textContent = "";
     var map = FILE2CID[file];
-    var gen = (map && window.docx && G.buildDocx) ? G.buildDocx(map[0], map[1], VIEW).catch(function () { return null; }) : Promise.resolve(null);
+    var isForm = /^forms\//.test(file);
+    var gen = isForm ? fetch(file, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("missing"); return r.blob(); }).then(function (b) { return new Blob([b], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }); })
+      : (map && window.docx && G.buildDocx) ? G.buildDocx(map[0], map[1], VIEW).catch(function () { return null; }) : Promise.resolve(null);
     var get = gen.then(function (blob) { if (blob) return blob; return new Promise(function (res, rej) {
       var b64 = window.GUIDE_FILES && window.GUIDE_FILES[file];
       if (!b64) return rej(new Error("missing"));
@@ -1394,7 +1402,7 @@ body.v-src #search-box { display: none; }
     var ns = dlNs ? Promise.resolve(dlNs) : (window.claude && window.claude.use ? window.claude.use("downloads") : Promise.resolve(null));
     Promise.all([get, ns]).then(function (res) {
       dlNs = res[1];
-      var name = G.fileNames[file] || file;
+      var name = (G.formNames && G.formNames[file]) || G.fileNames[file] || file;
       if (dlNs) return dlNs.save({ filename: name, data: res[0] });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(res[0]); a.download = name; document.body.appendChild(a); a.click(); a.remove();
