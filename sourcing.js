@@ -133,7 +133,7 @@
     var opt = function (v, t) { return '<button type="button" role="radio" aria-checked="' + (cur === v) + '" data-push-mode="' + v + '">' + t + "</button>"; };
     back.innerHTML = '<div class="so-form" role="dialog" aria-modal="true" aria-label="소식 알림 설정"><div class="pfv-h"><h3>소식 알림 설정</h3><span class="sp"></span><button class="so-x2" data-push-close aria-label="닫기">×</button></div>' +
       '<p class="pu-st">' + st + '</p><div class="pu-seg" role="radiogroup" aria-label="알림 방식">' + opt("both", "즉시+요약") + opt("digest", "아침 요약만") + opt("off", "끄기") + "</div>" +
-      '<ul class="pu-rules"><li>중요(5점)·참고(4점): 아침 8시~밤 10시에는 바로 알림</li><li>밤 10시~아침 8시에 나온 소식은 아침 8:00에 한 번 모아서 알림</li><li>회사별 하루 1번, 하루 최대 3번까지만 보냅니다</li><li>관리자로 로그인한 기기만 받습니다 (로그아웃하면 꺼짐)</li></ul>' +
+      '<ul class="pu-rules"><li>중요(5점)·참고(4점): 아침 8시~밤 10시에는 바로 알림</li><li>밤 10시~아침 8시에 나온 소식은 아침 8:00에 한 번 모아서 알림</li><li>같은 회사라도 새로운 소식이면 각각 알림 (같은 사건을 다룬 여러 기사는 한 번만), 하루 최대 10번</li><li>관리자로 로그인한 기기만 받습니다 (로그아웃하면 꺼짐)</li></ul>' +
       '<div class="pu-diag" data-push-diag><b>알림 상태 점검</b><p class="m">확인 중…</p></div>' +
       '<div class="acts"><span></span><span>' + (pushOn() ? '<button class="so-btn ghost" data-push-test>테스트 알림 보내기</button>' : "") + '<button class="so-btn" data-push-close>닫기</button></span></div></div>';
     document.body.appendChild(back);
@@ -271,6 +271,7 @@
     ".so-sc.nw-pt.nw-ot{background:#e8f3ec;color:#1f7a4d;border-color:#cbe5d5}.so-sc.nw-pt{margin-right:6px;background:#eaf2fe;color:#175cd3;border-color:#c9dcfb}.nw-career{list-style:none;margin:0;padding:0}.nw-career li{display:flex;gap:14px;padding:8px 0;border-top:1px solid var(--line)}.nw-career li:first-child{border-top:0}.nw-per{flex:none;width:120px;font-size:var(--fs-sm);color:var(--muted);padding-top:2px}" +
     ".so-kpi{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.so-kpi div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:var(--fs-sm);color:var(--muted)}.so-kpi b{display:block;font-size:var(--fs-lg);color:var(--ink)}",
     ".so-spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin-right:8px;vertical-align:-1px;animation:sospin .8s linear infinite}@keyframes sospin{to{transform:rotate(360deg)}}",
+    ".co-ask.co-one{display:flex;flex-wrap:nowrap}.co-ask.co-one input{flex:1 1 auto;min-width:0}.co-parse{margin:0 0 6px;font-size:var(--fs-sm);color:var(--muted)}.co-parse b{color:var(--ink);font-weight:600}" +
     ".co-ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;margin:0 0 6px}.co-ask input{font:inherit;font-size:var(--fs-md);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--sheet);color:var(--ink)}",
     ".co-deals{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}.co-deals th{text-align:left;font-size:var(--fs-xs);color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:4px 8px 4px 0}.co-deals td{border-bottom:1px dashed var(--line);padding:6px 8px 6px 0;vertical-align:top}.co-deals td:first-child{white-space:nowrap;color:var(--muted)}",
     ".co-next{display:block;margin-top:3px;font-style:normal;font-size:var(--fs-sm);color:var(--accent)}.co-syn div>span:last-child{line-height:1.6}",
@@ -515,7 +516,7 @@
     var isApi = apiMode;
     var T = LKT[LK];
     var cos = (isApi ? apiList().filter(function (c) { return (c.kind || "co") === LK; }) : list(LK)).sort(function (a, b) { return String(b.requestedAt || "").localeCompare(String(a.requestedAt || "")); });
-    var h = '<div class="co-ask nw-ask"><input data-co-name placeholder="' + T.ph + '"><input data-co-hint placeholder="' + T.hint + '"><button class="so-btn" data-co-req>조회</button></div>' +
+    var h = '<div class="co-ask nw-ask co-one"><input data-co-name enterkeyhint="search" placeholder="' + (LK === "co" ? (window.matchMedia && matchMedia("(max-width:700px)").matches ? "예: 미국에 있는 Securitize" : "예: 미국에 있는 Securitize, 블록체인 업체 람다256") : T.ph) + '">' + (LK === "co" ? "" : '<input data-co-hint placeholder="' + T.hint + '">') + '<button class="so-btn" data-co-req>조회</button></div>' + (LK === "co" ? '<p class="co-parse" data-co-parse hidden></p>' : "") +
       (isApi ? '<p class="so-small">‘조회’를 누르면 ' + T.intro + '를 보여줍니다(보통 30초~1분).' + (apiErr ? ' <b style="color:#b3261e">' + esc(apiErr) + "</b>" : "") + "</p>" :
       '<p class="so-small">' + T.intro + '가 표시됩니다.</p>');
     var SMP = window.GUIDE && GUIDE.nwSample;
@@ -927,12 +928,38 @@
     if (apiGetting[id]) return; apiGetting[id] = 1;
     apiFetch("/lookup?id=" + encodeURIComponent(id)).then(function (rec) { apiRecs[id] = rec; delete apiGetting[id]; render(); }).catch(function () { delete apiGetting[id]; });
   }
-  function apiRequestFromForm() {
+  /* 한 줄 검색: "미국에 있는 Securitize", "블록체인 업체 람다256" → 회사명 + 구분용 메모 */
+  var CTRY = /^(미국|한국|국내|싱가포르|일본|중국|홍콩|대만|태국|베트남|인도네시아|인도|영국|독일|프랑스|스위스|캐나다|호주|이스라엘|두바이|아부다비|UAE|아랍에미리트|유럽|해외|글로벌)(에|의|에서|에\s*있는)?$/i;
+  var DESC = /(에\s*있는|에서|소재|기반|있는|하는|만드는|관련|업체|회사|기업|스타트업|플랫폼사|분야|쪽)$/;
+  function splitAsk(q) {
+    q = String(q || "").replace(/\s+/g, " ").trim();
+    var parts = q.split(/\s*[,，]\s*/); if (parts.length > 1 && parts[0]) return { name: parts[0], hint: parts.slice(1).join(", ") };
+    var tk = q.split(" "), keep = [], desc = [];
+    for (var i = 0; i < tk.length; i++) {
+      var w = tk[i], nx = tk[i + 1] || "";
+      if (CTRY.test(w) || DESC.test(w) || (nx && /^(에|에서|에\s*있는|있는|업체|회사|기업|스타트업|관련|분야|기반)$/.test(nx))) desc.push(w); else keep.push(w);
+    }
+    if (!keep.length) return { name: q, hint: "" };
+    return { name: keep.join(" "), hint: desc.join(" ") };
+  }
+  window.DM_SPLIT_ASK = splitAsk;
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (!t || !t.matches || !t.matches(".co-one [data-co-name]")) return;
+    var box = t.closest(".co-one").parentNode, pv = box && box.querySelector("[data-co-parse]"); if (!pv) return;
+    var p = splitAsk(t.value);
+    if (!p.name || !p.hint) { pv.hidden = true; return; }
+    pv.hidden = false; pv.innerHTML = "찾는 회사 <b>" + esc(p.name) + "</b> · 참고 정보 <b>" + esc(p.hint) + "</b>";
+  });
+  function readAsk() {
     var inp = box.querySelector("[data-co-name]"), hint = box.querySelector("[data-co-hint]");
-    var name = inp.value.trim(); if (!name) { inp.focus(); return; }
+    if (hint) return { inp: inp, name: inp.value.trim(), hint: hint.value.trim() };
+    var p = splitAsk(inp.value); return { inp: inp, name: p.name, hint: p.hint };
+  }
+  function apiRequestFromForm() {
+    var a = readAsk(), inp = a.inp, name = a.name; if (!name) { inp.focus(); return; }
     var dup = apiList().filter(function (c) { return (c.kind || "co") === LK && c.name.replace(/\s+/g, "").toLowerCase() === name.replace(/\s+/g, "").toLowerCase(); })[0];
     if (dup) { coSel = dup._id; render(); flash(LK === "nw" ? "이미 등록된 이름입니다." : "이미 조회한 기업입니다. 새로 조사하려면 '다시 조회'를 누르세요."); return; }
-    apiRun(name, hint.value.trim(), false, LK);
+    apiRun(name, a.hint, false, LK);
   }
   function apiRun(name, hint, force, kind, sub) {
     kind = kind || "co";
@@ -957,12 +984,11 @@
   }
 
   function coRequest() {
-    var inp = box.querySelector("[data-co-name]"), hint = box.querySelector("[data-co-hint]");
-    var name = inp.value.trim(); if (!name) { inp.focus(); return; }
+    var a = readAsk(), inp = a.inp, name = a.name; if (!name) { inp.focus(); return; }
     var dup = list(LK).filter(function (c) { return c.name.replace(/\s+/g, "").toLowerCase() === name.replace(/\s+/g, "").toLowerCase(); })[0];
     if (dup) { coSel = dup._id; render(); flash(LK === "nw" ? "이미 등록된 이름입니다." : "이미 조회한 기업입니다. 새로 조사하려면 '다시 조회'를 누르세요."); return; }
     var ref = db.collection("sourcing").doc();
-    var o = { kind: LK, name: name, hint: hint.value.trim(), status: "queued", requestedAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+    var o = { kind: LK, name: name, hint: a.hint, status: "queued", requestedAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
     if (me) o.by = me;
     if (LK === "nw" && nwSub === "person") o.sub = "person";
     rows[ref.id] = o; coSel = ref.id; render();
@@ -1545,6 +1571,7 @@
     if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-bk-load") && e.target.files && e.target.files[0]) { backupLoad(e.target.files[0]); e.target.value = ""; }
   });
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.isComposing && e.target && e.target.hasAttribute && e.target.hasAttribute("data-co-name")) { var ab = e.target.parentNode && e.target.parentNode.querySelector(".so-btn"); if (ab) { e.preventDefault(); ab.click(); } }
     if (e.key === "Enter" && e.target && e.target.hasAttribute && e.target.hasAttribute("data-admin-login")) { var rg = box && box.querySelector('[data-role-go="admin"]'); if (rg) rg.click(); }
     if (e.key === "Enter" && e.target && e.target.hasAttribute && e.target.hasAttribute("data-team-login")) { var rv = box && box.querySelector('[data-role-go="viewer"]'); if (rv) rv.click(); }
     if (e.key === "Enter" && e.target && e.target.hasAttribute && e.target.hasAttribute("data-api-key")) { var sv = box && box.querySelector("[data-api-save]"); if (sv) sv.click(); }
