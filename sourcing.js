@@ -356,7 +356,7 @@
           var gap = a.id !== "etc" && !p.length;
           return '<div class="so-cell' + (gap ? " gap" : "") + '"><h5>' + (nmEdit ? '<input class="so-nm" data-nm="' + s[0] + '" value="' + esc(s[1]) + '" placeholder="' + esc(s[2]) + '">' : esc(s[1])) + "" + "</h5>" +
             p.map(function (x) { var nu = newsUnseen(x._id); return '<span class="so-chip pf' + (nu ? " has-nw" : "") + '" data-so-open="' + esc(x._id) + '" title="' + esc(x.memo || "") + '">' + (nu ? '<span class="nm">' + esc(x.name) + "</span>" : esc(x.name)) + (nu ? '<i class="nw-dot s' + nu + '" aria-label="새 ' + nwLabel(nu) + ' 소식"></i>' : "") + "</span>"; }).join("") +
-            d.map(function (x) { return '<span class="so-chip deal" data-so-open="' + esc(x._id) + '" title="' + esc(STN[x.status] || "") + '">' + esc(x.name) + " · " + esc(STN[x.status] || "") + "</span>"; }).join("") +
+            d.map(function (x) { return '<span class="so-chip deal" data-so-open="' + esc(x._id) + '" title="' + esc(STN[x.status] || "") + '">' + esc(x.name) + (STN[x.status] ? " · " + esc(STN[x.status]) : "") + "</span>"; }).join("") +
             '<div><button class="so-add" data-so-new="deal" data-so-area="' + s[0] + '">+ 후보</button></div></div>';
         }).join("");
         if (!cells) return;

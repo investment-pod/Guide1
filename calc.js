@@ -460,7 +460,9 @@
     return tip;
   }
   function tipShow(btn, pin) {
-    var key = btn.getAttribute("data-help"), html = helpBody(key); if (!html) return;
+    var key = btn.getAttribute("data-help"), src = btn.getAttribute("data-tip-src"), html = "";
+    if (src) { var se = document.getElementById(src); var tx = se ? se.textContent.trim() : ""; html = tx ? "<p>" + esc(tx) + "</p>" : ""; } else html = helpBody(key);
+    if (!html) return;
     clearTimeout(tipT); var t = tipEl();
     if (tipBtn && tipBtn !== btn) tipBtn.classList.remove("on");
     tipBtn = btn; tipPinned = !!pin; btn.classList.toggle("on", tipPinned);
@@ -475,10 +477,12 @@
   function tipHide() { clearTimeout(tipT); if (tip) tip.hidden = true; if (tipBtn) tipBtn.classList.remove("on"); tipBtn = null; tipPinned = false; }
   function tipHideSoon() { clearTimeout(tipT); tipT = setTimeout(tipHide, 180); }
   var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  document.addEventListener("mouseover", function (e) { if (!canHover) return; var b = e.target.closest && e.target.closest(".cx [data-help]"); if (b && !tipPinned) tipShow(b, false); });
-  document.addEventListener("mouseout", function (e) { if (!canHover || tipPinned) return; var b = e.target.closest && e.target.closest(".cx [data-help]"); if (b && !(e.relatedTarget && (b.contains(e.relatedTarget) || (tip && tip.contains(e.relatedTarget))))) tipHideSoon(); });
-  document.addEventListener("focusin", function (e) { var b = e.target.closest && e.target.closest(".cx [data-help]"); if (b && !tipPinned) tipShow(b, false); else if (!(tip && tip.contains(e.target)) && !tipPinned) tipHide(); });
-  document.addEventListener("click", function (e) { if (tip && !tip.hidden && !(tip.contains(e.target) || (e.target.closest && e.target.closest("[data-help]")))) tipHide(); }, true);
+  document.addEventListener("mouseover", function (e) { if (!canHover) return; var b = e.target.closest && e.target.closest(".cx [data-help], [data-tip-src]"); if (b && !tipPinned) tipShow(b, false); });
+  document.addEventListener("mouseout", function (e) { if (!canHover || tipPinned) return; var b = e.target.closest && e.target.closest(".cx [data-help], [data-tip-src]"); if (b && !(e.relatedTarget && (b.contains(e.relatedTarget) || (tip && tip.contains(e.relatedTarget))))) tipHideSoon(); });
+  document.addEventListener("focusin", function (e) { var b = e.target.closest && e.target.closest(".cx [data-help], [data-tip-src]"); if (b && !tipPinned) tipShow(b, false); else if (!(tip && tip.contains(e.target)) && !tipPinned) tipHide(); });
+  document.addEventListener("click", function (e) { if (tip && !tip.hidden && !(tip.contains(e.target) || (e.target.closest && e.target.closest("[data-help], [data-tip-src]")))) tipHide(); }, true);
+  /* 페이지 공통 ⓘ (data-tip-src = 설명 문단 id) */
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-tip-src]"); if (!b) return; e.preventDefault(); if (tipBtn === b && tipPinned) tipHide(); else tipShow(b, true); });
   window.addEventListener("resize", tipHide);
   document.addEventListener("scroll", function (e) { if (tip && !tip.hidden && !tip.contains(e.target)) tipHide(); }, true);
   function finTable() {
