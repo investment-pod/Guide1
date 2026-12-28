@@ -15,6 +15,7 @@
     ".va2-drop{border:1.5px dashed #d9d9df;border-radius:16px;background:#fafafb;padding:12px}.va2-row2{display:flex;gap:8px}.va2-row2 .va2-btn{flex:1}",
     ".va2-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;box-sizing:border-box;transition:transform .12s ease,filter .12s ease}.va2-btn:active{transform:scale(.97);filter:brightness(.94)}.va2-btn.pri{background:#111114;border-color:#111114;color:#fff}.va2-btn.sm{min-height:34px;font-size:13px;padding:0 12px;flex:none}.va2-btn.wide{flex:1}.va2-btn[disabled]{opacity:.6}",
     ".va2-files{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.va2-file{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 4px;font-size:12px;max-width:100%}.va2-file img{width:28px;height:34px;object-fit:cover;border-radius:4px}.va2-file .pdf{font-size:10px;background:#fff4f2;color:#b42318;border-radius:4px;padding:8px 4px}.va2-file span{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.va2-file button{border:0;background:none;font-size:16px;color:var(--muted);width:28px;height:28px;cursor:pointer}",
+    ".va2-file.done{background:#f3faf5;border-color:#cdebd8}.va2-file em{display:block;font-style:normal;font-size:11px;color:#1f7a45}.va2-info{font-size:13px;color:#1f5bb5;background:#f3f6ff;border:1px solid #dbe5ff;border-radius:12px;padding:8px 12px;margin:8px 0}",
     ".va2-tip{font-size:12.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}.va2-note{font-size:12px;color:var(--muted);margin:10px 0 0}.va2-err{font-size:13px;color:#b42318;background:#fff4f2;border:1px solid #f7d4cf;border-radius:12px;padding:8px 12px;margin:8px 0}",
     ".va2-opt{border:1px solid var(--line);border-radius:16px;overflow:hidden}.va2-optr{display:flex;align-items:flex-start;gap:10px;padding:10px 12px}.va2-optr+.va2-optr{border-top:1px solid #f0f0f3}.va2-optr>div{flex:1;min-width:0}.va2-optr b{font-size:13.5px}.va2-optr small{display:block;font-size:12px;color:var(--muted);margin:2px 0 6px}.va2-optr em{font-style:normal;font-weight:600;color:#3a3a40}",
     ".va2-comps{display:flex;flex-direction:column;gap:6px}.va2-mx{display:flex;align-items:center;gap:6px;font-size:13px}.va2-mx .va2-in{width:84px}",
@@ -71,7 +72,7 @@
     });
   }
   function callRead(kind) {
-    var a = auth(), files = st.files[kind];
+    var a = auth(), files = st.files[kind].filter(function (f) { return !f.done && f.data; });
     return fetch(a.api + "/val/read", { method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Key": a.key }, body: JSON.stringify({ kind: kind, files: files.map(function (f) { return { type: f.type, data: f.data }; }) }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("오류 " + r.status)); return j; }); });
   }
@@ -145,7 +146,7 @@
   }
   function fileChips(kind) {
     var fs = st.files[kind];
-    return fs.length ? '<div class="va2-files">' + fs.map(function (f, i) { return '<span class="va2-file">' + (f.thumb ? '<img src="' + f.thumb + '" alt="">' : '<b class="pdf">PDF</b>') + '<span>' + esc(f.name) + '</span><button type="button" data-va-rm="' + kind + ":" + i + '" aria-label="빼기">×</button></span>'; }).join("") + "</div>" : "";
+    return fs.length ? '<div class="va2-files">' + fs.map(function (f, i) { return '<span class="va2-file' + (f.done ? " done" : "") + '">' + (f.thumb ? '<img src="' + f.thumb + '" alt="">' : '<b class="pdf">' + (f.type === "application/pdf" ? "PDF" : "IMG") + "</b>") + '<span>' + esc(f.name) + (f.done ? '<em>읽기 완료</em>' : "") + '</span>' + (f.done ? "" : '<button type="button" data-va-rm="' + kind + ":" + i + '" aria-label="빼기">×</button>') + "</span>"; }).join("") + "</div>" : "";
   }
   function viewUpload() {
     var h = '<label class="va2-lb" for="va2-co">평가 대상 회사</label><input id="va2-co" class="va2-in" data-va-f="company" value="' + esc(st.company) + '" placeholder="예: ㈜OO">';
@@ -233,9 +234,22 @@
     var sy = back.querySelector(".va2") ? back.querySelector(".va2").scrollTop : 0;
     var title = st.step === 1 ? "재무제표로 가치평가" : st.step === 2 ? "읽은 숫자 확인" : "가치 범위";
     back.innerHTML = '<div class="so-form va2" role="dialog" aria-modal="true" aria-label="' + title + '"><div class="pfv-h"><h3>' + title + '</h3><span class="sp"></span><button class="so-x2" data-va-close aria-label="닫기">×</button></div>' + stepper() +
-      (st.err ? '<p class="va2-err" role="alert">' + esc(st.err) + "</p>" : "") +
+      (st.err ? '<p class="va2-err" role="alert">' + esc(st.err) + "</p>" : "") + (st.info ? '<p class="va2-info">' + esc(st.info) + "</p>" : "") +
       (st.step === 1 ? viewUpload() : st.step === 2 ? viewCheck() : viewResult()) + "</div>";
     var f = back.querySelector(".va2"); if (f) f.scrollTop = sy;
+    persist();
+  }
+  /* 사진 찍기·파일 고르기로 앱을 잠깐 나갔다 와도(휴대폰이 앱을 다시 열어도) 이어서 할 수 있게 이 탭에 임시 저장 */
+  var PKEY = "pod-va-state";
+  function persist() {
+    try {
+      if (!st || !back) { sessionStorage.removeItem(PKEY); sessionStorage.removeItem("pod-busy"); return; }
+      sessionStorage.setItem("pod-busy", "1");
+      var copy = JSON.parse(JSON.stringify(st)); copy.busy = ""; copy.info = "";
+      var txt = JSON.stringify({ at: Date.now(), st: copy });
+      if (txt.length > 4e6) { ["fs", "ir", "round"].forEach(function (k) { copy.files[k] = copy.files[k].filter(function (x) { return x.done; }); }); txt = JSON.stringify({ at: Date.now(), st: copy, dropped: true }); }
+      sessionStorage.setItem(PKEY, txt);
+    } catch (e) { try { var c2 = JSON.parse(JSON.stringify(st)); ["fs", "ir", "round"].forEach(function (k) { c2.files[k] = c2.files[k].filter(function (x) { return x.done; }); }); sessionStorage.setItem(PKEY, JSON.stringify({ at: Date.now(), st: c2, dropped: true })); } catch (e2) {} }
   }
   function openUI(startStep) {
     var a = auth();
@@ -248,7 +262,7 @@
     document.body.appendChild(back); render();
     back.addEventListener("click", onClick); back.addEventListener("input", onInput); back.addEventListener("change", onChange);
   }
-  function close() { if (back) { back.remove(); back = null; } }
+  function close() { if (back) { back.remove(); back = null; } persist(); }
 
   /* ---------- 동작 ---------- */
   function setPath(obj, path, v) { var p = path.split("."); var o = obj; for (var i = 0; i < p.length - 1; i++) { o[p[i]] = o[p[i]] || {}; o = o[p[i]]; } o[p[p.length - 1]] = v; }
@@ -284,15 +298,16 @@
   }
   function doRead() {
     if (!String(st.company).trim()) { st.err = "평가 대상 회사 이름을 넣어 주세요."; render(); var i = back.querySelector("#va2-co"); if (i) i.focus(); return; }
-    if (!st.files.fs.length && !Object.keys(st.years).length) { st.err = "재무제표 사진이나 PDF를 먼저 올려 주세요."; render(); return; }
+    var newOf = function (k) { return st.files[k].filter(function (f) { return !f.done && f.data; }); };
+    if (!newOf("fs").length && !Object.keys(st.years).length) { st.err = "재무제표 사진이나 PDF를 먼저 올려 주세요."; render(); return; }
+    if (!newOf("fs").length && !newOf("ir").length && !newOf("round").length) { st.err = ""; st.step = 2; render(); return; }
     st.err = ""; st.busy = "AI가 숫자를 읽는 중… (보통 20~40초)"; render();
     var jobs = [];
-    if (st.files.fs.length) jobs.push(callRead("fs").then(mergeFs));
-    if (st.files.ir.length) jobs.push(callRead("ir").then(function (j) { st.proj = j.projections || {}; st.projUnit = j.unit || ""; mergeRound(j.lastRound, j.unit); (j.uncertain || []).forEach(function () {}); if (j.notes) st.notes.push(j.notes); }));
-    if (st.files.round.length) jobs.push(callRead("round").then(function (j) { mergeRound(j.lastRound); if (j.notes) st.notes.push(j.notes); }));
+    if (newOf("fs").length) jobs.push(callRead("fs").then(mergeFs));
+    if (newOf("ir").length) jobs.push(callRead("ir").then(function (j) { st.proj = j.projections || {}; st.projUnit = j.unit || ""; mergeRound(j.lastRound, j.unit); (j.uncertain || []).forEach(function () {}); if (j.notes) st.notes.push(j.notes); }));
+    if (newOf("round").length) jobs.push(callRead("round").then(function (j) { mergeRound(j.lastRound); if (j.notes) st.notes.push(j.notes); }));
     Promise.all(jobs).then(function () {
-      st.files.fs.forEach(function (f) { f.data = null; }); st.files.ir.forEach(function (f) { f.data = null; }); st.files.round.forEach(function (f) { f.data = null; });
-      st.files = { fs: [], ir: [], round: [] };
+      ["fs", "ir", "round"].forEach(function (k) { st.files[k].forEach(function (f) { if (f.data) { f.data = null; f.done = true; } }); });
       st.busy = ""; st.mult = null; st.step = 2; render();
     }).catch(function (er) { st.busy = ""; st.err = er.message + (/401|비밀번호/.test(er.message) ? " · 다시 로그인해 주세요" : ""); render(); });
   }
@@ -307,7 +322,9 @@
     C.M.forEach(function (m) { res[m.k] = Math.abs(m.hi - m.lo) < 1e-9 ? money(m.lo) : money(Math.min(m.lo, m.hi)) + "~" + money(Math.max(m.lo, m.hi)); });
     if (ok(C.nav)) res.nav = money(C.nav);
     var done = window.PodCalc && window.PodCalc.fill ? window.PodCalc.fill(String(st.company).trim(), data, res) : false;
-    if (done) { flash("내 평가 기록에 저장했습니다"); close(); st = null; if (window.PodCalc) window.PodCalc.open("records"); }
+    var found = false;
+    try { found = (JSON.parse(localStorage.getItem("pod-calc-records-v1") || "[]") || []).some(function (r) { return r.company === String(st.company).trim(); }); } catch (e) {}
+    if (done && found) { flash("내 평가 기록에 저장했습니다"); st = null; close(); if (window.PodCalc) window.PodCalc.open("records"); }
     else { st.err = "저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요."; render(); }
   }
   function onClick(e) {
@@ -330,5 +347,20 @@
     }
   }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-va-ai]")) { e.preventDefault(); openUI(); } });
+  new MutationObserver(function () { if (back && !document.body.contains(back)) { back = null; persist(); } }).observe(document.body, { childList: true });
+  /* 다시 열렸을 때: 하던 평가가 있으면 관리자 로그인 확인 후 이어서 열기 */
+  (function () {
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(PKEY) || "null"); } catch (e) {}
+    if (!saved || !saved.st || Date.now() - saved.at > 2 * 3600e3) { try { sessionStorage.removeItem(PKEY); sessionStorage.removeItem("pod-busy"); } catch (e) {} return; }
+    var tries = 0, t = setInterval(function () {
+      var a = auth(); tries++;
+      if (a.apiMode && a.admin) {
+        clearInterval(t); st = saved.st; st.busy = ""; st.err = "";
+        st.info = "하던 평가를 이어서 열었어요." + (saved.dropped ? " 아직 읽지 않은 사진은 다시 올려 주세요." : "");
+        openUI(); setTimeout(function () { if (st) st.info = ""; }, 8000);
+      } else if (tries > 40) { clearInterval(t); try { sessionStorage.removeItem("pod-busy"); } catch (e) {} }
+    }, 500);
+  })();
   window.PodValAI = { open: openUI };
 })();

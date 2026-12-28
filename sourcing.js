@@ -111,7 +111,7 @@
           .then(function (sub) {
             var js = sub.toJSON();
             return pushApi("/push/subscribe", { sub: js, mode: mode, ua: navigator.userAgent }).then(function () {
-              pushSt = { ep: js.endpoint, mode: mode, key: key }; pushSave(); flash(mode === "digest" ? "알림을 켰습니다 · 아침 요약만 받습니다" : "알림을 켰습니다 · 중요 소식은 바로, 참고 소식은 아침 8:00에 받습니다"); return true;
+              pushSt = { ep: js.endpoint, mode: mode, key: key }; pushSave(); flash(mode === "digest" ? "알림을 켰습니다 · 모든 소식을 아침 8:00 요약으로 받습니다" : "알림을 켰습니다 · 낮에는 바로, 밤사이 소식은 아침 8:00에 받습니다"); return true;
             });
           });
       });
@@ -133,7 +133,7 @@
     var opt = function (v, t) { return '<button type="button" role="radio" aria-checked="' + (cur === v) + '" data-push-mode="' + v + '">' + t + "</button>"; };
     back.innerHTML = '<div class="so-form" role="dialog" aria-modal="true" aria-label="소식 알림 설정"><div class="pfv-h"><h3>소식 알림 설정</h3><span class="sp"></span><button class="so-x2" data-push-close aria-label="닫기">×</button></div>' +
       '<p class="pu-st">' + st + '</p><div class="pu-seg" role="radiogroup" aria-label="알림 방식">' + opt("both", "즉시+요약") + opt("digest", "아침 요약만") + opt("off", "끄기") + "</div>" +
-      '<ul class="pu-rules"><li>중요(5점): 아침 8시~밤 10시에는 바로 알림</li><li>참고(4점): 매일 아침 8:00에 한 번 모아서 알림</li><li>회사별 하루 1번, 하루 최대 3번까지만 보냅니다</li><li>밤 10시~아침 8시 소식은 다음 날 아침 요약에 모읍니다</li><li>관리자로 로그인한 기기만 받습니다 (로그아웃하면 꺼짐)</li></ul>' +
+      '<ul class="pu-rules"><li>중요(5점)·참고(4점): 아침 8시~밤 10시에는 바로 알림</li><li>밤 10시~아침 8시에 나온 소식은 아침 8:00에 한 번 모아서 알림</li><li>회사별 하루 1번, 하루 최대 3번까지만 보냅니다</li><li>관리자로 로그인한 기기만 받습니다 (로그아웃하면 꺼짐)</li></ul>' +
       '<div class="pu-diag" data-push-diag><b>알림 상태 점검</b><p class="m">확인 중…</p></div>' +
       '<div class="acts"><span></span><span>' + (pushOn() ? '<button class="so-btn ghost" data-push-test>테스트 알림 보내기</button>' : "") + '<button class="so-btn" data-push-close>닫기</button></span></div></div>';
     document.body.appendChild(back);
@@ -165,7 +165,7 @@
       L.push((j.lastCron && Date.now() - Date.parse(j.lastCron) < 90 * 60e3) ? good("30분 자동 실행: 정상 (" + ago(j.lastCron) + ")") : bad("30분 자동 실행: " + (j.lastCron ? ago(j.lastCron) + " 이후 멈춤" : "기록 없음") + " → Cloudflare Cron 트리거 확인 (아침 요약은 이게 있어야 갑니다)"));
       L.push('<li>등록된 관리자 기기 ' + j.devices + "대 · 마지막 아침 요약 " + (j.digestDay || "아직 없음") + " · 대기 중인 소식 " + j.queue + "건</li>");
       var log = (j.log || []).map(function (x) { return "<li" + (x.ok ? "" : ' class="bad"') + ">" + esc(ago(x.at)) + " · " + esc(x.kind) + " · " + esc(x.title) + (x.ok ? "" : " (실패 " + esc(x.status) + ")") + "</li>"; }).join("");
-      box.innerHTML = "<b>알림 상태 점검</b><ul>" + L.join("") + "</ul>" + (log ? '<b class="sub">최근 보낸 알림</b><ul>' + log + "</ul>" : '<p class="m">아직 보낸 알림이 없습니다. 중요(5점)는 새 기사가 나온 지 하루 안에·아침 8시~밤 10시에만 바로 가고, 참고(4점)는 다음 날 아침 8시에 모아서 갑니다.</p>');
+      box.innerHTML = "<b>알림 상태 점검</b><ul>" + L.join("") + "</ul>" + (log ? '<b class="sub">최근 보낸 알림</b><ul>' + log + "</ul>" : '<p class="m">아직 보낸 알림이 없습니다. 중요·참고 소식은 기사가 나온 지 하루 안에·아침 8시~밤 10시에 바로 가고, 밤사이 나온 소식은 아침 8시에 모아서 갑니다.</p>');
     }).catch(function (er) { box.innerHTML = '<b>알림 상태 점검</b><p class="m">서버에서 상태를 받지 못했습니다 (' + esc(er.message) + "). Cloudflare에 최신 worker.js가 배포됐는지 확인해 주세요.</p>"; });
   }
   /* 알림을 누르면 해당 기업 팝업의 '소식' 탭 열기 */
