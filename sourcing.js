@@ -663,7 +663,7 @@
     var head = '<div class="so-ph"><div><h4>' + esc(c.name) + "</h4>" + (r.oneLiner ? '<span class="m">' + esc(r.oneLiner) + "</span>" : "") + '</div><span class="so-sc ' + st[1] + '">' + st[0] + "</span></div>";
     if (c.status !== "done") {
       var msg = c.status === "error" ? "조사하지 못했습니다" + (c.error ? ": " + esc(c.error) : "") + ". 다시 조회 버튼을 누르면 대부분 해결됩니다. 이름이 같은 다른 회사가 섞이면 구분용 메모(국가·홈페이지)를 보강하세요." :
-        c.status === "working" ? (isApi ? '<span class="so-spin"></span>Claude가 웹에서 조사하고 있습니다. 보통 30초~1분 걸립니다. 이 화면을 열어 두세요.' : "Claude가 조사하고 있습니다.") : "조사 대기 중입니다. 다음 처리 시간(매시 정각 전후)에 채워집니다.";
+        c.status === "working" ? (isApi ? '<span class="so-spin"></span>Claude가 웹에서 조사하고 있습니다. 보통 1~2분 걸립니다. 화면이 꺼지거나 다른 앱에 다녀와도 서버가 조사를 마치면 자동으로 불러옵니다.' + (c.note ? '<br>' + esc(c.note) : '') : "Claude가 조사하고 있습니다.") : "조사 대기 중입니다. 다음 처리 시간(매시 정각 전후)에 채워집니다.";
       return head + '<div class="so-note">' + msg + (c.hint ? "<br>메모: " + esc(c.hint) : "") + "</div>" + acts;
     }
     var facts = [["본사", r.hq], ["설립", r.founded], ["단계", r.stage], ["누적 투자·밸류", r.funding], ["홈페이지", r.website ? link(r.website, r.website.replace(/^https:\/\//, "")) : ""]].filter(function (x) { return x[1]; });
@@ -974,7 +974,15 @@
     var tmp = "p" + Date.now();
     apiPending[tmp] = { _id: tmp, kind: kind, sub: sub || "", name: name, hint: hint, requestedAt: new Date().toISOString(), status: "working", result: {} };
     coSel = tmp; apiErr = ""; render();
-    apiFetch("/lookup", { method: "POST", body: { name: name, hint: hint, force: !!force, kind: kind, sub: sub || "", as: sub || "" } }).then(function (rec) {
+    var since = new Date(Date.now() - 5000).toISOString(), sid = (kind === "nw" ? "nw-" : "") + lkId(name);
+    lkBusy(1);
+    var req = apiFetch("/lookup", { method: "POST", body: { name: name, hint: hint, force: !!force, kind: kind, sub: sub || "", as: sub || "" } }).catch(function (e) {
+      /* 화면이 꺼지거나 앱을 잠깐 나가 연결이 끊긴 경우: 서버는 계속 조사하므로 결과가 저장될 때까지 기다렸다 가져옴 */
+      if (e.message === "auth" || !/fetch|network|load failed|abort|timeout|오류 5\d\d|연결/i.test(e.message || "")) throw e;
+      if (apiPending[tmp]) { apiPending[tmp].note = "연결이 잠시 끊겼어요. 서버 조사가 끝나면 자동으로 불러옵니다."; render(); }
+      return lkWait(sid, since, 0);
+    });
+    req.then(function (rec) { lkBusy(-1); return rec; }, function (e) { lkBusy(-1); throw e; }).then(function (rec) {
       delete apiPending[tmp];
       apiRecs[rec.id] = rec;
       apiIdx = [{ id: rec.id, kind: rec.kind || kind, sub: rec.sub || sub || "", name: rec.name, hint: rec.hint, requestedAt: rec.requestedAt, oneLiner: (rec.result || {}).oneLiner || "" }].concat(apiIdx.filter(function (x) { return x.id !== rec.id; }));
@@ -985,6 +993,27 @@
       var p = apiPending[tmp]; setTimeout(function () { if (apiPending[tmp] === p && coSel !== tmp) { delete apiPending[tmp]; render(); } }, 60000);
       render();
     });
+  }
+  function lkId(name) { return String(name).toLowerCase().replace(/[\s.,()㈜·]/g, "").replace(/(inc|llc|ltd|pte|corp|주식회사)$/g, "").slice(0, 80) || "x"; }
+  function lkWait(id, since, n) {
+    return new Promise(function (res) { setTimeout(res, n ? 5000 : 3000); }).then(function () {
+      return apiFetch("/lookup/status?id=" + encodeURIComponent(id) + "&since=" + encodeURIComponent(since)).then(function (j) {
+        if (j.status === "done" && j.rec) return j.rec;
+        if (j.status === "error") throw new Error(j.error || "조사하지 못했습니다");
+        if (n > 48) throw new Error("조사가 오래 걸리고 있어요. 잠시 뒤 목록을 새로고침해 보세요");
+        return lkWait(id, since, n + 1);
+      }, function (e) { if (n > 48 || e.message === "auth") throw e; return lkWait(id, since, n + 1); });
+    });
+  }
+  /* 조회 중에는 화면이 꺼지지 않게 하고(지원 기기), 자동 업데이트로 새로고침되지 않게 표시 */
+  var lkN = 0, lkLock = null;
+  function lkBusy(d) {
+    lkN = Math.max(0, lkN + d);
+    try { if (lkN) sessionStorage.setItem("pod-busy", "lk"); else if (sessionStorage.getItem("pod-busy") === "lk") sessionStorage.removeItem("pod-busy"); } catch (e) {}
+    try {
+      if (lkN && !lkLock && navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { lkLock = l; if (!lkN) { l.release(); lkLock = null; } }).catch(function () {});
+      if (!lkN && lkLock) { lkLock.release(); lkLock = null; }
+    } catch (e) {}
   }
   function apiDelete(id) {
     if (apiPending[id]) { delete apiPending[id]; coSel = null; render(); return; }
