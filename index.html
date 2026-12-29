@@ -154,6 +154,8 @@ main > *, #contracts > *, .c-body > *, .c-meta > *, .pair > * { min-width: 0; }
 body:not(.editing) #legend-txt, body:not(.editing) #t-assume-lead, body:not(.editing) #va-lead, body:not(.editing) #t-jur-lead, body:not(.editing) #t-closing-lead, body:not(.editing) #t-matrix-lead2 { display: none; }
 body.editing .sec-h .dm-i, body.editing .legend .dm-i { display: none !important; }
 .legend .dm-i { margin-left: 2px !important; }
+.va-cam { display: inline-flex !important; align-items: center; gap: 5px; }
+.va-cam svg { flex: none; margin-left: -2px; }
 .lead { color: var(--muted); max-width: 120ch; margin: 0 0 16px; }
 
 .assume { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
@@ -608,32 +610,32 @@ body.v-src #search-box { display: none; }
 </div>
 
 
-<script src="data-a.js?v=202612290925"></script>
-<script src="data-b.js?v=202612290925"></script>
-<script src="data-c.js?v=202612290925"></script>
-<script src="data-d.js?v=202612290925"></script>
-<script src="data-e.js?v=202612290925"></script>
-<script src="data-f.js?v=202612290925"></script>
-<script src="data-g.js?v=202612290925"></script>
-<script src="data-h.js?v=202612290925"></script>
-<script src="data-i.js?v=202612290925"></script>
-<script src="data-j.js?v=202612290925"></script>
-<script src="data-k.js?v=202612290925"></script>
-<script src="data-l.js?v=202612290925"></script>
-<script src="data-m.js?v=202612290925"></script>
-<script src="data-n.js?v=202612290925"></script>
-<script src="data-cb.js?v=202612290925"></script>
-<script src="data-kvca.js?v=202612290925"></script>
-<script src="data-gloss.js?v=202612290925"></script>
-<script src="jszip.min.js?v=202612290925" defer></script>
-<script src="rec-xlsx.js?v=202612290925" defer></script>
-<script src="calc-help.js?v=202612290925" defer></script>
-<script src="calc.js?v=202612290925" defer></script>
-<script src="val-ai.js?v=202612290925" defer></script>
-<script src="nw-sample.js?v=202612290925" defer></script>
-<script src="sourcing.js?v=202612290925" defer></script>
-<script src="templates.js?v=202612290925" defer></script>
-<script>window.SITE_VER="202612290925";</script>
+<script src="data-a.js?v=202612290935"></script>
+<script src="data-b.js?v=202612290935"></script>
+<script src="data-c.js?v=202612290935"></script>
+<script src="data-d.js?v=202612290935"></script>
+<script src="data-e.js?v=202612290935"></script>
+<script src="data-f.js?v=202612290935"></script>
+<script src="data-g.js?v=202612290935"></script>
+<script src="data-h.js?v=202612290935"></script>
+<script src="data-i.js?v=202612290935"></script>
+<script src="data-j.js?v=202612290935"></script>
+<script src="data-k.js?v=202612290935"></script>
+<script src="data-l.js?v=202612290935"></script>
+<script src="data-m.js?v=202612290935"></script>
+<script src="data-n.js?v=202612290935"></script>
+<script src="data-cb.js?v=202612290935"></script>
+<script src="data-kvca.js?v=202612290935"></script>
+<script src="data-gloss.js?v=202612290935"></script>
+<script src="jszip.min.js?v=202612290935" defer></script>
+<script src="rec-xlsx.js?v=202612290935" defer></script>
+<script src="calc-help.js?v=202612290935" defer></script>
+<script src="calc.js?v=202612290935" defer></script>
+<script src="val-ai.js?v=202612290935" defer></script>
+<script src="nw-sample.js?v=202612290935" defer></script>
+<script src="sourcing.js?v=202612290935" defer></script>
+<script src="templates.js?v=202612290935" defer></script>
+<script>window.SITE_VER="202612290935";</script>
 <script>
 /* 새 버전 자동 반영: GitHub 사이트에서 version.txt가 바뀌면 새 주소로 다시 열어 예전 화면(캐시)을 건너뜀 */
 (function () {
@@ -658,13 +660,13 @@ body.v-src #search-box { display: none; }
   chk(); document.addEventListener("visibilitychange", function () { if (!document.hidden) chk(); });
 })();
 </script>
-<script src="snapshot.js?v=202612290925"></script>
-<script src="config.js?v=202612290925"></script>
-<script src="tpl-data.js?v=202612290925"></script>
-<script src="tpl-cb.js?v=202612290925"></script>
-<script src="tpl-sg.js?v=202612290925"></script>
-<script src="docgen.js?v=202612290925"></script>
-<script src="docx.js?v=202612290925" defer></script>
+<script src="snapshot.js?v=202612290935"></script>
+<script src="config.js?v=202612290935"></script>
+<script src="tpl-data.js?v=202612290935"></script>
+<script src="tpl-cb.js?v=202612290935"></script>
+<script src="tpl-sg.js?v=202612290935"></script>
+<script src="docgen.js?v=202612290935"></script>
+<script src="docx.js?v=202612290935" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
@@ -1054,7 +1056,7 @@ body.v-src #search-box { display: none; }
     var h = [];
     resetAbbr();
     h.push('<p class="lead" id="va-lead">' + E("lead", VA.stageNote) + "</p>");
-    h.push('<div class="va-btns" style="margin:18px 0 18px"><button type="button" class="va-ai" data-va-ai>재무제표로 바로 평가</button><button type="button" class="va-calc" data-calc="records">내 평가 기록 ›</button></div>');
+    h.push('<div class="va-btns" style="margin:18px 0 18px"><button type="button" class="va-calc" data-calc="records">내 평가 기록 ›</button></div>');
     h.push('<div class="pr-block"><h3 class="pr-h">' + E("h-stage", "단계별로 주로 쓰는 방법") + '</h3><div class="tbl-wrap"><table class="stack"><thead><tr><th>' + E("sc~0", "투자 단계") + "</th><th>" + E("sc~1", "주된 방법") + "</th><th>" + E("sc~2", "핵심 포인트") + "</th></tr></thead><tbody>" + VA.stages.map(function (r, i) {
       return '<tr><td class="doc">' + E("st~" + i + "~0", r[0]) + '</td><td data-l="주된 방법">' + E("st~" + i + "~1", r[1]) + '</td><td data-l="핵심 포인트">' + E("st~" + i + "~2", r[2]) + "</td></tr>";
     }).join("") + "</tbody></table></div></div>");
@@ -1064,7 +1066,7 @@ body.v-src #search-box { display: none; }
       var k = "m~" + m.id + "~";
       return '<div class="va-card"><h4>' + E(k + "name", m.name, "span", "", true) + '<span class="va-en">' + E(k + "en", m.en, "span", "", true) + '</span></h4><dl>' + F.map(function (f) {
         return '<div class="va-' + f[0] + '"><dt>' + E("f~" + f[0], f[1]) + "</dt><dd>" + E(k + f[0], m[f[0]]) + "</dd></div>";
-      }).join("") + '</dl><div class="va-btns"><button type="button" class="va-calc" data-calc="' + m.id + '">간이 계산기 ›</button>' + (m.id === "dcf" ? '<button type="button" class="va-calc va-x" data-calc="dcfx">상세평가 ›</button>' : "") + "</div></div>";
+      }).join("") + '</dl><div class="va-btns"><button type="button" class="va-calc" data-calc="' + m.id + '">간이 계산기 ›</button>' + (m.id === "arr" || m.id === "dcf" ? '<button type="button" class="va-calc va-cam" data-va-ai="' + m.id + '" aria-label="사진으로 바로 평가" title="재무제표 사진으로 매출 배수·DCF 바로 평가"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg>바로 평가</button>' : "") + (m.id === "dcf" ? '<button type="button" class="va-calc va-x" data-calc="dcfx">상세평가 ›</button>' : "") + "</div></div>";
     }).join("") + "</div></div>");
     resetAbbr();
     h.push('<div class="pr-block"><h3 class="pr-h">' + E("h-notes", "실무 체크") + '</h3><dl class="pr-kv">' + VA.notes.map(function (r, i) {

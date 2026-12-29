@@ -92,9 +92,6 @@
     var M = [];
     /* 매출 배수 */
     if (stage !== "pre") M.push({ k: "arr", name: "매출 배수", sub: (ok(cagr) ? (Y.length) + "년 성장 " + (cagr >= 0 ? "+" : "") + fmt(cagr * 100) + "% · " : "") + st.mult[0] + "~" + st.mult[1] + "배", lo: rev * st.mult[0], hi: rev * st.mult[1], rec: stage === "early" });
-    /* 유사거래 */
-    var cl = num(st.comps.lo), ch = num(st.comps.hi);
-    if (stage !== "pre" && ok(cl) && ok(ch)) M.push({ k: "comps", name: "유사거래 사례", sub: (st.comps.names ? st.comps.names.split(/[,\n·]/).filter(Boolean).length + "곳 · " : "") + cl + "~" + ch + "배", lo: rev * Math.min(cl, ch), hi: rev * Math.max(cl, ch) });
     /* 프로젝션 (IR) */
     var PY = Object.keys(st.proj).filter(function (y) { return /^\d{4}$/.test(y) && (!last || +y > +last); }).sort();
     var pf = KRW[st.projUnit] != null ? KRW[st.projUnit] : fac();
@@ -115,27 +112,14 @@
         M.push({ k: "dcf", name: "DCF", sub: "사업계획 " + PY.length + "년 · 할인율 " + (st.rate + 5) + "~" + Math.max(10, st.rate - 5) + "%", lo: run(rr + 0.05), hi: run(Math.max(0.1, rr - 0.05)), rec: stage === "stable" });
       }
     } else dcfNote = "IR 자료·사업계획";
-    /* VC Method */
-    if (PY.length && ok(pRev[pRev.length - 1]) && pRev[pRev.length - 1] > 0) {
-      var exitRev = pRev[pRev.length - 1], nY = Math.max(1, +PY[PY.length - 1] - (+last || +PY[0] - 1)), mid = (st.mult[0] + st.mult[1]) / 2;
-      var post = function (irr) { return exitRev * mid / Math.pow(1 + irr, nY) * 0.8; };
-      M.push({ k: "vc", name: "VC Method", sub: PY[PY.length - 1] + " 매출 × " + fmt(mid, 1) + "배 · 목표수익률 30~40%", lo: post(0.4), hi: post(0.3), post: true });
-    }
-    /* 최근 라운드 */
-    var R = st.round, rPost = num(R.postMoney), rUnit = KRW[R.unit] != null ? KRW[R.unit] : fac();
-    var rv = ok(rPost) ? rPost * rUnit : (ok(num(R.pricePerShare)) && ok(num(R.sharesPost)) ? num(R.pricePerShare) * num(R.sharesPost) * 1e-8 : NaN);
-    if (ok(rv) && rv > 0) M.push({ k: "recent", name: "최근 라운드", sub: (R.date ? R.date : "직전 라운드"), lo: rv, hi: rv, post: true });
     /* 순자산 (하한선) */
     var nav = ok(eq) ? eq : NaN;
     var main = M.filter(function (m) { return ok(m.lo) && ok(m.hi) && m.hi > 0; });
     var lo = NaN, hi = NaN;
     if (main.length) { lo = main.reduce(function (a, m) { return a + Math.min(m.lo, m.hi); }, 0) / main.length; hi = main.reduce(function (a, m) { return a + Math.max(m.lo, m.hi); }, 0) / main.length; }
     var need = [];
-    if (!M.some(function (m) { return m.k === "dcf"; })) need.push(["DCF · VC Method", dcfNote || "IR 자료·사업계획", "ir"]);
-    else if (!M.some(function (m) { return m.k === "vc"; })) need.push(["VC Method", "IR 자료·사업계획", "ir"]);
-    if (!M.some(function (m) { return m.k === "recent"; })) need.push(["최근 라운드", "직전 라운드 조건", "round"]);
-    if (!M.some(function (m) { return m.k === "comps"; })) need.push(["유사거래 사례", "비교 회사·배수", "comps"]);
-    need.push(["Scorecard", "팀·시장·제품 체크", "score"]);
+    /* 사진 평가는 매출 배수 · DCF 두 가지만 */
+    if (!M.some(function (m) { return m.k === "dcf"; })) need.push(["DCF", dcfNote || "IR 자료·사업계획", "ir"]);
     return { Y: Y, last: last, rev: rev, oi: oi, cagr: cagr, stage: stage, stageName: stageName, M: M, lo: lo, hi: hi, nav: nav, need: need, cash: cash };
   }
 
@@ -152,10 +136,8 @@
     var h = '<label class="va2-lb" for="va2-co">평가 대상 회사</label><input id="va2-co" class="va2-in" data-va-f="company" value="' + esc(st.company) + '" placeholder="예: ㈜OO">';
     h += '<div class="va2-sh"><b>필수 · 재무제표</b><span>최근 2개년 감사보고서를 올리면 3년치가 채워져요</span></div>';
     h += '<div class="va2-drop">' + fileChips("fs") + '<div class="va2-row2"><label class="va2-btn pri">사진 찍기<input type="file" accept="image/*" capture="environment" multiple data-va-file="fs" hidden></label><label class="va2-btn">파일 선택<input type="file" accept="image/*,application/pdf" multiple data-va-file="fs" hidden></label></div><p class="va2-tip">표가 화면에 꽉 차게, 기울지 않게 찍어 주세요. 여러 장·PDF도 됩니다.</p></div>';
-    h += '<div class="va2-sh"><b>선택 · 추가 자료</b><span>있으면 계산되는 방법이 늘어요</span></div><div class="va2-opt">';
-    h += '<div class="va2-optr"><div><b>IR 자료 · 사업계획</b><small>향후 매출·이익 추정 → <em>DCF · VC Method</em></small>' + fileChips("ir") + '</div><label class="va2-btn sm">+ 올리기<input type="file" accept="image/*,application/pdf" multiple data-va-file="ir" hidden></label></div>';
-    h += '<div class="va2-optr"><div><b>직전 라운드 조건</b><small>투자계약서·주주명부의 주당 가격·주식수 → <em>최근 라운드</em></small>' + fileChips("round") + '</div><label class="va2-btn sm">+ 올리기<input type="file" accept="image/*,application/pdf" multiple data-va-file="round" hidden></label></div>';
-    h += '<div class="va2-optr"><div><b>비교 회사·거래</b><small>비교 대상과 매출 배수(하~상)를 적어 주세요 → <em>유사거래 사례</em></small><div class="va2-comps"><input class="va2-in" data-va-f="comps.names" value="' + esc(st.comps.names) + '" placeholder="비교 대상 (예: A사, B사 인수)"><span class="va2-mx"><input class="va2-in" inputmode="decimal" data-va-f="comps.lo" value="' + esc(st.comps.lo) + '" placeholder="배수 하">~<input class="va2-in" inputmode="decimal" data-va-f="comps.hi" value="' + esc(st.comps.hi) + '" placeholder="상">배</span></div></div></div>';
+    h += '<div class="va2-sh"><b>선택 · 추가 자료</b><span>있으면 DCF까지 계산돼요</span></div><div class="va2-opt">';
+    h += '<div class="va2-optr"><div><b>IR 자료 · 사업계획</b><small>향후 매출·이익 추정 → <em>DCF</em></small>' + fileChips("ir") + '</div><label class="va2-btn sm">+ 올리기<input type="file" accept="image/*,application/pdf" multiple data-va-file="ir" hidden></label></div>';
     h += "</div>";
     h += '<p class="va2-note">관리자 전용 · 올린 사진·파일은 숫자를 읽은 뒤 바로 지우고 저장하지 않습니다.</p>';
     h += '<div class="va2-foot"><button type="button" class="va2-btn pri wide" data-va-go="read"' + (st.busy ? " disabled" : "") + ">" + (st.busy ? esc(st.busy) : "숫자 확인하러 가기") + "</button></div>";
