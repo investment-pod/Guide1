@@ -27,7 +27,9 @@
     ".va2-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.va2-grid2 label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}",
     ".va2-card{border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05)}.va2-cap{font-size:12.5px;color:var(--muted)}.va2-big{font-size:25px;font-weight:800;letter-spacing:-.02em;margin:2px 0}.va2-big.sm{font-size:18px}.va2-cap2{font-size:12.5px;color:#3a3a40}",
     ".va2-bar{position:relative;height:30px;margin-top:10px}.va2-bar i{position:absolute;display:block}.va2-bar .base{left:0;right:0;top:12px;height:6px;border-radius:999px;background:#f1f1f3}.va2-bar .main{top:10px;height:10px;border-radius:999px;background:#111114}.va2-bar .nav{top:6px;width:2px;height:18px;background:#ea6a12}.va2-ax{display:flex;justify-content:space-between;font-size:11.5px;color:#8a8a93}",
-    ".va2-h{font-size:15px;margin:14px 0 6px}.va2-ms{display:flex;flex-direction:column;gap:6px}.va2-m{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.va2-m .nm{flex:1;min-width:0}.va2-m small{color:var(--muted);font-size:12px}.va2-m b{font-weight:600;white-space:nowrap}.va2-m .rec{font-size:11.5px;font-weight:700;color:#1f7a45;background:#effaf3;border:1px solid #cdebd8;border-radius:999px;padding:1px 8px}.va2-m.nav{border-color:#f6d2b4;background:#fff7ef}.va2-m.nav small{color:#9a4a0c}",
+    ".va2-h{font-size:15px;margin:24px 0 8px}.va2-ms{display:flex;flex-direction:column;gap:6px}.va2-m{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.va2-m .nm{flex:1;min-width:0}.va2-m small{color:var(--muted);font-size:12px}.va2-m b{font-weight:600;white-space:nowrap}.va2-m .rec{font-size:11.5px;font-weight:700;color:#1f7a45;background:#effaf3;border:1px solid #cdebd8;border-radius:999px;padding:1px 8px}.va2-m.nav{border-color:#f6d2b4;background:#fff7ef}.va2-m.nav small{color:#9a4a0c}",
+    ".va2-h2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:26px}.va2-h2 .va2-h{margin:0!important}.va2-sw{font-size:12px;color:var(--muted)}.va2-sw::after{content:\" ⇆\"}.va2-car{display:flex;align-items:flex-start;transition:height .2s;margin-top:8px;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.va2-car::-webkit-scrollbar{display:none}.va2-pg{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:#fff}.va2-pghd{display:flex;align-items:center;gap:6px;font-size:15px}.va2-pghd .rec{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e8f7ee;color:#1f7a45}.va2-pghd em.est{font-style:normal;font-size:11px;padding:1px 6px;border-radius:999px;background:#fff4e5;color:#9a4a00}.va2-pgv{font-size:22px;font-weight:800;letter-spacing:-.02em}.va2-pgv.off{color:var(--muted)}.va2-pgs{font-size:12.5px;color:var(--muted);margin-top:-4px}.va2-dots{display:flex;justify-content:center;gap:6px;margin:10px 0 4px}.va2-dots button{width:8px;height:8px;min-height:0;padding:0;border-radius:999px;border:0;background:#d4d4d8;cursor:pointer}.va2-dots button.on{width:20px;background:var(--ink)}" +
+    ".va2-mb{font:inherit;text-align:left;width:100%;background:#fff;cursor:pointer;flex-wrap:wrap}.va2-mb .car{flex-basis:100%;font-size:12px;color:#1f5bb5;margin-top:2px}.va2-dcf{margin:-2px 0 4px;padding:10px 12px;border-radius:12px;background:#fafafb;display:flex;flex-direction:column;gap:8px}.va2 .va2-dcfg{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))!important;gap:8px 10px}.va2 .va2-dcfg label{display:flex!important;flex-direction:column;align-items:stretch!important;text-align:left!important;gap:3px;margin:0!important;font-size:12px!important;font-weight:600;color:var(--muted)}.va2 .va2-dcfg .iw{display:flex;align-items:center;gap:4px;color:var(--ink);font-size:13px}.va2 .va2-dcfg .va2-in{height:34px!important;min-height:0!important;font-size:14px!important;width:100%!important;min-width:0!important;padding:0 10px!important}.va2-dt td,.va2-dt th{text-align:right;padding:6px 8px}.va2-dt td:first-child,.va2-dt th:first-child{text-align:left}" +
     ".va2-adj{display:flex;flex-direction:column;gap:2px;margin:-2px 0 4px;padding:8px 12px;border-radius:12px;background:#fafafb;font-size:12.5px;color:var(--muted)}.va2-adj span{display:flex;justify-content:space-between;gap:8px}.va2-adj b{color:var(--ink);font-weight:600}.va2-adj .tot{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;color:var(--ink)}.va2-m.off{opacity:.6}.va2-m em.est{font-style:normal;font-size:11px;padding:1px 6px;border-radius:999px;background:#fff4e5;color:#9a4a00;margin-left:4px}" +
     ".va2-as{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--muted)}.va2-as .va2-in{width:68px;height:34px;font-size:14px}",
     ".va2-need{margin-top:10px;border:1px dashed #d9d9df;border-radius:14px;padding:10px 12px;background:#fafafb}.va2-need>b{display:block;font-size:13px;margin-bottom:4px}.va2-need>div{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 0}.va2-need>div>span{flex:1}.va2-need small{color:var(--muted)}"
@@ -111,27 +113,36 @@
     var PY = Object.keys(st.proj).filter(function (y) { return /^\d{4}$/.test(y) && (!last || +y > +last); }).sort();
     var pf = KRW[st.projUnit] != null ? KRW[st.projUnit] : fac();
     var pOi = PY.map(function (y) { return num((st.proj[y] || {}).operatingIncome) * pf; });
-    var tgt = (st.margin || 15) / 100, src = "", flows = [];
-    if (PY.length >= 2 && pOi.every(ok)) { flows = pOi; src = "사업계획 " + PY.length + "년"; }
-    else if (ok(rev) && rev > 0) {
-      var gStart = Math.min(Math.max(ok(cagr) ? cagr : 0.2, 0), 1), m0 = ok(om) ? om : 0, mEnd = Math.max(tgt, ok(om) ? om : tgt), r = rev;
-      for (var i = 1; i <= 5; i++) { var gi = gStart + (0.05 - gStart) * (i - 1) / 4; r = r * (1 + gi); flows.push(r * (m0 + (mEnd - m0) * i / 5)); }
-      src = "과거 실적 기반 5년 추정 · 목표 영업이익률 " + fmt(mEnd * 100) + "%";
+    /* DCF 가정 (결과 화면에서 조정 가능) */
+    var A = st.dcf || (st.dcf = {});
+    var tgt = (A.margin != null ? A.margin : 15) / 100, tg = (A.tg != null ? A.tg : 3) / 100, tax = (A.tax != null ? A.tax : 22) / 100, gEnd = (A.gEnd != null ? A.gEnd : 5) / 100, nYr = A.years || 5;
+    var src = "", flows = [], rows = [], gStart = NaN;
+    if (PY.length >= 2 && pOi.every(ok)) {
+      flows = pOi; src = "사업계획 " + PY.length + "년";
+      rows = PY.map(function (y, i) { return [y, num((st.proj[y] || {}).revenue) * pf, pOi[i]]; });
+    } else if (ok(rev) && rev > 0) {
+      gStart = A.g0 != null ? A.g0 / 100 : Math.min(Math.max(ok(cagr) ? cagr : 0.2, 0), 1);
+      var m0 = ok(om) ? om : 0, mEnd = Math.max(tgt, ok(om) ? om : tgt), r = rev;
+      for (var i = 1; i <= nYr; i++) { var gi = gStart + (gEnd - gStart) * (i - 1) / Math.max(1, nYr - 1); r = r * (1 + gi); var o = r * (m0 + (mEnd - m0) * i / nYr); flows.push(o); rows.push([String((+last || 0) + i), r, o, gi]); }
+      src = "과거 실적 기반 " + nYr + "년 추정 · 목표 영업이익률 " + fmt(mEnd * 100) + "%";
     }
     if (flows.length) {
       var lastF = flows[flows.length - 1];
-      if (lastF <= 0) skip.push(["DCF", "마지막 추정 연도도 적자라 계산하지 않았어요"]);
+      if (lastF <= 0) skip.push(["DCF", "마지막 추정 연도도 적자라 계산하지 않았어요. 가정을 조정해 보세요", "dcf"]);
+      else if (st.rate / 100 - 0.05 <= tg) skip.push(["DCF", "할인율이 영구성장률보다 높아야 해요", "dcf"]);
       else {
         var run = function (rt) {
-          var g = 0.03, sum = 0;
-          flows.forEach(function (x, i) { var f = x > 0 ? x * (1 - 0.22) : x; sum += f / Math.pow(1 + rt, i + 1); });
-          var tv = lastF * (1 - 0.22) * (1 + g) / (rt - g);
+          var sum = 0;
+          flows.forEach(function (x, i) { var f = x > 0 ? x * (1 - tax) : x; sum += f / Math.pow(1 + rt, i + 1); });
+          var tv = lastF * (1 - tax) * (1 + tg) / (rt - tg);
           return sum + tv / Math.pow(1 + rt, flows.length) + netCash;
         };
         var rr = st.rate / 100;
         M.push({ k: "dcf", name: "DCF", sub: src + " · 할인율 " + (st.rate + 5) + "~" + Math.max(10, st.rate - 5) + "%", lo: run(rr + 0.05), hi: run(Math.max(0.1, rr - 0.05)), rec: stage === "stable", est: !PY.length });
       }
-    } else skip.push(["DCF", "매출이 없어 추정할 수 없어요"]);
+    }
+    var dcfInfo = { rows: rows, est: !(PY.length >= 2), gStart: gStart, tg: tg, tax: tax, gEnd: gEnd, tgt: tgt, nYr: nYr, cash: netCash };
+    if (!flows.length) skip.push(["DCF", "매출이 없어 추정할 수 없어요"]);
     /* 순자산 (하한선) */
     var nav = ok(eq) ? eq : NaN;
     var main = M.filter(function (m) { return ok(m.lo) && ok(m.hi) && m.hi > 0; });
@@ -140,7 +151,7 @@
     var need = [];
     /* 사진 평가는 매출 배수 · DCF 두 가지만. IR이 없으면 DCF는 추정치라 올리면 더 정확해진다는 안내만 */
     if (!PY.length) need.push(["DCF를 사업계획 기준으로", "IR 자료·사업계획", "ir"]);
-    return { Y: Y, last: last, rev: rev, oi: oi, cagr: cagr, stage: stage, stageName: stageName, M: M, skip: skip, autoM: autoM, multM: multM, lo: lo, hi: hi, nav: nav, need: need, cash: cash };
+    return { Y: Y, last: last, rev: rev, oi: oi, cagr: cagr, stage: stage, stageName: stageName, M: M, skip: skip, dcfInfo: dcfInfo, autoM: autoM, multM: multM, lo: lo, hi: hi, nav: nav, need: need, cash: cash };
   }
 
   /* ---------- 화면 ---------- */
@@ -203,6 +214,17 @@
     h += '<div class="va2-foot"><button type="button" class="va2-btn" data-va-go="1">다시 올리기</button><button type="button" class="va2-btn pri wide" data-va-go="3">이 숫자로 평가하기</button></div>';
     return h;
   }
+  function dcfPanel(C) {
+    var I = C.dcfInfo, A = st.dcf || {}, f = function (key, label, v, unit) { return '<label><span>' + label + '</span><span class="iw"><input class="va2-in" inputmode="decimal" data-va-dcf="' + key + '" value="' + v + '">' + unit + "</span></label>"; };
+    var p = Math.round, h = '<div class="va2-dcf"><div class="va2-dcfg">';
+    h += f("rate", "할인율 (중간값)", st.rate, "%") + f("tg", "영구성장률", p(I.tg * 1000) / 10, "%") + f("tax", "법인세율", p(I.tax * 1000) / 10, "%");
+    if (I.est) h += f("g0", "첫해 매출 성장률", p(I.gStart * 1000) / 10, "%") + f("gEnd", "마지막 해 성장률", p(I.gEnd * 1000) / 10, "%") + f("margin", "목표 영업이익률", p(I.tgt * 1000) / 10, "%") + f("years", "추정 기간", I.nYr, "년");
+    h += "</div>";
+    if (I.rows.length) h += '<div class="va2-tw"><table class="va2-t va2-dt"><thead><tr><th>연도</th><th>매출</th><th>영업이익</th>' + (I.est ? "<th>성장률</th>" : "") + "</tr></thead><tbody>" + I.rows.map(function (r) { return "<tr><td>" + esc(r[0]) + (I.est ? "E" : "") + "</td><td>" + money(r[1]) + "</td><td>" + money(r[2]) + "</td>" + (I.est ? "<td>" + fmt(r[3] * 100) + "%</td>" : "") + "</tr>"; }).join("") + "</tbody></table></div>";
+    h += '<p class="va2-tip">' + (I.est ? "IR 자료가 없어 과거 실적으로 추정했어요. 성장률은 첫해에서 마지막 해까지 고르게 줄고, 영업이익률은 지금 수준에서 목표까지 올라간다고 봤어요. " : "IR 사업계획의 영업이익을 그대로 썼어요. ") + "세후 영업이익을 현금흐름으로 보고, 할인율 ±5%p로 범위를 냈어요" + (I.cash ? ", 현금 " + money(I.cash) + "을 더했어요." : ".") + "</p>";
+    h += '<div class="va2-row2"><button type="button" class="va2-btn sm" data-va-dcfreset>기본 가정으로</button></div></div>';
+    return h;
+  }
   function viewResult() {
     var C = calc(), h = "";
     var AX = [], all = C.M.reduce(function (a, m) { return a.concat([m.lo, m.hi]); }, []).filter(ok);
@@ -217,20 +239,27 @@
       h += '<div class="va2-ax"><span>' + money(mn) + "</span><span>" + money(mn + span / 2) + "</span><span>" + money(mx) + "</span></div>";
     } else h += '<div class="va2-big sm">재무제표만으로는 범위를 낼 수 없어요</div><div class="va2-cap2">매출이 없거나 숫자가 부족합니다. 아래 자료를 더 넣어 주세요.' + (ok(C.nav) ? " · 하한선 " + money(C.nav) : "") + "</div>";
     h += "</section>";
-    h += '<h3 class="va2-h">방법별 결과</h3><div class="va2-ms">';
-    C.M.forEach(function (m) {
-      h += '<div class="va2-m">' + (m.rec ? '<span class="rec">추천</span>' : "") + '<span class="nm">' + esc(m.name) + (m.est ? ' <em class="est">추정</em>' : "") + " <small>" + esc(m.sub) + (m.post ? " · Post" : "") + "</small></span><b>" + (Math.abs(m.hi - m.lo) < 1e-9 ? money(m.lo) : money(Math.min(m.lo, m.hi)) + "~" + money(Math.max(m.lo, m.hi))) + "</b></div>";
-      if (m.adj) h += '<div class="va2-adj">' + m.adj.map(function (a) { return "<span>" + esc(a[0]) + "<b>" + esc(a[1]) + "</b></span>"; }).join("") + "<span class=\"tot\">적용 배수<b>" + C.autoM[0] + "~" + C.autoM[1] + "배</b></span></div>";
-    });
-    C.skip.forEach(function (x) { h += '<div class="va2-m off"><span class="nm">' + esc(x[0]) + " <small>" + esc(x[1]) + "</small></span><b>—</b></div>"; });
-    if (ok(C.nav)) h += '<div class="va2-m nav"><span class="nm">순자산 가치 <small>하한선 · ' + esc(C.last) + " 자본총계</small></span><b>" + money(C.nav) + "</b></div>";
-    h += "</div>";
-    var hasA = C.M.some(function (m) { return m.k === "arr"; }), hasD = C.M.some(function (m) { return m.k === "dcf"; }), estD = C.M.some(function (m) { return m.k === "dcf" && m.est; });
-    if (hasA || hasD || C.skip.length) {
-      h += '<div class="va2-as">' + (hasA ? '<span>매출 배수</span><input class="va2-in" inputmode="decimal" data-va-mult="0" value="' + C.multM[0] + '">~<input class="va2-in" inputmode="decimal" data-va-mult="1" value="' + C.multM[1] + '">배' + (st.mult ? '<button type="button" class="va2-btn sm" data-va-mauto>자동 배수로</button>' : "") : "") +
-        (hasD ? '<span>할인율</span><input class="va2-in" inputmode="decimal" data-va-rate value="' + st.rate + '">%' : "") +
-        (estD || C.skip.some(function (x) { return x[0] === "DCF"; }) ? '<span>목표 영업이익률</span><input class="va2-in" inputmode="decimal" data-va-margin value="' + (st.margin || 15) + '">%' : "") + "</div>";
-    }
+    /* 방법별 결과: 좌우로 넘기는 카드 (1 매출 배수 · 2 DCF) */
+    var rng = function (m) { return Math.abs(m.hi - m.lo) < 1e-9 ? money(m.lo) : money(Math.min(m.lo, m.hi)) + "~" + money(Math.max(m.lo, m.hi)); };
+    var mA = C.M.filter(function (m) { return m.k === "arr"; })[0], mD = C.M.filter(function (m) { return m.k === "dcf"; })[0];
+    var sA = C.skip.filter(function (x) { return x[0] === "매출 배수"; })[0], sD = C.skip.filter(function (x) { return x[0] === "DCF"; })[0];
+    var pg = [];
+    var p1 = '<div class="va2-pghd"><b>매출 배수</b>' + (mA && mA.rec ? '<span class="rec">추천</span>' : "") + "</div>";
+    if (mA) {
+      p1 += '<div class="va2-pgv">' + rng(mA) + '</div><div class="va2-pgs">' + esc(mA.sub) + "</div>";
+      if (mA.adj) p1 += '<div class="va2-adj">' + mA.adj.map(function (a) { return "<span>" + esc(a[0]) + "<b>" + esc(a[1]) + "</b></span>"; }).join("") + '<span class="tot">적용 배수<b>' + C.autoM[0] + "~" + C.autoM[1] + "배</b></span></div>";
+      p1 += '<div class="va2-as"><span>매출 배수</span><input class="va2-in" inputmode="decimal" data-va-mult="0" value="' + C.multM[0] + '">~<input class="va2-in" inputmode="decimal" data-va-mult="1" value="' + C.multM[1] + '">배' + (st.mult ? '<button type="button" class="va2-btn sm" data-va-mauto>자동 배수로</button>' : "") + "</div>";
+    } else p1 += '<div class="va2-pgv off">—</div><div class="va2-pgs">' + esc(sA ? sA[1] : "계산할 수 없어요") + "</div>";
+    pg.push(p1);
+    var p2 = '<div class="va2-pghd"><b>DCF</b>' + (mD && mD.est ? '<em class="est">추정</em>' : "") + (mD && mD.rec ? '<span class="rec">추천</span>' : "") + "</div>";
+    if (mD) p2 += '<div class="va2-pgv">' + rng(mD) + '</div><div class="va2-pgs">' + esc(mD.sub) + "</div>";
+    else p2 += '<div class="va2-pgv off">—</div><div class="va2-pgs">' + esc(sD ? sD[1] : "계산할 수 없어요") + "</div>";
+    if (C.dcfInfo.rows.length || sD) p2 += dcfPanel(C);
+    pg.push(p2);
+    h += '<div class="va2-h2"><h3 class="va2-h">방법별 결과</h3><span class="va2-sw">좌우로 넘겨 보기</span></div>';
+    h += '<div class="va2-car" data-va-car>' + pg.map(function (x, i) { return '<section class="va2-pg" aria-label="' + (i + 1) + " / " + pg.length + '">' + x + "</section>"; }).join("") + "</div>";
+    h += '<div class="va2-dots" role="tablist">' + pg.map(function (x, i) { return '<button type="button" role="tab" data-va-pg="' + i + '" class="' + ((st.pg || 0) === i ? "on" : "") + '" aria-label="' + (i === 0 ? "매출 배수" : "DCF") + '" aria-selected="' + ((st.pg || 0) === i) + '"></button>'; }).join("") + "</div>";
+    if (ok(C.nav)) h += '<div class="va2-ms"><div class="va2-m nav"><span class="nm">순자산 가치 <small>하한선 · ' + esc(C.last) + " 자본총계</small></span><b>" + money(C.nav) + "</b></div></div>";
     if (C.need.length) {
       h += '<div class="va2-need"><b>자료를 더 넣으면 계산돼요</b>' + C.need.map(function (n) {
         return '<div><span>' + esc(n[0]) + " <small>← " + esc(n[1]) + '</small></span><button type="button" class="va2-btn sm" data-va-need="' + n[2] + '">' + (n[2] === "score" ? "평가하기" : n[2] === "comps" ? "+ 입력" : "+ 올리기") + "</button></div>";
@@ -248,6 +277,13 @@
       (st.err ? '<p class="va2-err" role="alert">' + esc(st.err) + "</p>" : "") + (st.info ? '<p class="va2-info">' + esc(st.info) + "</p>" : "") +
       (st.step === 1 ? viewUpload() : st.step === 2 ? viewCheck() : viewResult()) + "</div>";
     var f = back.querySelector(".va2"); if (f) f.scrollTop = sy;
+    var car = back.querySelector("[data-va-car]");
+    if (car) {
+      var setDots = function (i) { back.querySelectorAll("[data-va-pg]").forEach(function (d, j) { d.classList.toggle("on", j === i); d.setAttribute("aria-selected", j === i); }); };
+      var fit = function (i) { var p = car.children[i]; if (p) car.style.height = p.offsetHeight + "px"; };
+      car.scrollLeft = (st.pg || 0) * car.clientWidth; fit(st.pg || 0);
+      car.addEventListener("scroll", function () { var i = Math.round(car.scrollLeft / Math.max(1, car.clientWidth)); if (i !== st.pg) { st.pg = i; setDots(i); fit(i); } }, { passive: true });
+    }
     persist();
   }
   /* 사진 찍기·파일 고르기로 앱을 잠깐 나갔다 와도(휴대폰이 앱을 다시 열어도) 이어서 할 수 있게 이 탭에 임시 저장 */
@@ -284,11 +320,17 @@
     if ((k = t.getAttribute("data-va-proj"))) { var q = k.split("."); st.proj[q[0]] = st.proj[q[0]] || {}; st.proj[q[0]][q[1]] = t.value; return; }
     if ((k = t.getAttribute("data-va-mult")) != null) { var n = num(t.value); if (ok(n) && n > 0) { if (!st.mult) st.mult = calc().autoM.slice(); st.mult[+k] = n; } return; }
     if (t.hasAttribute("data-va-rate")) { var r = num(t.value); if (ok(r) && r > 5 && r < 80) st.rate = r; }
+    if ((k = t.getAttribute("data-va-dcf")) != null) {
+      var dv = num(t.value); st.dcf = st.dcf || {};
+      if (k === "rate") { if (ok(dv) && dv > 5 && dv < 80) st.rate = dv; }
+      else if (k === "years") { if (ok(dv) && dv >= 3 && dv <= 10) st.dcf.years = Math.round(dv); }
+      else if (ok(dv) && dv > -50 && dv < 200) st.dcf[k] = dv;
+    }
     if (t.hasAttribute("data-va-margin")) { var mg = num(t.value); if (ok(mg) && mg > 0 && mg < 80) st.margin = mg; }
   }
   function onChange(e) {
     var t = e.target, kind = t.getAttribute("data-va-file");
-    if (t.getAttribute("data-va-mult") != null || t.hasAttribute("data-va-rate") || t.hasAttribute("data-va-margin")) { render(); return; }
+    if (t.getAttribute("data-va-mult") != null || t.hasAttribute("data-va-rate") || t.hasAttribute("data-va-margin") || t.hasAttribute("data-va-dcf")) { render(); return; }
     if (t.getAttribute("data-va-f") === "unit") return;
     if (!kind || !t.files || !t.files.length) return;
     var list = Array.prototype.slice.call(t.files, 0, 8);
@@ -402,6 +444,12 @@
   }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-va-ai]")) { e.preventDefault(); openUI(); } });
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-va-mauto]") && st) { st.mult = null; render(); } });
+  document.addEventListener("click", function (e) {
+    if (!st || !e.target.closest) return;
+    if (e.target.closest("[data-va-dcfopen]")) { st.dcfOpen = !st.dcfOpen; render(); }
+    else if (e.target.closest("[data-va-dcfreset]")) { st.dcf = {}; st.rate = 25; render(); }
+    else if (e.target.closest("[data-va-pg]") && back) { var i = +e.target.closest("[data-va-pg]").getAttribute("data-va-pg"), car = back.querySelector("[data-va-car]"); st.pg = i; if (car) car.scrollTo({ left: i * car.clientWidth, behavior: "smooth" }); back.querySelectorAll("[data-va-pg]").forEach(function (d, j) { d.classList.toggle("on", j === i); }); }
+  });
   new MutationObserver(function () { if (back && !document.body.contains(back)) { back = null; persist(); } }).observe(document.body, { childList: true });
   /* 다시 열렸을 때: 하던 평가가 있으면 관리자 로그인 확인 후 이어서 열기 */
   (function () {
