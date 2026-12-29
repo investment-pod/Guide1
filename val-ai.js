@@ -28,6 +28,7 @@
     ".va2-card{border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05)}.va2-cap{font-size:12.5px;color:var(--muted)}.va2-big{font-size:25px;font-weight:800;letter-spacing:-.02em;margin:2px 0}.va2-big.sm{font-size:18px}.va2-cap2{font-size:12.5px;color:#3a3a40}",
     ".va2-bar{position:relative;height:30px;margin-top:10px}.va2-bar i{position:absolute;display:block}.va2-bar .base{left:0;right:0;top:12px;height:6px;border-radius:999px;background:#f1f1f3}.va2-bar .main{top:10px;height:10px;border-radius:999px;background:#111114}.va2-bar .nav{top:6px;width:2px;height:18px;background:#ea6a12}.va2-ax{display:flex;justify-content:space-between;font-size:11.5px;color:#8a8a93}",
     ".va2-h{font-size:15px;margin:14px 0 6px}.va2-ms{display:flex;flex-direction:column;gap:6px}.va2-m{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.va2-m .nm{flex:1;min-width:0}.va2-m small{color:var(--muted);font-size:12px}.va2-m b{font-weight:600;white-space:nowrap}.va2-m .rec{font-size:11.5px;font-weight:700;color:#1f7a45;background:#effaf3;border:1px solid #cdebd8;border-radius:999px;padding:1px 8px}.va2-m.nav{border-color:#f6d2b4;background:#fff7ef}.va2-m.nav small{color:#9a4a0c}",
+    ".va2-adj{display:flex;flex-direction:column;gap:2px;margin:-2px 0 4px;padding:8px 12px;border-radius:12px;background:#fafafb;font-size:12.5px;color:var(--muted)}.va2-adj span{display:flex;justify-content:space-between;gap:8px}.va2-adj b{color:var(--ink);font-weight:600}.va2-adj .tot{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;color:var(--ink)}.va2-m.off{opacity:.6}.va2-m em.est{font-style:normal;font-size:11px;padding:1px 6px;border-radius:999px;background:#fff4e5;color:#9a4a00;margin-left:4px}" +
     ".va2-as{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--muted)}.va2-as .va2-in{width:68px;height:34px;font-size:14px}",
     ".va2-need{margin-top:10px;border:1px dashed #d9d9df;border-radius:14px;padding:10px 12px;background:#fafafb}.va2-need>b{display:block;font-size:13px;margin-bottom:4px}.va2-need>div{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 0}.va2-need>div>span{flex:1}.va2-need small{color:var(--muted)}"
   ].join("");
@@ -85,42 +86,61 @@
     if (n > 0 && ok(r0) && r0 > 0 && ok(rev) && rev > 0) cagr = Math.pow(rev / r0, 1 / n) - 1;
     var stage = !ok(rev) || rev <= 0 ? "pre" : (ok(oi) && oi < 0 ? "early" : "stable");
     var stageName = { pre: "매출 전", early: "초기 매출", stable: "안정 매출" }[stage];
-    if (!st.mult) {
-      var g = ok(cagr) ? cagr : 0.3;
-      st.mult = g < 0.2 ? [1, 2] : g < 0.5 ? [1.5, 3] : g < 1 ? [2.5, 3.8] : [3.5, 6];
-    }
-    var M = [];
-    /* 매출 배수 */
-    if (stage !== "pre") M.push({ k: "arr", name: "매출 배수", sub: (ok(cagr) ? (Y.length) + "년 성장 " + (cagr >= 0 ? "+" : "") + fmt(cagr * 100) + "% · " : "") + st.mult[0] + "~" + st.mult[1] + "배", lo: rev * st.mult[0], hi: rev * st.mult[1], rec: stage === "early" });
-    /* 프로젝션 (IR) */
+    /* 매출 배수: 성장률로 기본 배수 → 매출총이익률·수익성·규모·비상장 할인으로 조정 → 순현금 더해 지분가치 */
+    var gp = bv(val(last, "grossProfit")), gm = ok(gp) && ok(rev) && rev > 0 ? gp / rev : NaN, om = ok(oi) && ok(rev) && rev > 0 ? oi / rev : NaN;
+    var g0 = ok(cagr) ? cagr : NaN;
+    var baseM = [10, 15];
+    var adj = [];
+    adj.push(["기본 배수", "10~15배", 1]);
+    var kG = !ok(g0) ? 1 : g0 >= 1 ? 1.2 : g0 >= 0.5 ? 1 : g0 >= 0.2 ? 0.8 : g0 >= 0 ? 0.6 : 0.4;
+    adj.push(["성장률 " + (ok(g0) ? (g0 >= 0 ? "+" : "") + fmt(g0 * 100) + "%" : "확인 불가"), "×" + kG, kG]);
+    var kGm = !ok(gm) ? 1 : gm >= 0.6 ? 1.2 : gm >= 0.4 ? 1 : gm >= 0.2 ? 0.75 : 0.5;
+    adj.push(["매출총이익률 " + (ok(gm) ? fmt(gm * 100) + "%" : "자료 없음"), "×" + kGm, kGm]);
+    var kOm = !ok(om) ? 1 : om < -0.5 ? 0.8 : om < 0 ? 0.9 : om >= 0.15 ? 1.1 : 1;
+    adj.push(["영업이익률 " + (ok(om) ? fmt(om * 100) + "%" : "자료 없음"), "×" + kOm, kOm]);
+    var kSz = ok(rev) && rev < 10 ? 0.8 : 1;
+    adj.push(["매출 규모 " + money(rev) + (kSz < 1 ? " (10억 미만)" : ""), "×" + kSz, kSz]);
+    adj.push(["비상장 할인", "×0.8", 0.8]);
+    var kAll = kG * kGm * kOm * kSz * 0.8, r1 = function (x) { return Math.round(x * 10) / 10; };
+    var autoM = [r1(baseM[0] * kAll), r1(baseM[1] * kAll)];
+    var multM = st.mult || autoM, netCash = ok(cash) ? cash : 0;
+    var M = [], skip = [];
+    if (stage !== "pre") M.push({ k: "arr", name: "매출 배수", sub: money(rev) + " × " + multM[0] + "~" + multM[1] + "배" + (netCash ? " + 현금 " + money(netCash) : "") + (st.mult ? " · 직접 입력" : ""), lo: rev * multM[0] + netCash, hi: rev * multM[1] + netCash, rec: stage === "early", adj: st.mult ? null : adj });
+    else skip.push(["매출 배수", "매출이 없어 계산할 수 없어요"]);
+    /* DCF: 사업계획(IR)이 있으면 그 숫자로, 없으면 과거 실적으로 5년을 추정 */
     var PY = Object.keys(st.proj).filter(function (y) { return /^\d{4}$/.test(y) && (!last || +y > +last); }).sort();
     var pf = KRW[st.projUnit] != null ? KRW[st.projUnit] : fac();
-    var pRev = PY.map(function (y) { return num((st.proj[y] || {}).revenue) * pf; }), pOi = PY.map(function (y) { return num((st.proj[y] || {}).operatingIncome) * pf; });
-    /* DCF */
-    var dcfNote = "";
-    if (PY.length >= 2 && pOi.every(ok)) {
-      var lastOi = pOi[pOi.length - 1];
-      if (lastOi <= 0) dcfNote = "추정 마지막 해도 적자라 계산하지 않음";
+    var pOi = PY.map(function (y) { return num((st.proj[y] || {}).operatingIncome) * pf; });
+    var tgt = (st.margin || 15) / 100, src = "", flows = [];
+    if (PY.length >= 2 && pOi.every(ok)) { flows = pOi; src = "사업계획 " + PY.length + "년"; }
+    else if (ok(rev) && rev > 0) {
+      var gStart = Math.min(Math.max(ok(cagr) ? cagr : 0.2, 0), 1), m0 = ok(om) ? om : 0, mEnd = Math.max(tgt, ok(om) ? om : tgt), r = rev;
+      for (var i = 1; i <= 5; i++) { var gi = gStart + (0.05 - gStart) * (i - 1) / 4; r = r * (1 + gi); flows.push(r * (m0 + (mEnd - m0) * i / 5)); }
+      src = "과거 실적 기반 5년 추정 · 목표 영업이익률 " + fmt(mEnd * 100) + "%";
+    }
+    if (flows.length) {
+      var lastF = flows[flows.length - 1];
+      if (lastF <= 0) skip.push(["DCF", "마지막 추정 연도도 적자라 계산하지 않았어요"]);
       else {
-        var run = function (r) {
+        var run = function (rt) {
           var g = 0.03, sum = 0;
-          pOi.forEach(function (x, i) { var f = x > 0 ? x * (1 - 0.22) : x; sum += f / Math.pow(1 + r, i + 1); });
-          var fN = lastOi * (1 - 0.22), tv = fN * (1 + g) / (r - g);
-          return sum + tv / Math.pow(1 + r, pOi.length) + (ok(cash) ? cash : 0);
+          flows.forEach(function (x, i) { var f = x > 0 ? x * (1 - 0.22) : x; sum += f / Math.pow(1 + rt, i + 1); });
+          var tv = lastF * (1 - 0.22) * (1 + g) / (rt - g);
+          return sum + tv / Math.pow(1 + rt, flows.length) + netCash;
         };
         var rr = st.rate / 100;
-        M.push({ k: "dcf", name: "DCF", sub: "사업계획 " + PY.length + "년 · 할인율 " + (st.rate + 5) + "~" + Math.max(10, st.rate - 5) + "%", lo: run(rr + 0.05), hi: run(Math.max(0.1, rr - 0.05)), rec: stage === "stable" });
+        M.push({ k: "dcf", name: "DCF", sub: src + " · 할인율 " + (st.rate + 5) + "~" + Math.max(10, st.rate - 5) + "%", lo: run(rr + 0.05), hi: run(Math.max(0.1, rr - 0.05)), rec: stage === "stable", est: !PY.length });
       }
-    } else dcfNote = "IR 자료·사업계획";
+    } else skip.push(["DCF", "매출이 없어 추정할 수 없어요"]);
     /* 순자산 (하한선) */
     var nav = ok(eq) ? eq : NaN;
     var main = M.filter(function (m) { return ok(m.lo) && ok(m.hi) && m.hi > 0; });
     var lo = NaN, hi = NaN;
     if (main.length) { lo = main.reduce(function (a, m) { return a + Math.min(m.lo, m.hi); }, 0) / main.length; hi = main.reduce(function (a, m) { return a + Math.max(m.lo, m.hi); }, 0) / main.length; }
     var need = [];
-    /* 사진 평가는 매출 배수 · DCF 두 가지만 */
-    if (!M.some(function (m) { return m.k === "dcf"; })) need.push(["DCF", dcfNote || "IR 자료·사업계획", "ir"]);
-    return { Y: Y, last: last, rev: rev, oi: oi, cagr: cagr, stage: stage, stageName: stageName, M: M, lo: lo, hi: hi, nav: nav, need: need, cash: cash };
+    /* 사진 평가는 매출 배수 · DCF 두 가지만. IR이 없으면 DCF는 추정치라 올리면 더 정확해진다는 안내만 */
+    if (!PY.length) need.push(["DCF를 사업계획 기준으로", "IR 자료·사업계획", "ir"]);
+    return { Y: Y, last: last, rev: rev, oi: oi, cagr: cagr, stage: stage, stageName: stageName, M: M, skip: skip, autoM: autoM, multM: multM, lo: lo, hi: hi, nav: nav, need: need, cash: cash };
   }
 
   /* ---------- 화면 ---------- */
@@ -130,7 +150,7 @@
   }
   function fileChips(kind) {
     var fs = st.files[kind];
-    return fs.length ? '<div class="va2-files">' + fs.map(function (f, i) { return '<span class="va2-file' + (f.done ? " done" : "") + '">' + (f.thumb ? '<img src="' + f.thumb + '" alt="">' : '<b class="pdf">' + (f.type === "application/pdf" ? "PDF" : "IMG") + "</b>") + '<span>' + esc(f.name) + (f.done ? '<em>읽기 완료</em>' : "") + '</span>' + (f.done ? "" : '<button type="button" data-va-rm="' + kind + ":" + i + '" aria-label="빼기">×</button>') + "</span>"; }).join("") + "</div>" : "";
+    return fs.length ? '<div class="va2-files">' + fs.map(function (f, i) { return '<span class="va2-file' + (f.done ? " done" : "") + '">' + (f.thumb ? '<img src="' + f.thumb + '" alt="">' : '<b class="pdf">' + (f.type === "application/pdf" ? "PDF" : "IMG") + "</b>") + '<span>' + esc(f.name) + (f.done ? '<em>읽기 완료</em>' : "") + '</span>' + '<button type="button" data-va-rm="' + kind + ":" + i + '" aria-label="' + esc(f.name) + ' 빼기">×</button>' + "</span>"; }).join("") + "</div>" : "";
   }
   function viewUpload() {
     var h = '<label class="va2-lb" for="va2-co">평가 대상 회사</label><input id="va2-co" class="va2-in" data-va-f="company" value="' + esc(st.company) + '" placeholder="예: ㈜OO">';
@@ -198,10 +218,19 @@
     } else h += '<div class="va2-big sm">재무제표만으로는 범위를 낼 수 없어요</div><div class="va2-cap2">매출이 없거나 숫자가 부족합니다. 아래 자료를 더 넣어 주세요.' + (ok(C.nav) ? " · 하한선 " + money(C.nav) : "") + "</div>";
     h += "</section>";
     h += '<h3 class="va2-h">방법별 결과</h3><div class="va2-ms">';
-    C.M.forEach(function (m) { h += '<div class="va2-m">' + (m.rec ? '<span class="rec">추천</span>' : "") + '<span class="nm">' + esc(m.name) + " <small>" + esc(m.sub) + (m.post ? " · Post" : "") + "</small></span><b>" + (Math.abs(m.hi - m.lo) < 1e-9 ? money(m.lo) : money(Math.min(m.lo, m.hi)) + "~" + money(Math.max(m.lo, m.hi))) + "</b></div>"; });
+    C.M.forEach(function (m) {
+      h += '<div class="va2-m">' + (m.rec ? '<span class="rec">추천</span>' : "") + '<span class="nm">' + esc(m.name) + (m.est ? ' <em class="est">추정</em>' : "") + " <small>" + esc(m.sub) + (m.post ? " · Post" : "") + "</small></span><b>" + (Math.abs(m.hi - m.lo) < 1e-9 ? money(m.lo) : money(Math.min(m.lo, m.hi)) + "~" + money(Math.max(m.lo, m.hi))) + "</b></div>";
+      if (m.adj) h += '<div class="va2-adj">' + m.adj.map(function (a) { return "<span>" + esc(a[0]) + "<b>" + esc(a[1]) + "</b></span>"; }).join("") + "<span class=\"tot\">적용 배수<b>" + C.autoM[0] + "~" + C.autoM[1] + "배</b></span></div>";
+    });
+    C.skip.forEach(function (x) { h += '<div class="va2-m off"><span class="nm">' + esc(x[0]) + " <small>" + esc(x[1]) + "</small></span><b>—</b></div>"; });
     if (ok(C.nav)) h += '<div class="va2-m nav"><span class="nm">순자산 가치 <small>하한선 · ' + esc(C.last) + " 자본총계</small></span><b>" + money(C.nav) + "</b></div>";
     h += "</div>";
-    if (C.M.some(function (m) { return m.k === "arr"; })) h += '<div class="va2-as"><span>매출 배수</span><input class="va2-in" inputmode="decimal" data-va-mult="0" value="' + st.mult[0] + '">~<input class="va2-in" inputmode="decimal" data-va-mult="1" value="' + st.mult[1] + '">배' + (C.M.some(function (m) { return m.k === "dcf"; }) ? '<span>할인율</span><input class="va2-in" inputmode="decimal" data-va-rate value="' + st.rate + '">%' : "") + "</div>";
+    var hasA = C.M.some(function (m) { return m.k === "arr"; }), hasD = C.M.some(function (m) { return m.k === "dcf"; }), estD = C.M.some(function (m) { return m.k === "dcf" && m.est; });
+    if (hasA || hasD || C.skip.length) {
+      h += '<div class="va2-as">' + (hasA ? '<span>매출 배수</span><input class="va2-in" inputmode="decimal" data-va-mult="0" value="' + C.multM[0] + '">~<input class="va2-in" inputmode="decimal" data-va-mult="1" value="' + C.multM[1] + '">배' + (st.mult ? '<button type="button" class="va2-btn sm" data-va-mauto>자동 배수로</button>' : "") : "") +
+        (hasD ? '<span>할인율</span><input class="va2-in" inputmode="decimal" data-va-rate value="' + st.rate + '">%' : "") +
+        (estD || C.skip.some(function (x) { return x[0] === "DCF"; }) ? '<span>목표 영업이익률</span><input class="va2-in" inputmode="decimal" data-va-margin value="' + (st.margin || 15) + '">%' : "") + "</div>";
+    }
     if (C.need.length) {
       h += '<div class="va2-need"><b>자료를 더 넣으면 계산돼요</b>' + C.need.map(function (n) {
         return '<div><span>' + esc(n[0]) + " <small>← " + esc(n[1]) + '</small></span><button type="button" class="va2-btn sm" data-va-need="' + n[2] + '">' + (n[2] === "score" ? "평가하기" : n[2] === "comps" ? "+ 입력" : "+ 올리기") + "</button></div>";
@@ -229,9 +258,9 @@
       sessionStorage.setItem("pod-busy", "1");
       var copy = JSON.parse(JSON.stringify(st)); copy.busy = ""; copy.info = "";
       var txt = JSON.stringify({ at: Date.now(), st: copy });
-      if (txt.length > 4e6) { ["fs", "ir", "round"].forEach(function (k) { copy.files[k] = copy.files[k].filter(function (x) { return x.done; }); }); txt = JSON.stringify({ at: Date.now(), st: copy, dropped: true }); }
+      if (txt.length > 4e6) { ["fs", "ir", "round"].forEach(function (k) { copy.files[k] = copy.files[k].filter(function (x) { return x.done; }).map(function (x) { x.data = null; return x; }); }); txt = JSON.stringify({ at: Date.now(), st: copy, dropped: true }); }
       sessionStorage.setItem(PKEY, txt);
-    } catch (e) { try { var c2 = JSON.parse(JSON.stringify(st)); ["fs", "ir", "round"].forEach(function (k) { c2.files[k] = c2.files[k].filter(function (x) { return x.done; }); }); sessionStorage.setItem(PKEY, JSON.stringify({ at: Date.now(), st: c2, dropped: true })); } catch (e2) {} }
+    } catch (e) { try { var c2 = JSON.parse(JSON.stringify(st)); ["fs", "ir", "round"].forEach(function (k) { c2.files[k] = c2.files[k].filter(function (x) { return x.done; }).map(function (x) { x.data = null; return x; }); }); sessionStorage.setItem(PKEY, JSON.stringify({ at: Date.now(), st: c2, dropped: true })); } catch (e2) {} }
   }
   function openUI(startStep) {
     var a = auth();
@@ -253,12 +282,13 @@
     if ((k = t.getAttribute("data-va-f"))) { setPath(st, k, t.value); if (k === "unit") render(); return; }
     if ((k = t.getAttribute("data-va-cell"))) { var p = k.split("."); st.years[p[0]] = st.years[p[0]] || {}; st.years[p[0]][p[1]] = t.value; if (st.unc[k]) { st.unc[k] = false; t.parentNode.classList.remove("unc"); } return; }
     if ((k = t.getAttribute("data-va-proj"))) { var q = k.split("."); st.proj[q[0]] = st.proj[q[0]] || {}; st.proj[q[0]][q[1]] = t.value; return; }
-    if ((k = t.getAttribute("data-va-mult")) != null) { var n = num(t.value); if (ok(n) && n > 0) { st.mult[+k] = n; } return; }
+    if ((k = t.getAttribute("data-va-mult")) != null) { var n = num(t.value); if (ok(n) && n > 0) { if (!st.mult) st.mult = calc().autoM.slice(); st.mult[+k] = n; } return; }
     if (t.hasAttribute("data-va-rate")) { var r = num(t.value); if (ok(r) && r > 5 && r < 80) st.rate = r; }
+    if (t.hasAttribute("data-va-margin")) { var mg = num(t.value); if (ok(mg) && mg > 0 && mg < 80) st.margin = mg; }
   }
   function onChange(e) {
     var t = e.target, kind = t.getAttribute("data-va-file");
-    if (t.getAttribute("data-va-mult") != null || t.hasAttribute("data-va-rate")) { render(); return; }
+    if (t.getAttribute("data-va-mult") != null || t.hasAttribute("data-va-rate") || t.hasAttribute("data-va-margin")) { render(); return; }
     if (t.getAttribute("data-va-f") === "unit") return;
     if (!kind || !t.files || !t.files.length) return;
     var list = Array.prototype.slice.call(t.files, 0, 8);
@@ -266,9 +296,32 @@
     Promise.all(list.map(readFile)).then(function (fs) { st.files[kind] = st.files[kind].concat(fs).slice(0, 8); st.busy = ""; render(); })
       .catch(function (er) { st.busy = ""; st.err = er.message; render(); });
   }
+  /* 단위 맞추기: 원화 단위가 서로 다르면 더 큰 단위로 숫자를 바꿈 (예: 천원 + 백만원 → 백만원) */
+  function nu(u) { return String(u || "").replace(/\s/g, ""); }
+  function convRows(rows, from, to) {
+    var k = KRW[from] / KRW[to];
+    Object.keys(rows || {}).forEach(function (y) {
+      var r = rows[y] || {};
+      Object.keys(r).forEach(function (c) { var v = num(r[c]); if (ok(v)) r[c] = String(Math.round(v * k * 100) / 100); });
+    });
+  }
+  function bigger(a, b) { return KRW[a] >= KRW[b] ? a : b; }
+  function harmonize() {
+    var fu = nu(st.unit), pu = nu(st.projUnit);
+    if (!Object.keys(st.proj || {}).length || KRW[fu] == null || KRW[pu] == null || fu === pu) return;
+    var to = bigger(fu, pu);
+    if (to !== fu) { convRows(st.years, fu, to); st.unit = to; st.notes.push("재무제표 숫자(" + fu + ")를 IR 자료 단위(" + to + ")로 바꿔 맞췄어요."); }
+    else { convRows(st.proj, pu, to); st.projUnit = to; st.notes.push("IR 자료 숫자(" + pu + ")를 재무제표 단위(" + to + ")로 바꿔 맞췄어요."); }
+  }
   function mergeFs(j) {
     if (j.company && !st.company) st.company = j.company;
-    if (j.unit) st.unit = String(j.unit).trim();
+    var had = Object.keys(st.years).length, ju = nu(j.unit), cu = nu(st.unit);
+    if (had && ju && KRW[ju] != null && KRW[cu] != null && ju !== cu) {
+      /* 재무제표끼리 단위가 다를 때도 큰 단위로 */
+      var to = bigger(ju, cu);
+      if (to === ju) { convRows(st.years, cu, ju); st.unit = ju; } else convRows(j.years, ju, cu);
+      st.notes.push("재무제표 단위가 서로 달라(" + cu + "·" + ju + ") " + to + "로 맞췄어요.");
+    } else if (j.unit) st.unit = String(j.unit).trim();
     Object.keys(j.years || {}).forEach(function (y) { var yy = String(y).slice(0, 4); st.years[yy] = Object.assign({}, st.years[yy] || {}, j.years[y]); });
     (j.uncertain || []).forEach(function (k) { st.unc[String(k)] = true; });
     if (j.notes) st.notes.push(j.notes);
@@ -280,6 +333,7 @@
   }
   function doRead() {
     if (!String(st.company).trim()) { st.err = "평가 대상 회사 이름을 넣어 주세요."; render(); var i = back.querySelector("#va2-co"); if (i) i.focus(); return; }
+    st.info = "";
     var newOf = function (k) { return st.files[k].filter(function (f) { return !f.done && f.data; }); };
     if (!newOf("fs").length && !Object.keys(st.years).length) { st.err = "재무제표 사진이나 PDF를 먼저 올려 주세요."; render(); return; }
     if (!newOf("fs").length && !newOf("ir").length && !newOf("round").length) { st.err = ""; st.step = 2; render(); return; }
@@ -289,7 +343,9 @@
     if (newOf("ir").length) jobs.push(callRead("ir").then(function (j) { st.proj = j.projections || {}; st.projUnit = j.unit || ""; mergeRound(j.lastRound, j.unit); (j.uncertain || []).forEach(function () {}); if (j.notes) st.notes.push(j.notes); }));
     if (newOf("round").length) jobs.push(callRead("round").then(function (j) { mergeRound(j.lastRound); if (j.notes) st.notes.push(j.notes); }));
     Promise.all(jobs).then(function () {
-      ["fs", "ir", "round"].forEach(function (k) { st.files[k].forEach(function (f) { if (f.data) { f.data = null; f.done = true; } }); });
+      /* 읽은 파일은 '읽기 완료'로 표시. 사진 데이터는 이 화면이 열려 있는 동안만 기기에 두었다가(일부를 빼면 남은 것으로 다시 읽기 위해) 창을 닫으면 지움 */
+      ["fs", "ir", "round"].forEach(function (k) { st.files[k].forEach(function (f) { if (f.data) f.done = true; }); });
+      harmonize();
       st.busy = ""; st.mult = null; st.step = 2; render();
     }).catch(function (er) { st.busy = ""; st.err = er.message + (/401|비밀번호/.test(er.message) ? " · 다시 로그인해 주세요" : ""); render(); });
   }
@@ -312,7 +368,23 @@
   function onClick(e) {
     var t;
     if (e.target === back || e.target.closest("[data-va-close]")) { close(); return; }
-    if ((t = e.target.closest("[data-va-rm]"))) { var p = t.getAttribute("data-va-rm").split(":"); st.files[p[0]].splice(+p[1], 1); render(); return; }
+    if ((t = e.target.closest("[data-va-rm]"))) {
+      var p = t.getAttribute("data-va-rm").split(":"), K = p[0], gone = st.files[K][+p[1]];
+      if (!gone) return;
+      if (gone.done && !confirm("'" + gone.name + "'에서 읽은 숫자도 함께 지웁니다. 남은 파일이 있으면 다시 읽어요. 계속할까요?")) return;
+      st.files[K].splice(+p[1], 1);
+      if (gone.done) {
+        /* 이 종류에서 읽은 숫자를 비우고, 남은 파일은 다시 읽도록 '새 파일'로 되돌림 */
+        if (K === "fs") { st.years = {}; st.unc = {}; st.mult = null; } else if (K === "ir") { st.proj = {}; st.projUnit = ""; }
+        st.notes = [];
+        var left = st.files[K].filter(function (f) { return f.data; }), lost = st.files[K].filter(function (f) { return !f.data; });
+        left.forEach(function (f) { f.done = false; });
+        st.files[K] = left;
+        st.step = 1;
+        st.info = left.length ? "남은 파일로 숫자를 다시 읽어요. '숫자 확인하러 가기'를 눌러 주세요." : (lost.length ? "앱이 다시 열려 남은 파일을 다시 읽을 수 없어요. 필요한 파일을 다시 올려 주세요." : "읽은 숫자를 지웠어요. 파일을 다시 올려 주세요.");
+      }
+      render(); return;
+    }
     if ((t = e.target.closest("[data-va-go]"))) {
       var g = t.getAttribute("data-va-go");
       if (g === "read") { doRead(); return; }
@@ -329,6 +401,7 @@
     }
   }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-va-ai]")) { e.preventDefault(); openUI(); } });
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-va-mauto]") && st) { st.mult = null; render(); } });
   new MutationObserver(function () { if (back && !document.body.contains(back)) { back = null; persist(); } }).observe(document.body, { childList: true });
   /* 다시 열렸을 때: 하던 평가가 있으면 관리자 로그인 확인 후 이어서 열기 */
   (function () {

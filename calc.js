@@ -95,9 +95,9 @@
       title: "ARR·매출 배수",
       uses3y: true,
       fields: [
-        ["mult", "적용 배수 (EV/ARR 또는 EV/매출)", "배 · 유사 상장사·거래 사례 기준으로 입력", "6"],
+        ["mult", "적용 배수 (EV/ARR 또는 EV/매출)", "배 · 유사 상장사·거래 사례 기준으로 입력", "12.5"],
         ["disc", "비상장·규모 할인", "%", "20"],
-        ["spread", "범위 (배수 ±)", "%", "25"]
+        ["spread", "범위 (배수 ±)", "%", "20"]
       ],
       calc: function (a, f) {
         if (!ok(f.metric)) return warn("최근 연도 ARR 또는 매출을 입력하세요.");

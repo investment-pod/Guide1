@@ -587,7 +587,7 @@
     var pfNames = list("pf").map(function (p) { return pkey(p.name).replace(/(inc|llc|ltd|pte|corp|주식회사|주)$/g, ""); }).filter(function (n) { return n.length > 2; });
     function isPf(name) { var k = pkey(name); return pfNames.some(function (n) { return k.indexOf(n) >= 0 || n.indexOf(k) >= 0 && k.length > 2; }); }
     var edu = (r.education || []).filter(function (e) { return e && e.school; });
-    var facts = [["현재 직함", [r.currentTitle, r.currentOrg].filter(Boolean).join(" · ")], ["관련 사이트", r.website ? link(r.website, r.website.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "")) : ""]].filter(function (x) { return x[1]; });
+    var facts = [["현재 직함", [r.currentTitle, r.currentOrg].filter(Boolean).join(" · ")], ["국가", r.country], ["관련 사이트", r.website ? link(r.website, r.website.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "")) : ""]].filter(function (x) { return x[1]; });
     var career = (r.career || []).filter(function (x) { return x && (x.org || x.title); });
     var cos = (r.companies || []).filter(function (x) { return x && x.name; });
     return head +
@@ -608,7 +608,7 @@
     var st = COST[c.status] || COST.queued, r = c.result || {}, isApi = apiMode;
     if (c.loading) return '<div class="so-note">불러오는 중…</div>';
     var acts = c.status === "working" ? "" : '<div class="so-acts"><button class="so-mini" data-co-rerun="' + esc(c._id) + '">정보 업데이트</button>' + (apiMode ? '<button class="so-mini" data-nw-as="' + (isPerson(c) ? "org" : "person") + '" data-id="' + esc(c._id) + '">' + (isPerson(c) ? "기관으로 다시 조회" : "인물로 다시 조회") + "</button>" : "") + '<button class="so-mini" data-co-del="' + esc(c._id) + '">목록에서 삭제</button></div>';
-    var head = '<div class="so-ph"><div><h4>' + (isPerson(c) ? '<span class="so-sc nw-pt">인물</span>' : '<span class="so-sc nw-pt nw-ot">기관</span>') + esc(c.name) + (!isPerson(c) && r.type ? ' <span class="so-sc">' + esc(r.type) + "</span>" : "") + (r.country && !isPerson(c) ? ' <span class="so-sc">' + esc(r.country) + "</span>" : "") + "</h4>" + (r.oneLiner ? '<span class="m">' + esc(r.oneLiner) + "</span>" : "") + '</div><span class="so-sc ' + st[1] + '">' + st[0] + "</span></div>";
+    var head = '<div class="so-ph"><div><h4>' + (isPerson(c) ? '<span class="so-sc nw-pt">인물</span>' : '<span class="so-sc nw-pt nw-ot">기관</span>') + esc(c.name) + (!isPerson(c) && r.type ? ' <span class="so-sc">' + esc(r.type) + "</span>" : "") + "</h4>" + (r.oneLiner ? '<span class="m">' + esc(r.oneLiner) + "</span>" : "") + '</div><span class="so-sc ' + st[1] + '">' + st[0] + "</span></div>";
     if (c.status !== "done") {
       var msg = c.status === "error" ? "조사하지 못했습니다" + (c.error ? ": " + esc(c.error) : "") + ". 정보 업데이트 버튼을 누르면 대부분 해결됩니다. 이름이 같은 다른 대상이 섞이면 구분용 메모(국가·소속·홈페이지)를 보강하세요." :
         c.status === "working" ? (isApi ? '<span class="so-spin"></span>Claude가 웹에서 조사하고 있습니다. 보통 30초~1분 걸립니다.' : "Claude가 조사하고 있습니다.") :
@@ -616,7 +616,7 @@
       return head + '<div class="so-note">' + msg + (c.hint ? "<br>메모: " + esc(c.hint) : "") + "</div>" + (c._preview ? "" : nwContactHtml(c) + nwNotes(c) + acts);
     }
     if (isPerson(c)) return personDetail(c, head, acts);
-    var facts = [["본사", r.hq], ["투자 분야", r.focus], ["투자 지역", r.regions], ["홈페이지", r.website ? link(r.website, r.website.replace(/^https:\/\//, "")) : ""]].filter(function (x) { return x[1]; });
+    var facts = [["국가", r.country], ["본사", r.hq], ["투자 분야", r.focus], ["투자 지역", r.regions], ["홈페이지", r.website ? link(r.website, r.website.replace(/^https:\/\//, "")) : ""]].filter(function (x) { return x[1]; });
     var pfNames = list("pf").map(function (p) { return pkey(p.name).replace(/(inc|llc|ltd|pte|corp|주식회사|주)$/g, ""); }).filter(function (n) { return n.length > 2; });
     function isPf(name) { var k = pkey(name); return pfNames.some(function (n) { return k.indexOf(n) >= 0 || n.indexOf(k) >= 0 && k.length > 2; }); }
     var people = (r.people || []).filter(function (p) { return p && p.name; });
@@ -880,7 +880,7 @@
       if (apiPending[x.id]) return;
       var rec = apiRecs[x.id];
       out.push(rec ? { _id: x.id, kind: rec.kind || x.kind || "co", sub: rec.sub || x.sub, name: rec.name, hint: rec.hint, requestedAt: rec.requestedAt, status: rec.status || "done", result: rec.result || {}, error: rec.error } :
-        { _id: x.id, kind: x.kind || "co", sub: x.sub, name: x.name, hint: x.hint, requestedAt: x.requestedAt, status: "done", result: { oneLiner: x.oneLiner }, loading: true });
+        { _id: x.id, kind: x.kind || "co", sub: x.sub, name: x.name, hint: x.hint, requestedAt: x.requestedAt, status: "done", result: { oneLiner: x.oneLiner, country: x.country }, loading: true });
     });
     return out;
   }
