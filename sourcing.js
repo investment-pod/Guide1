@@ -79,7 +79,7 @@
       (isAdmin ? '<button class="nws-rf" data-nws-run aria-label="지금 뉴스 새로 수집" title="지금 뉴스 새로 수집"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>' : "") +
 "</div>" +
       (pushAskShow() ? '<div class="nws-ask"><span>중요 소식이 생기면 이 휴대폰으로 알림을 받으시겠어요?</span><button class="so-mini pri" data-push-on="both">알림 켜기</button><button class="so-mini" data-push-later>나중에</button></div>' : "") +
-      (!newsRun0 && !news.length ? '<p class="nws-empty">아직 뉴스를 한 번도 수집하지 않았습니다. ' + (isAdmin ? "오른쪽 위 새로고침(↻) 버튼을 4~5번 눌러 주세요 (한 번에 4개 회사씩 확인합니다)." : "관리자가 수집을 시작하면 보입니다.") + "</p>" : "") +
+      (!newsRun0 && !news.length ? '<p class="nws-empty">아직 뉴스를 한 번도 수집하지 않았습니다. ' + (isAdmin ? "오른쪽 위 새로고침(↻) 버튼을 2번 눌러 주세요 (한 번에 9개 회사씩 확인합니다)." : "관리자가 수집을 시작하면 보입니다.") + "</p>" : "") +
       (shown.length ? shown.map(function (n) {
         return '<button class="nws-r' + (nSeen[n.id] ? "" : " unseen") + '" data-nws-open="' + esc(n.co) + '" data-nws-id="' + esc(n.id) + '"><span class="nwb s' + n.score + '">' + nwLabel(n.score) + "</span><b>" + esc((rows[n.co] || {}).name || n.coName) + '</b><span class="nws-t">' + esc(n.title) + '</span><span class="nws-d">' + esc(nwWhen(n.at)) + "</span></button>";
       }).join("") : (newsRun0 || news.length ? '<p class="nws-empty">최근 7일간 중요·참고 소식이 없습니다.</p>' : "")) +
@@ -349,10 +349,12 @@
       return true;
     };
     filter.country = ""; filter.q = "";
+    var barAt = h.length;
     h += '<div class="so-bar"><span class="sp"></span>' +
       (tab === "map" ? '<button class="so-btn ghost" data-xl-save title="보유 기업의 기본 정보·투자 내역·히스토리와 후보 기업을 엑셀로 저장">다운로드</button>' + (apiMode ? '<label class="so-btn ghost xl-load" style="cursor:pointer" title="claude.ai에서 내려받은 엑셀(기본정보·컨택포인트·히스토리)을 이 사이트에 합칩니다">엑셀 불러오기<input type="file" accept=".xlsx" data-xl-load hidden></label>' : "") + '' + (nmEdit ? '<button class="so-btn ghost" data-nm-reset title="분야 명칭을 처음 이름으로 되돌립니다">명칭 기본값으로</button>' : "") + '<button class="so-btn solid" data-so-new="pf">+ 보유 기업</button>' : "") + '<button class="so-btn" data-so-new="deal">+ 후보 기업</button></div>';
     if (tab === "map") {
-      h += newsCardHtml();
+      /* 주요 소식을 먼저, 그 아래에 + 보유 기업 · + 후보 기업 버튼 */
+      h = h.slice(0, barAt) + newsCardHtml() + h.slice(barAt);
       h += '<div class="so-map">';
       AREAS.forEach(function (a) {
         var cnt = 0;
