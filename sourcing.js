@@ -133,7 +133,7 @@
     var opt = function (v, t) { return '<button type="button" role="radio" aria-checked="' + (cur === v) + '" data-push-mode="' + v + '">' + t + "</button>"; };
     back.innerHTML = '<div class="so-form" role="dialog" aria-modal="true" aria-label="소식 알림 설정"><div class="pfv-h"><h3>소식 알림 설정</h3><span class="sp"></span><button class="so-x2" data-push-close aria-label="닫기">×</button></div>' +
       '<p class="pu-st">' + st + '</p><div class="pu-seg" role="radiogroup" aria-label="알림 방식">' + opt("both", "즉시+요약") + opt("digest", "아침 요약만") + opt("off", "끄기") + "</div>" +
-      '<ul class="pu-rules"><li>중요(5점)·참고(4점): 아침 8시~밤 10시에는 바로 알림</li><li>밤 10시~아침 8시에 나온 소식은 아침 8:00에 한 번 모아서 알림</li><li>같은 회사라도 새로운 소식이면 각각 알림 (같은 사건을 다룬 여러 기사는 한 번만), 하루 최대 10번</li><li>관리자로 로그인한 기기만 받습니다 (로그아웃하면 꺼짐)</li></ul>' +
+      '<ul class="pu-rules"><li>중요(5점)·참고(4점): 아침 8시~밤 10시에는 바로 알림</li><li>밤 10시~아침 8시에 나온 소식은 아침 8:00에 한 번 모아서 알림</li><li>같은 회사라도 새로운 소식이면 각각 알림 (같은 사건을 다룬 여러 기사는 한 번만), 하루 최대 10번</li><li>늦게 찾은 기사는 중요(5점)만 이틀 안이면 \"(어제 기사)\"로 알림</li><li>관리자로 로그인한 기기만 받습니다 (로그아웃하면 꺼짐)</li></ul>' +
       '<div class="pu-diag" data-push-diag><b>알림 상태 점검</b><p class="m">확인 중…</p></div>' +
       '<div class="acts"><span></span><span>' + (pushOn() ? '<button class="so-btn ghost" data-push-test>테스트 알림 보내기</button>' : "") + '<button class="so-btn" data-push-close>닫기</button></span></div></div>';
     document.body.appendChild(back);
@@ -277,6 +277,7 @@
     ".so-sc.nw-pt.nw-ot{background:#e8f3ec;color:#1f7a4d;border-color:#cbe5d5}.so-sc.nw-pt{margin-right:6px;background:#eaf2fe;color:#175cd3;border-color:#c9dcfb}.nw-career{list-style:none;margin:0;padding:0}.nw-career li{display:flex;gap:14px;padding:8px 0;border-top:1px solid var(--line)}.nw-career li:first-child{border-top:0}.nw-per{flex:none;width:120px;font-size:var(--fs-sm);color:var(--muted);padding-top:2px}" +
     ".so-kpi{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.so-kpi div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:var(--fs-sm);color:var(--muted)}.so-kpi b{display:block;font-size:var(--fs-lg);color:var(--ink)}",
     ".so-spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin-right:8px;vertical-align:-1px;animation:sospin .8s linear infinite}@keyframes sospin{to{transform:rotate(360deg)}}",
+    ".tr-card{background:var(--sheet,#fff);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 14px}.tr-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.tr-hd b{font-size:var(--fs-md,16px)}.tr-hd small{font-size:var(--fs-xs);color:var(--muted)}.tr-empty{margin:8px 0 0;font-size:var(--fs-sm);color:var(--muted)}.tr-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}.tr-chips button{font-size:12.5px;padding:5px 12px;min-height:0;border-radius:999px;border:0;background:#f4f4f5;color:#52525b;cursor:pointer}.tr-chips button.on{background:var(--ink);color:#fff}.tr-it{padding:12px 0;border-top:1px solid #f0f0f2}.tr-chips+.tr-it{border-top:0}.tr-mt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:5px}.tr-rg{padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:600}.tr-ct{padding:2px 8px;border-radius:999px;background:#f4f4f5;color:#52525b}.tr-tt{font-size:15px;font-weight:600;line-height:1.4;margin:0 0 4px}.tr-sm{font-size:13.5px;line-height:1.55;color:#3f3f46;margin:0}.tr-pt{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7ed;font-size:12.5px;line-height:1.5;color:#7c2d12}.tr-pt b{color:#c2410c;margin-right:6px}.tr-ft{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}.tr-ft a{color:#1d4ed8}.tr-bt{font-size:12.5px;padding:6px 12px;min-height:0;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.tr-more{display:block;width:100%;margin-top:2px;padding:10px 0 0;border:0;border-top:1px solid #f0f0f2;background:none;color:#1d4ed8;font-size:13px;cursor:pointer}" +
     ".co-ask.co-one{display:flex;flex-wrap:nowrap}.co-ask.co-one input{flex:1 1 auto;min-width:0}.co-parse{margin:0 0 6px;font-size:var(--fs-sm);color:var(--muted)}.co-parse b{color:var(--ink);font-weight:600}" +
     ".co-ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;margin:0 0 6px}.co-ask input{font:inherit;font-size:var(--fs-md);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--sheet);color:var(--ink)}",
     ".co-deals{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}.co-deals th{text-align:left;font-size:var(--fs-xs);color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:4px 8px 4px 0}.co-deals td{border-bottom:1px dashed var(--line);padding:6px 8px 6px 0;vertical-align:top}.co-deals td:first-child{white-space:nowrap;color:var(--muted)}",
@@ -292,7 +293,7 @@
     "@media (max-width:700px){.co-ask{grid-template-columns:minmax(0,1fr)}.co-syn div{grid-template-columns:auto minmax(0,1fr)}.co-syn div span:last-child{grid-column:1/-1}}",
     ".so-more{font:inherit;font-size:var(--fs-sm);border:1px dashed var(--line);background:none;color:var(--muted);border-radius:8px;padding:7px;cursor:pointer}",
     ".so-two{display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px;align-items:start}.so-list{display:grid;gap:4px;height:calc(100vh - 170px);min-height:560px;max-height:1100px;overflow:auto;position:sticky;top:150px;align-content:start;padding-right:2px}.so-lw{position:relative}.so-lw .so-li{width:100%;padding-right:26px}.so-x{position:absolute;top:3px;right:3px;width:20px;height:20px;border:0;border-radius:5px;background:none;color:var(--muted);font-size:var(--fs-base);line-height:1;cursor:pointer;opacity:.55}.so-lw:hover .so-x,.so-x:focus-visible{opacity:1}.so-x:hover{background:#fde2e2;color:#b3261e}.so-x.armed{width:auto;padding:0 7px;font-size:var(--fs-xs);font-weight:600;opacity:1;background:#b3261e;color:#fff}button.armed:not(.so-x){background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}",
-    ".nw-table{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sheet)}.nw-th,.nw-li{display:grid;grid-template-columns:minmax(150px,1.1fr) 90px minmax(0,3fr) 56px 18px;gap:10px;align-items:center;padding:9px 12px}.nw-th{font-size:var(--fs-xs);color:var(--muted);background:var(--accent-soft);font-weight:600}.nw-row{border-top:1px solid var(--line)}.nw-li{font:inherit;font-size:var(--fs-sm);width:100%;text-align:left;border:0;background:none;color:var(--ink);cursor:pointer}.nw-li:hover{background:var(--accent-soft)}.nw-row.on>.nw-li{background:var(--accent-soft)}.nw-li b{font-weight:600}.nw-li .m{font-size:var(--fs-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nw-n{font-size:var(--fs-xs);color:var(--muted)}.nw-car{color:var(--muted)}.nw-detail{margin:0;border:0;border-top:1px dashed var(--line);border-radius:0}@media(max-width:700px){.nw-th{display:none}.nw-li{grid-template-columns:minmax(0,1fr) auto 18px}.nw-li .m{grid-column:1/-1;grid-row:2;white-space:normal}.nw-n{display:none}}",
+    ".nw-table{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sheet)}.nw-th,.nw-li{display:grid;grid-template-columns:minmax(150px,1.1fr) 90px minmax(0,3fr) 56px 18px;gap:10px;align-items:center;padding:9px 12px}.nw-th{font-size:var(--fs-xs);color:var(--muted);background:var(--accent-soft);font-weight:600}.nw-row{border-top:1px solid var(--line)}.nw-li{font:inherit;font-size:var(--fs-sm);width:100%;text-align:left;border:0;background:none;color:var(--ink);cursor:pointer}.nw-li:hover{background:var(--accent-soft)}.nw-row.on>.nw-li{background:var(--accent-soft)}.nw-li b{font-weight:600}.nw-li .m{font-size:var(--fs-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nw-n{font-size:var(--fs-xs);color:var(--muted)}.nw-car{color:var(--muted)}.nw-detail{margin:0;border:0;border-top:1px dashed var(--line);border-radius:0}.nw-cty{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:700px){.nw-th{display:none}.nw-cty{max-width:96px;text-align:right}.nw-li{grid-template-columns:minmax(0,1fr) auto 18px}.nw-li .m{grid-column:1/-1;grid-row:2;white-space:normal}.nw-n{display:none}}",
     ".so-li{font:inherit;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:8px 10px;cursor:pointer;font-size:var(--fs-sm)}.so-li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.so-li .m{grid-column:1;font-size:var(--fs-xs)}.so-li .so-sc{grid-row:1/3;grid-column:2;align-self:center}.so-li.on{border-color:var(--accent);background:var(--accent-soft)}",
     ".m{color:var(--muted)}.so-panel{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.so-panel h4{margin:0 0 4px;font-size:var(--fs-lg)}.so-ph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}",
     ".so-total{text-align:right;min-width:110px}.so-total b{font-size:28px}.so-total span{color:var(--muted);font-size:var(--fs-sm);margin-left:2px}.so-total em{display:block;font-style:normal;font-size:var(--fs-sm);font-weight:700;color:var(--muted)}.so-total.go b,.so-total.go em{color:#15803d}.so-total.mid b,.so-total.mid em{color:#b45309}.so-total.no b,.so-total.no em{color:#b3261e}",
@@ -448,6 +449,31 @@
     nw: { ph: "기관명 또는 인물 이름 (예: a16z crypto, Liberty City Ventures)", hint: "구분용 메모 (선택): 국가, 소속·직함, 홈페이지", noun: "기관",
       intro: "기관 개요, 핵심 파트너, 주요 딜, 당사 포트폴리오와 겹치는 투자, 당사와의 협력 포인트" },
   };
+  /* 예전에 반말로 저장된 조회 결과도 존댓말로 보여 줌 */
+  function politeKo(s) {
+    if (typeof s !== "string" || /^https?:\/\//.test(s) || !/[가-힣]다/.test(s)) return s;
+    var E = "(?=[.!?。]|\\s*$|\\s*[)\\]」])";
+    return s
+      .replace(new RegExp("(었|았|였|했|됐|졌|웠|겼|켰|쳤|렸|섰|냈|났|봤|왔|갔|줬|혔|썼|랐|됬)다" + E, "g"), "$1습니다")
+      .replace(new RegExp("(있|없|같|맡|받|많|높|낮|좋|넓|좁|깊|얻|찾|겪|읽|밝|늘|갖|남|놓|넣)는다" + E, "g"), "$1습니다")
+      .replace(new RegExp("(있|없|같|많|높|낮|좋|넓|좁|깊|밝|갖|남)다" + E, "g"), "$1습니다")
+      .replace(new RegExp("한다" + E, "g"), "합니다")
+      .replace(new RegExp("된다" + E, "g"), "됩니다")
+      .replace(new RegExp("보인다" + E, "g"), "보입니다")
+      .replace(new RegExp("진다" + E, "g"), "집니다")
+      .replace(new RegExp("인다" + E, "g"), "입니다")
+      .replace(new RegExp("([가-힣])이다" + E, "g"), "$1입니다")
+      ;
+  }
+  function politeDeep(o) {
+    if (typeof o === "string") return politeKo(o);
+    if (Array.isArray(o)) return o.map(politeDeep);
+    if (o && typeof o === "object") { var r = {}; Object.keys(o).forEach(function (k) { r[k] = (k === "url" || k === "website" || k === "name") ? o[k] : politeDeep(o[k]); }); return r; }
+    return o;
+  }
+  function politeRec(rec) { if (rec && rec.result) rec.result = politeDeep(rec.result); return rec; }
+  /* 국가 칸은 짧게: '미국(캘리포니아 …)' → '미국' */
+  function shortCty(c) { var t = String(c || "").split(/[(（,，·/;]/)[0].trim(); return t.length > 12 ? t.slice(0, 12) + "…" : t; }
   function isPerson(c) {
     if (!c) return false; var r = c.result || {};
     if (r.entity === "org") return false;
@@ -482,7 +508,7 @@
     var p = nwPrev; if (!p || !p.rec) return;
     var pv = box.querySelector(".nw-pv"), ct = pv ? readContact(pv) : {};
     apiFetch("/lookup", { method: "POST", body: { name: p.name, hint: p.hint, kind: "nw" } }).then(function (rec) {
-      apiRecs[rec.id] = rec;
+      apiRecs[rec.id] = politeRec(rec);
       apiIdx = [{ id: rec.id, kind: "nw", sub: rec.sub || "", name: rec.name, hint: rec.hint, requestedAt: rec.requestedAt, oneLiner: (rec.result || {}).oneLiner || "" }].concat(apiIdx.filter(function (x) { return x.id !== rec.id; }));
       if (ct.name || ct.email || ct.phone) saveContact(rec.id, ct);
       nwPrev = null; coSel = rec.id; render(); flash(rec.name + "을(를) 네트워크에 등록했습니다");
@@ -511,7 +537,7 @@
       var r = c.result || {}, st = COST[c.status] || COST.queued, on = c._id === coSel, nN = (c.notes || []).length;
       if (on && isApi && c.loading) apiGet(c._id);
       return '<div class="nw-row' + (on ? " on" : "") + '"><button class="nw-li" data-nw-open="' + esc(c._id) + '" aria-expanded="' + on + '">' +
-        '<b>' + (isPerson(c) ? '<span class="so-sc nw-pt">인물</span>' : '<span class="so-sc nw-pt nw-ot">기관</span>') + esc(c.name) + "</b><span>" + esc(r.country || "—") + '</span><span class="m">' + esc(r.oneLiner || c.hint || "") +
+        '<b>' + (isPerson(c) ? '<span class="so-sc nw-pt">인물</span>' : '<span class="so-sc nw-pt nw-ot">기관</span>') + esc(c.name) + "</b><span class=\"nw-cty\">" + esc(shortCty(r.country) || "—") + '</span><span class="m">' + esc(r.oneLiner || c.hint || "") +
         (c.status !== "done" ? ' <span class="so-sc ' + st[1] + '">' + st[0] + "</span>" : "") + "</span>" +
         '<span class="nw-n">' + (nN ? "기록 " + nN : "") + '</span><span class="nw-car">' + (on ? "▴" : "▾") + "</span></button>" +
         (on ? '<div class="so-panel nw-detail">' + nwDetail(c) + "</div>" : "") + "</div>";
@@ -519,12 +545,42 @@
     return h + '<div class="nw-table"><div class="nw-th"><span>' + (isP ? "인물" : "기관명") + '</span><span>국가</span><span>설명</span><span></span><span></span></div>' + rowsH + "</div>" +
       '<p class="so-small">' + (isP ? nPer + "명" : nOrg + "개 기관") + (viewer() ? " · 이름을 누르면 상세가 열립니다." : " · 이름을 누르면 상세와 팀 기록이 열립니다.") + ((isP ? nOrg : nPer) ? " (" + (isP ? "기관 " + nOrg + "곳" : "인물 " + nPer + "명") + "은 '" + (isP ? "기관" : "인물") + "' 탭에서 볼 수 있습니다.)" : "") + "</p>";
   }
+  /* ───── 오늘의 투자 동향 (기업발굴 맨 위) ───── */
+  var TR = { data: null, at: 0, loading: false, rg: "", more: false };
+  var RGN = { KR: "한국", US: "미국", SG: "싱가포르", JP: "일본", AE: "UAE" }, LANGN = { ko: "국문", en: "영문", ja: "일문" };
+  function trendsLoad(force) {
+    if (TR.loading || (!force && TR.data && Date.now() - TR.at < 10 * 60e3)) return;
+    TR.loading = true;
+    apiFetch("/trends").then(function (j) { TR.data = j; TR.at = Date.now(); TR.loading = false; render(); if (j.building) setTimeout(function () { trendsLoad(true); }, 40000); })
+      .catch(function () { TR.loading = false; TR.at = Date.now(); if (!TR.data) TR.data = { items: [], failed: true }; render(); });
+  }
+  function trendsHtml() {
+    trendsLoad();
+    var d = TR.data, items = (d && d.items) || [];
+    var when = d && d.at ? (function () { var t = new Date(Date.parse(d.at) + 9 * 3600e3); return (t.getUTCMonth() + 1) + "월 " + t.getUTCDate() + "일 " + String(t.getUTCHours()).padStart(2, "0") + ":" + String(t.getUTCMinutes()).padStart(2, "0") + " 업데이트"; })() : "매일 아침 8:00 업데이트";
+    var h = '<section class="tr-card" aria-label="오늘의 투자 동향"><div class="tr-hd"><b>오늘의 투자 동향</b><small>' + esc(when) + "</small></div>";
+    if (!d) return h + '<p class="tr-empty">불러오는 중…</p></section>';
+    if (!items.length) return h + '<p class="tr-empty">' + (d.building ? "오늘의 동향을 정리하고 있어요. 1분쯤 뒤 다시 확인해 주세요." : d.failed ? "동향을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요." : "아침 8시에 오늘의 동향이 올라와요.") + "</p></section>";
+    var cnt = {}; items.forEach(function (x) { cnt[x.rg] = (cnt[x.rg] || 0) + 1; });
+    h += '<div class="tr-chips" role="tablist"><button type="button" data-tr-rg="" class="' + (TR.rg ? "" : "on") + '">전체 ' + items.length + "</button>" +
+      ["KR", "US", "SG", "JP", "AE"].filter(function (r) { return cnt[r]; }).map(function (r) { return '<button type="button" data-tr-rg="' + r + '" class="' + (TR.rg === r ? "on" : "") + '">' + RGN[r] + " " + cnt[r] + "</button>"; }).join("") + "</div>";
+    var list = items.filter(function (x) { return !TR.rg || x.rg === TR.rg; }), show = TR.more ? list : list.slice(0, 2);
+    h += show.map(function (x) {
+      return '<article class="tr-it"><div class="tr-mt"><span class="tr-rg">' + esc(RGN[x.rg] || x.rg) + "</span>" + (x.cat ? '<span class="tr-ct">' + esc(x.cat) + "</span>" : "") + (x.tag ? "<span>" + esc(x.tag) + "</span>" : "") + "</div>" +
+        '<p class="tr-tt">' + esc(x.title) + "</p>" + (x.summary ? '<p class="tr-sm">' + esc(x.summary) + "</p>" : "") +
+        (x.point ? '<div class="tr-pt"><b>딜 소싱 포인트</b>' + esc(x.point) + "</div>" : "") +
+        '<div class="tr-ft"><span>원문: ' + esc(LANGN[x.lang] || "") + " · " + esc(x.source || "") + " · " + esc(ago(x.at)) + ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">원문 보기</a></span>' +
+        (x.company ? '<button type="button" class="tr-bt" data-tr-co="' + esc(x.company) + '" data-tr-hint="' + esc((RGN[x.rg] || "") + " " + (x.tag || "")) + '">이 회사 조회</button>' : "") + "</div></article>";
+    }).join("");
+    if (list.length > 2) h += '<button type="button" class="tr-more" data-tr-more>' + (TR.more ? "접기 ▴" : "더보기 (" + (list.length - 2) + "건) ▾") + "</button>";
+    return h + "</section>";
+  }
   function renderCo() {
     if (LK === "nw") return renderNw();
     var isApi = apiMode;
     var T = LKT[LK];
     var cos = (isApi ? apiList().filter(function (c) { return (c.kind || "co") === LK; }) : list(LK)).sort(function (a, b) { return String(b.requestedAt || "").localeCompare(String(a.requestedAt || "")); });
-    var h = '<div class="co-ask nw-ask co-one"><input data-co-name enterkeyhint="search" placeholder="' + (LK === "co" ? (window.matchMedia && matchMedia("(max-width:700px)").matches ? "예: 미국에 있는 Securitize" : "예: 미국에 있는 Securitize, 블록체인 업체 람다256") : T.ph) + '">' + (LK === "co" ? "" : '<input data-co-hint placeholder="' + T.hint + '">') + '<button class="so-btn" data-co-req>조회</button></div>' + (LK === "co" ? '<p class="co-parse" data-co-parse hidden></p>' : "") +
+    var h = (LK === "co" && isApi ? trendsHtml() : "") + '<div class="co-ask nw-ask co-one"><input data-co-name enterkeyhint="search" placeholder="' + (LK === "co" ? (window.matchMedia && matchMedia("(max-width:700px)").matches ? "예: 미국에 있는 Securitize" : "예: 미국에 있는 Securitize, 블록체인 업체 람다256") : T.ph) + '">' + (LK === "co" ? "" : '<input data-co-hint placeholder="' + T.hint + '">') + '<button class="so-btn" data-co-req>조회</button></div>' + (LK === "co" ? '<p class="co-parse" data-co-parse hidden></p>' : "") +
       (isApi ? '<p class="so-small">‘조회’를 누르면 ' + T.intro + '를 보여줍니다(보통 30초~1분).' + (apiErr ? ' <b style="color:#b3261e">' + esc(apiErr) + "</b>" : "") + "</p>" :
       '<p class="so-small">' + T.intro + '가 표시됩니다.</p>');
     var SMP = window.GUIDE && GUIDE.nwSample;
@@ -934,7 +990,7 @@
   var apiGetting = {};
   function apiGet(id) {
     if (apiGetting[id]) return; apiGetting[id] = 1;
-    apiFetch("/lookup?id=" + encodeURIComponent(id)).then(function (rec) { apiRecs[id] = rec; delete apiGetting[id]; render(); }).catch(function () { delete apiGetting[id]; });
+    apiFetch("/lookup?id=" + encodeURIComponent(id)).then(function (rec) { apiRecs[id] = politeRec(rec); delete apiGetting[id]; render(); }).catch(function () { delete apiGetting[id]; });
   }
   /* 한 줄 검색: "미국에 있는 Securitize", "블록체인 업체 람다256" → 회사명 + 구분용 메모 */
   var CTRY = /^(미국|한국|국내|싱가포르|일본|중국|홍콩|대만|태국|베트남|인도네시아|인도|영국|독일|프랑스|스위스|캐나다|호주|이스라엘|두바이|아부다비|UAE|아랍에미리트|유럽|해외|글로벌)(에|의|에서|에\s*있는)?$/i;
@@ -984,7 +1040,7 @@
     });
     req.then(function (rec) { lkBusy(-1); return rec; }, function (e) { lkBusy(-1); throw e; }).then(function (rec) {
       delete apiPending[tmp];
-      apiRecs[rec.id] = rec;
+      apiRecs[rec.id] = politeRec(rec);
       apiIdx = [{ id: rec.id, kind: rec.kind || kind, sub: rec.sub || sub || "", name: rec.name, hint: rec.hint, requestedAt: rec.requestedAt, oneLiner: (rec.result || {}).oneLiner || "" }].concat(apiIdx.filter(function (x) { return x.id !== rec.id; }));
       if (coSel === tmp) coSel = rec.id;
       render(); if (rec.cached) flash("팀원이 이미 조회한 결과를 불러왔습니다");
@@ -1015,6 +1071,12 @@
       if (!lkN && lkLock) { lkLock.release(); lkLock = null; }
     } catch (e) {}
   }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-tr-rg], [data-tr-more], [data-tr-co]"); if (!t) return;
+    if (t.hasAttribute("data-tr-rg")) { TR.rg = t.getAttribute("data-tr-rg"); TR.more = false; render(); }
+    else if (t.hasAttribute("data-tr-more")) { TR.more = !TR.more; render(); }
+    else { var nm = t.getAttribute("data-tr-co"), hn = (t.getAttribute("data-tr-hint") || "").trim(); if (apiMode) { apiRun(nm, hn, false, "co"); try { var f = document.querySelector(".co-one"); if (f) f.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (x) {} } }
+  });
   function apiDelete(id) {
     if (apiPending[id]) { delete apiPending[id]; coSel = null; render(); return; }
     apiFetch("/lookup?id=" + encodeURIComponent(id), { method: "DELETE" }).then(function () { apiIdx = apiIdx.filter(function (x) { return x.id !== id; }); delete apiRecs[id]; coSel = null; render(); }).catch(function (e) { flash(e.message); });
