@@ -157,14 +157,18 @@ body.editing .sec-h .dm-i, body.editing .legend .dm-i { display: none !important
 .ctr-grid { display: none; }
 @media (max-width: 700px) {
   .ctr-grid { display: grid; gap: 10px; margin-top: 22px; }
-  .ctr-h { font-size: 17px; margin: 0 0 2px; }
   .ctr-card { display: flex; align-items: center; gap: 12px; padding: 14px 14px; border-radius: 18px; background: var(--sheet, #fff); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
   .ctr-card:active { background: #f4f4f5; }
   .ctr-code { flex: none; width: 42px; height: 26px; padding: 0; border-radius: 8px; border: 1px solid #c7d7fe; color: #1f5bb5; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
   .ctr-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .ctr-body b { font-size: 16px; }
   .ctr-body small { font-size: 12px; color: var(--muted); }
-  .ctr-body span { font-size: 13.5px; color: #3f3f46; line-height: 1.45; }
+  .ctr-body .ctr-d { font-size: 13.5px; color: #3f3f46; line-height: 1.45; }
+  .ctr-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .ctr-tags i { font-style: normal; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: #f4f4f5; color: #52525b; }
+  .ctr-h { margin: 10px 0 0 !important; font-size: 15px !important; color: var(--muted); }
+  #matrix .tbl-wrap { display: none; }
+  .ctr-grid { margin-top: 6px !important; }
   .ctr-go { flex: none; font-size: 22px; color: #a1a1aa; }
 }
 .va-cam { display: inline-flex !important; align-items: center; gap: 5px; }
@@ -632,32 +636,32 @@ body.v-src #search-box { display: none; }
 </div>
 
 
-<script src="data-a.js?v=202612300845"></script>
-<script src="data-b.js?v=202612300845"></script>
-<script src="data-c.js?v=202612300845"></script>
-<script src="data-d.js?v=202612300845"></script>
-<script src="data-e.js?v=202612300845"></script>
-<script src="data-f.js?v=202612300845"></script>
-<script src="data-g.js?v=202612300845"></script>
-<script src="data-h.js?v=202612300845"></script>
-<script src="data-i.js?v=202612300845"></script>
-<script src="data-j.js?v=202612300845"></script>
-<script src="data-k.js?v=202612300845"></script>
-<script src="data-l.js?v=202612300845"></script>
-<script src="data-m.js?v=202612300845"></script>
-<script src="data-n.js?v=202612300845"></script>
-<script src="data-cb.js?v=202612300845"></script>
-<script src="data-kvca.js?v=202612300845"></script>
-<script src="data-gloss.js?v=202612300845"></script>
-<script src="jszip.min.js?v=202612300845" defer></script>
-<script src="rec-xlsx.js?v=202612300845" defer></script>
-<script src="calc-help.js?v=202612300845" defer></script>
-<script src="calc.js?v=202612300845" defer></script>
-<script src="val-ai.js?v=202612300845" defer></script>
-<script src="nw-sample.js?v=202612300845" defer></script>
-<script src="sourcing.js?v=202612300845" defer></script>
-<script src="templates.js?v=202612300845" defer></script>
-<script>window.SITE_VER="202612300845";</script>
+<script src="data-a.js?v=202612300910"></script>
+<script src="data-b.js?v=202612300910"></script>
+<script src="data-c.js?v=202612300910"></script>
+<script src="data-d.js?v=202612300910"></script>
+<script src="data-e.js?v=202612300910"></script>
+<script src="data-f.js?v=202612300910"></script>
+<script src="data-g.js?v=202612300910"></script>
+<script src="data-h.js?v=202612300910"></script>
+<script src="data-i.js?v=202612300910"></script>
+<script src="data-j.js?v=202612300910"></script>
+<script src="data-k.js?v=202612300910"></script>
+<script src="data-l.js?v=202612300910"></script>
+<script src="data-m.js?v=202612300910"></script>
+<script src="data-n.js?v=202612300910"></script>
+<script src="data-cb.js?v=202612300910"></script>
+<script src="data-kvca.js?v=202612300910"></script>
+<script src="data-gloss.js?v=202612300910"></script>
+<script src="jszip.min.js?v=202612300910" defer></script>
+<script src="rec-xlsx.js?v=202612300910" defer></script>
+<script src="calc-help.js?v=202612300910" defer></script>
+<script src="calc.js?v=202612300910" defer></script>
+<script src="val-ai.js?v=202612300910" defer></script>
+<script src="nw-sample.js?v=202612300910" defer></script>
+<script src="sourcing.js?v=202612300910" defer></script>
+<script src="templates.js?v=202612300910" defer></script>
+<script>window.SITE_VER="202612300910";</script>
 <script>
 /* 새 버전 자동 반영: GitHub 사이트에서 version.txt가 바뀌면 새 주소로 다시 열어 예전 화면(캐시)을 건너뜀 */
 (function () {
@@ -682,13 +686,13 @@ body.v-src #search-box { display: none; }
   chk(); document.addEventListener("visibilitychange", function () { if (!document.hidden) chk(); });
 })();
 </script>
-<script src="snapshot.js?v=202612300845"></script>
-<script src="config.js?v=202612300845"></script>
-<script src="tpl-data.js?v=202612300845"></script>
-<script src="tpl-cb.js?v=202612300845"></script>
-<script src="tpl-sg.js?v=202612300845"></script>
-<script src="docgen.js?v=202612300845"></script>
-<script src="docx.js?v=202612300845" defer></script>
+<script src="snapshot.js?v=202612300910"></script>
+<script src="config.js?v=202612300910"></script>
+<script src="tpl-data.js?v=202612300910"></script>
+<script src="tpl-cb.js?v=202612300910"></script>
+<script src="tpl-sg.js?v=202612300910"></script>
+<script src="docgen.js?v=202612300910"></script>
+<script src="docx.js?v=202612300910" defer></script>
 <script>
 (function () {
   var G = window.GUIDE;
@@ -715,7 +719,7 @@ body.v-src #search-box { display: none; }
       addModel: "모델 문구를 입력하세요", ph: "내용을 입력하세요", newName: "새 조항", levelHint: "등급을 눌러 바꾸기",
       dbNote: "수정 내용은 이 페이지의 공유 저장소에 기록되며, 페이지 소유자와 편집자(Editor) 권한을 가진 사람만 고칠 수 있습니다.",
       grp: { doc: "계약서", common: "공통", kr: "한국", us: "미국", local: "현지법", common2: "공통" },
-      flow: "계약서", flowLead: "7개 문서가 딜 단계별로 언제 쓰이는지와 구속력 범위입니다. 버튼을 누르면 예시 계약서(.docx)를 내려받습니다. 파일은 누를 때마다 현재 페이지 내용으로 새로 만들어져, 조항명 수정과 부록 체크리스트(정의·Red flag·관할별 유의사항 등)에 편집 내용이 반영됩니다. 한글본은 한국법, 영문본은 해외 딜(싱가포르법 기본, 관할별 주석 포함) 기준입니다.",
+      flow: "계약", flowLead: "7개 문서가 딜 단계별로 언제 쓰이는지와 구속력 범위입니다. 버튼을 누르면 예시 계약서(.docx)를 내려받습니다. 파일은 누를 때마다 현재 페이지 내용으로 새로 만들어져, 조항명 수정과 부록 체크리스트(정의·Red flag·관할별 유의사항 등)에 편집 내용이 반영됩니다. 한글본은 한국법, 영문본은 해외 딜(싱가포르법 기본, 관할별 주석 포함) 기준입니다.",
       colStage: "단계", colBind: "구속력", colWho2: "통상 초안 작성", colFile: "예시 양식", dlKo: "한글 .docx", dlEn: "English .docx", dlFail: "다운로드할 수 없습니다. 파일을 불러오지 못했거나 이 화면에서 다운로드가 막혀 있습니다.", dlDeclined: "다운로드를 취소했습니다.", jn: "관할별 유의사항" },
     en: { jurAll: "All", jur: "Jurisdiction comparison", jurLead: "Entity forms, standard documents and regulatory differences across the five markets. Clause-level notes by jurisdiction sit under each clause.",
       refs: "Statutes and sources", refsLead: "Footnote numbers in the text link here. Items marked commentary are law-firm or press explanations, not primary text.",
@@ -1333,9 +1337,22 @@ body.v-src #search-box { display: none; }
     };
     function renderCtrGrid() {
       var g = document.getElementById("ctr-grid"); if (!g) return;
-      g.innerHTML = '<h3 class="ctr-h">계약별 가이드</h3>' + contracts.map(function (c) {
-        return '<a class="ctr-card" href="#' + c.id + '" data-sec="' + c.id + '"><span class="ctr-code">' + esc(c.code) + '</span><span class="ctr-body"><b>' + esc(SHORT[c.id] || L(c.title)) + "</b><small>" + esc(L(c.title)) + "</small><span>" + esc(CTR_DESC[c.id] || "") + '</span></span><span class="ctr-go" aria-hidden="true">›</span></a>';
-      }).join("");
+      /* 표 대신 카드: 단계 소제목 + 카드마다 구속력·초안 작성 태그 */
+      var FL = {}; (G.flow || []).forEach(function (r) { FL[r.id] = r; });
+      var GRP = [["검토 단계", ["nda", "loi", "ts", "loc"]], ["본계약 · 신주 투자", ["common", "cps", "rcps", "cb", "bw", "sha"]], ["본계약 · 구주 투자", ["spa-kr"]]];
+      var placed = {}, out = "";
+      GRP.forEach(function (gr) {
+        var cs = contracts.filter(function (c) { return gr[1].indexOf(c.id) >= 0; }); if (!cs.length) return;
+        cs.forEach(function (c) { placed[c.id] = 1; });
+        out += '<h3 class="ctr-h">' + esc(gr[0]) + "</h3>" + cs.map(card).join("");
+      });
+      var rest = contracts.filter(function (c) { return !placed[c.id]; });
+      if (rest.length) out += '<h3 class="ctr-h">기타</h3>' + rest.map(card).join("");
+      g.innerHTML = out;
+      function card(c) {
+        var r = FL[c.id], tags = r ? '<span class="ctr-tags"><i>구속력 · ' + esc(L(r.bind)) + "</i><i>초안 · " + esc(L(r.who)) + "</i></span>" : "";
+        return '<a class="ctr-card" href="#' + c.id + '" data-sec="' + c.id + '"><span class="ctr-code">' + esc(c.code) + '</span><span class="ctr-body"><b>' + esc(SHORT[c.id] || L(c.title)) + "</b><small>" + esc(L(c.title)) + '</small><span class="ctr-d">' + esc(CTR_DESC[c.id] || "") + "</span>" + tags + '</span><span class="ctr-go" aria-hidden="true">›</span></a>';
+      }
     }
     var SHORT = { nda: "NDA", ts: "Term sheet", loi: "LOI", loc: "LOC", common: "SSA-보통주", cps: "SSA-CPS", rcps: "SSA-RCPS", cb: "SSA-CB", bw: "SSA-BW", sha: "SHA", "spa-kr": "SPA" };
     renderCtrGrid();
