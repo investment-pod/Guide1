@@ -728,12 +728,12 @@
     return head +
       (facts.length ? '<dl class="co-facts">' + facts.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + (x[0] === "홈페이지" ? x[1] : esc(x[1])) + "</dd></div>"; }).join("") + "</dl>" : "") +
       '<div class="co-sec"><h5>CEO / Founder</h5>' + people(ceo, r.founders) + "</div>" +
-      '<div class="co-sec"><h5>최근 1년 기사 요약</h5>' + (r.newsSummary ? "<p>" + esc(r.newsSummary) + "</p>" : "") +
-        ((r.news || []).length ? '<ul class="co-news">' + r.news.map(function (n) { return '<li><span class="m">' + esc(n.date || "") + "</span> " + link(n.url, n.title) + (n.source ? ' <span class="m">· ' + esc(n.source) + "</span>" : "") + (n.summary ? "<div>" + esc(n.summary) + "</div>" : "") + "</li>"; }).join("") + "</ul>" : '<p class="m">최근 1년 내 확인된 기사 없음</p>') + "</div>" +
+      '<div class="co-sec"><h5>최근 1년 기사 요약</h5>' + (r.newsSummary ? "<p>" + esc(r.newsSummary) + "</p>" : ((r.news || []).length ? '<p class="m">아래 기사 출처를 확인하세요.</p>' : '<p class="m">최근 1년 내 확인된 기사 없음</p>')) + "</div>" +
       bizFitHtml(r) +
       '<div class="co-sec"><h5>보유 기업과의 시너지 <small class="m" style="font-weight:500">피투자사 × 조회 기업 × 한화투자증권</small></h5>' + (r.synergySummary ? "<p>" + esc(r.synergySummary) + "</p>" : "") +
         ((r.synergy || []).length ? '<div class="co-syn">' + r.synergy.map(function (x) { return '<div><span class="so-sc ' + (LV[x.level] || "") + '">' + esc(x.level || "") + "</span><b>" + esc(x.pf) + "</b><span>" + esc(x.how || "") + (x.next ? '<em class="co-next">다음 단계: ' + esc(x.next) + "</em>" : "") + "</span></div>"; }).join("") + "</div>" : "") + "</div>" +
       ((r.watch || []).length ? '<div class="co-sec"><h5>확인할 점</h5><ul>' + r.watch.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div>" : "") +
+      ((r.news || []).length ? '<div class="co-sec co-src"><h5>기사 출처</h5><ol>' + r.news.map(function (n) { return "<li>" + link(n.url, n.title) + ' <span class="m">' + esc([n.source, n.date].filter(Boolean).join(" · ")) + "</span></li>"; }).join("") + "</ol></div>" : "") +
       ((r.sources || []).length ? '<div class="co-sec co-src"><h5>출처</h5><ol>' + r.sources.map(function (x) { return "<li>" + link(x.url, x.title || x.url) + "</li>"; }).join("") + "</ol></div>" : "") +
       '<p class="so-small">조사 시점 ' + esc(r.asOf || (c.updatedAt || "").slice(0, 10)) + " · 웹 공개 자료 기준이며 비상장사 정보는 틀리거나 빠질 수 있습니다. 투자 검토에는 원문과 회사 자료로 확인하세요.</p>" + acts;
   }
